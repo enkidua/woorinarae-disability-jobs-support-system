@@ -9,5 +9,6 @@
     "build": "node tools/build.js",
     "install:google": "node tools/install.js",
     "update:google": "node tools/install.js --update"
-  }
+  },
+  "license": "MIT"
 }
