@@ -1,0 +1,705 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>장애인일자리사업 지원시스템 — 배치기관</title>
+<style>
+:root{--g:#F7F7F2;--ink:#111;--teal:#00B3CD;--red:#E63323;--red2:#C8321F;--gray:#6C6D70;--hover:#ECEBE4;--link:#00758A;--mono:ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--g);color:var(--ink)}
+body{font-family:'Helvetica Neue',Arial,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;font-size:16px;line-height:1.45}
+a{color:var(--ink)}
+button,input,select,textarea{font:inherit;color:inherit;border-radius:0}
+button{cursor:pointer}
+button:disabled{cursor:not-allowed;opacity:.45}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+[hidden]{display:none!important}
+.mono{font-family:var(--mono)}
+.gray{color:var(--gray)}
+.red{color:var(--red2)}
+.b1,.b2{min-height:48px;padding:0 16px;font-size:16px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;text-align:center}
+.b1{border:0;background:var(--ink);color:#fff}
+.b2{border:2px solid var(--ink);background:transparent;color:var(--ink)}
+.b2:hover{background:var(--hover)}
+.sm{min-height:40px;padding:0 12px;font-size:14px;border-width:1px}
+.go{width:100%;min-height:60px;border:0;background:var(--ink);color:#fff;font-size:19px;font-weight:800}
+.go.teal{background:var(--teal);color:var(--ink)}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:2px solid var(--ink);margin-top:8px}
+.pair button{min-height:48px;border:0;background:transparent;font-size:15px;font-weight:800}
+.pair button+button{border-left:2px solid var(--ink)}
+.pair button:hover{background:var(--hover)}
+
+header.top{border-bottom:1px solid var(--ink)}
+header.top .hin{max-width:760px;margin:0 auto;min-height:56px;padding:8px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+header.top img{height:42px;width:auto;display:block}
+header.top span{font-size:14px;font-weight:700}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px 48px}
+footer{max-width:760px;margin:0 auto;padding:16px 20px 48px;font-size:14px;color:var(--gray)}
+footer a{color:inherit;font-weight:700}
+.tabs{position:sticky;top:0;z-index:5;background:var(--g);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--ink);margin:0 -20px}
+.tabs button{min-height:54px;border:0;background:transparent;font-size:15px;font-weight:800;padding:0 4px;display:flex;align-items:center;justify-content:center;gap:6px}
+.tabs button+button{border-left:1px solid var(--ink)}
+.tabs button[aria-current=page]{background:var(--ink);color:#fff}
+.cnt{display:inline-block;min-width:22px;padding:0 6px;background:var(--red2);color:#fff;font-size:13px;line-height:22px;font-family:var(--mono)}
+.who{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;padding-top:18px;font-size:14px;font-weight:700}
+h1{margin:12px 0 0;font-size:clamp(44px,13vw,76px);line-height:.98;font-weight:800;letter-spacing:-.055em;word-break:keep-all}
+h2{margin:0;font-size:24px;line-height:1.15;font-weight:800;letter-spacing:-.03em}
+.lab{margin:0;font-size:12px;font-weight:700;letter-spacing:.08em;font-family:var(--mono)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);margin-top:18px}
+.stats>div{padding:12px 0 14px}
+.stats>div+div{padding-left:14px;border-left:1px solid var(--ink)}
+.stats p{margin:0;font-size:13px;font-weight:700;color:var(--gray)}
+.stats .v{margin-top:6px;font-size:40px;line-height:1;font-weight:800;letter-spacing:-.05em;color:var(--ink)}
+.stats .v small{font-size:16px;letter-spacing:0}
+section{padding:22px 0 26px;border-bottom:1px solid var(--ink)}
+.card{padding:18px 0 20px;border-bottom:1px solid var(--ink)}
+.card .hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px;margin-bottom:12px}
+.card .nm{font-size:26px;line-height:1.1;font-weight:800;letter-spacing:-.03em}
+.card .sub{font-size:14px;font-weight:700;color:var(--gray)}
+.fact{background:var(--teal);padding:14px 16px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;font-size:17px;font-weight:800}
+.fact.plain{background:#fff;border:1px solid var(--ink)}
+.fact .mono{font-size:19px}
+.note{border-top:3px solid var(--red2);margin-top:18px;padding-top:12px}
+.note p{margin:0}
+.note .q{font-size:20px;line-height:1.3;font-weight:800;letter-spacing:-.02em;margin:4px 0 12px}
+.panel{border:1px solid var(--ink);background:#fff;padding:16px;margin-top:10px}
+.fields{display:flex;flex-wrap:wrap;gap:12px 14px;align-items:flex-end}
+.fields label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;flex:1 1 130px;min-width:0}
+.fields label.w{flex-basis:100%}
+input[type=text],input[type=date],input[type=time],input[type=number],input[type=tel],select,textarea{min-height:48px;border:1px solid var(--ink);background:#fff;padding:0 12px;font-size:16px;width:100%;min-width:0}
+textarea{padding:12px;min-height:84px;line-height:1.45}
+input[type=file]{font-size:14px;max-width:100%}
+.pin{font-family:var(--mono);font-size:34px!important;letter-spacing:.3em;text-align:center;min-height:68px!important}
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:1px;background:var(--ink);border:1px solid var(--ink);margin-top:12px}
+.dy{border:0;background:#fff;padding:8px 6px 9px;text-align:left;min-height:64px;display:flex;flex-direction:column;gap:3px;font-size:12px;font-weight:700;line-height:1.3}
+.dy b{font-size:13px;font-family:var(--mono)}
+.dy.done{background:var(--teal)}
+.dy.todo,.dy.in{box-shadow:inset 0 0 0 3px var(--red2)}
+.dy.plan,.dy.hol,.dy.off,.dy.paper{background:var(--g);color:var(--gray)}
+.dy.leave,.dy.wait{background:#E4E3DB}
+.dy[aria-pressed=true]{outline:4px solid var(--ink);outline-offset:-4px}
+.dy:disabled{opacity:1;cursor:default}
+.mark{display:inline-block;padding:2px 8px;font-size:12px;font-weight:800;letter-spacing:.04em;white-space:nowrap}
+.mark.ok{background:var(--teal)}
+.mark.warn{background:var(--red2);color:#fff}
+.mark.todo{border:1px solid var(--ink)}
+.rows{border-top:1px solid var(--ink);margin-top:12px}
+.row{padding:12px 0;border-bottom:1px solid var(--ink)}
+.row .hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 12px}
+.row .t{font-size:17px;font-weight:800}
+.file{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 10px;font-size:14px;margin-top:8px;padding-top:8px;border-top:1px dashed #999}
+.up{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.up select{min-height:40px;width:auto;font-size:14px}
+.up label.b2{cursor:pointer;position:relative}
+.up label.b2 input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+.hint{font-size:14px;color:var(--gray);margin:10px 0 0;line-height:1.5}
+.alert{border:2px solid var(--red2);padding:14px 16px;margin-top:14px}
+.alert p{margin:0}
+.msw{display:flex;gap:6px;margin-top:14px}
+.msw button{min-height:40px;padding:0 14px;border:1px solid var(--ink);background:transparent;font-size:14px;font-weight:800}
+.msw button[aria-pressed=true]{background:var(--ink);color:#fff}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);width:max-content;max-width:min(680px,92vw);background:var(--ink);color:#fff;padding:14px 18px;font-size:15px;font-weight:700;z-index:9}
+.toast.err{background:var(--red2)}
+.busy{position:fixed;inset:0;z-index:8;background:rgba(247,247,242,.6);display:flex;align-items:flex-end;justify-content:center;padding-bottom:90px;font-weight:800}
+.in{animation:in .36s steps(6,end) both}
+@keyframes in{from{transform:translateX(-24px)}}
+@media(prefers-reduced-motion:reduce){.in{animation:none}}
+@media(max-width:420px){.wrap{padding-left:16px;padding-right:16px}.tabs{margin:0 -16px}.tabs button{font-size:14px}}
+</style>
+</head>
+<body>
+<script>window.APP = /*APP*/{}/*APP*/;</script>
+<header class="top"><div class="hin">
+  <a id="home" href="#" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"><img id="logo" alt="" src=""></a>
+  <span id="hd">배치기관 출퇴근 체크</span>
+</div></header>
+<div class="wrap"><main id="main" tabindex="-1"></main></div>
+<footer>프로그램 문의는 <a id="contact" target="_blank" rel="noopener" href="#"></a>으로 보내 주세요.</footer>
+<div id="busy" class="busy" hidden>처리하는 중…</div>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<script>
+'use strict';
+var APP = window.APP || {};
+var S = { k: APP.k || '', pin: '', v: null, tab: 'today', open: null, bulk: '', sure: '', form: null, nfiles: [], docUrl: '', note: '', last: 0 };
+var IDLE_MS = 20 * 60 * 1000;
+var idleTimer = null;
+
+// ── 버전별 이름·로고·문의처(shared/00_Brand.js) ─────────────────────────────
+function brandApply(who) {
+  var B = APP.brand || {};
+  if (B.accent) document.documentElement.style.setProperty('--teal', B.accent);
+  if (B.link) document.documentElement.style.setProperty('--link', B.link);
+  if (B.name) document.title = B.name + ' · ' + B.system + ' — ' + who;
+  var home = document.getElementById('home'), logo = document.getElementById('logo'), mail = document.getElementById('contact');
+  if (B.home) home.href = B.home; else home.removeAttribute('href');
+  logo.alt = B.homeLabel ? B.homeLabel + ' (새 창)' : (B.name || '');
+  if (B.contact) { mail.textContent = B.contact; mail.href = 'mailto:' + B.contact; } else mail.parentNode.hidden = true;
+}
+brandApply('배치기관');
+
+function api(action, payload) {
+  var p = { k: S.k, pin: S.pin };
+  Object.keys(payload || {}).forEach(function (key) { p[key] = payload[key]; });
+  return new Promise(function (resolve, reject) {
+    function done(r) { if (r && r.ok) resolve(r.data); else reject(new Error((r && r.error) || '지금은 처리하지 못했어요. 잠시 뒤 다시 해 주세요.')); }
+    if (APP.dev) {
+      fetch('site-api', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ action: action, payload: p }) })
+        .then(function (r) { return r.json(); }).then(done, function () { reject(new Error('연결이 끊겼어요. 다시 해 주세요.')); });
+    } else {
+      google.script.run.withSuccessHandler(function (s) { var r; try { r = JSON.parse(s); } catch (e) { r = null; } done(r); })
+        .withFailureHandler(function () { reject(new Error('연결이 끊겼어요. 다시 해 주세요.')); }).api(action, JSON.stringify(p));
+    }
+  });
+}
+function esc(v) { return String(v === undefined || v === null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
+function mo(ym) { return +String(ym).slice(5, 7) + '월'; }
+function say(text, err) {
+  var t = document.getElementById('toast');
+  t.textContent = text; t.className = 'toast' + (err ? ' err' : ''); t.hidden = false;
+  clearTimeout(say.timer); say.timer = setTimeout(function () { t.hidden = true; }, err ? 7000 : 3500);
+}
+function busy(on) { document.getElementById('busy').hidden = !on; S.busy = on; }
+/** 서버에 보내고, 돌아온 화면 데이터로 다시 그린다 */
+function run(action, payload, okText, after) {
+  if (S.busy) return Promise.resolve();
+  busy(true);
+  return api(action, payload).then(function (d) {
+    busy(false);
+    if (d && d.people) S.v = d;
+    if (after) after(d);
+    render();
+    if (okText) say(okText);
+  }, function (e) {
+    busy(false);
+    if (/잠겼어요|링크가 맞지 않거나/.test(e.message)) { S.pin = ''; S.v = null; S.note = e.message; render(); return; }
+    say(e.message, true);
+  });
+}
+function cur() { return S.v.today.slice(0, 7); }
+function todayOf(p) { for (var i = 0; i < p.days.length; i++) if (p.days[i].date === S.v.today) return p.days[i]; return null; }
+function dayOf(pid, date) {
+  var p = S.v.people.filter(function (x) { return x.id === pid; })[0];
+  if (!p) return null;
+  return p.days.filter(function (d) { return d.date === date; })[0] || null;
+}
+function canEdit() { return !S.v.locked && !S.v.submitted; }
+function mark(state) {
+  var cls = state === '받음' || state === '확인' || state === '반영' ? 'ok' : state === '돌려보냄' || state === '반려' || state === '반영 취소' ? 'warn' : 'todo';
+  var text = { '제출': '확인 중', '확인 대기': '확인 중', '반려': '돌려받음', '돌려보냄': '돌려받음', '반영': '확인됨', '확인': '확인됨', '받음': '확인됨', '없음': '아직 없음' }[state] || state;
+  return '<span class="mark ' + cls + '">' + esc(text) + '</span>';
+}
+
+// ── 그리기 ─────────────────────────────
+
+function render() {
+  var main = document.getElementById('main');
+  document.getElementById('hd').textContent = S.v ? S.v.site.name : '배치기관 출퇴근 체크';
+  if (!S.k) { main.innerHTML = noLink(); return; }
+  if (!S.v) { main.innerHTML = gate(); var i = main.querySelector('input'); if (i) i.focus(); return; }
+  var v = S.v;
+  var waitN = v.notices.filter(function (n) { return n.open; }).length; // 돌려받고 아직 다시 알리지 않은 것
+  var docN = 0;
+  v.docs.people.forEach(function (p) {
+    // 근무상황일지는 그 달 근무가 끝난 뒤에 받는다 — 근무일이 남아 있는 달은 세지 않는다
+    if ((p.worklog.state === '없음' && !v.counts.left) || p.worklog.state === '돌려보냄') docN++;
+    p.items.forEach(function (it) { if (it.state === '없음' || it.state === '돌려보냄') docN++; });
+  });
+  var tabs = [['today', '오늘', 0], ['month', '달력', v.counts.todo], ['notice', '근태 알림', waitN], ['docs', '서류·제출', docN]];
+  main.innerHTML = '<nav class="tabs" aria-label="화면">' + tabs.map(function (t) {
+    return '<button type="button" data-act="tab" data-tab="' + t[0] + '"' + (S.tab === t[0] ? ' aria-current="page"' : '') + '>' + t[1] + (t[2] ? '<span class="cnt">' + t[2] + '</span>' : '') + '</button>';
+  }).join('') + '</nav>' + ({ today: pageToday, month: pageMonth, notice: pageNotice, docs: pageDocs }[S.tab])(v);
+  if (S.tab === 'notice') noticeSync();
+}
+
+function noLink() {
+  return '<div class="who"><span>배치기관</span></div><h1>링크로<br>들어와 주세요</h1>' +
+    '<p style="font-size:17px;margin:20px 0 0">수행기관이 보내 드린 링크를 눌러서 들어와야 해요. 링크가 없으면 담당 선생님께 연락해 주세요.</p>';
+}
+function gate() {
+  return '<div class="who"><span>배치기관</span><span class="mono">출퇴근 체크</span></div><h1>확인번호</h1>' +
+    (S.note ? '<div class="alert"><p><b>' + esc(S.note) + '</b></p></div>' : '') +
+    '<p style="font-size:17px;margin:18px 0 14px">수행기관이 알려 드린 숫자 6자리를 넣어 주세요.</p>' +
+    '<form data-form="gate" autocomplete="off"><input class="pin" name="pin" type="tel" inputmode="numeric" maxlength="6" aria-label="확인번호 6자리" autocomplete="off">' +
+    '<button class="go" style="margin-top:12px" data-act="enter">들어가기</button></form>' +
+    '<p class="hint">5번 틀리면 잠겨요. 잠기면 수행기관에서 링크를 새로 받아야 해요. 이 화면에는 임금이나 주민등록번호 같은 정보가 없어요.</p>';
+}
+
+function head(label, title) {
+  var v = S.v;
+  return '<div class="who"><span class="mono">' + esc(label) + '</span><span>' + esc(v.site.person ? v.site.person + ' 님' : '') + ' <button type="button" class="b2 sm" data-act="leave" style="margin-left:6px">나가기</button></span></div><h1>' + title + '</h1>';
+}
+function monthSwitch() {
+  var v = S.v;
+  return '<div class="msw" role="group" aria-label="달 고르기">' + v.months.map(function (m) {
+    return '<button type="button" data-act="ym" data-ym="' + m.ym + '" aria-pressed="' + (m.ym === v.ym) + '">' + mo(m.ym) + (m.locked ? ' · 확정됨' : m.submitted ? ' · 제출함' : '') + '</button>';
+  }).join('') + '</div>';
+}
+function lockNote() {
+  var v = S.v;
+  if (v.locked) return '<div class="alert"><p><b>' + mo(v.ym) + '은 수행기관이 마감을 확정했어요.</b> 볼 수만 있어요. 고칠 것이 있으면 수행기관에 알려 주세요.</p></div>';
+  if (v.submitted) return '<div class="fact" style="margin-top:14px"><span>' + mo(v.ym) + ' 체크를 제출했어요</span><span class="mono" style="font-size:14px">' + esc(v.state.at.slice(5, 16)) + '</span></div><p class="hint">고칠 것이 있으면 수행기관에 알려 주세요. 수행기관이 되돌려 주면 다시 고칠 수 있어요.</p>';
+  if (v.state.returned) return '<div class="alert"><p><b>수행기관이 ' + mo(v.ym) + ' 제출을 되돌렸어요.</b> ' + esc(v.state.returned.reason) + '</p><p class="hint" style="margin-top:6px">고친 다음 “서류·제출”에서 다시 제출해 주세요.</p></div>';
+  return '';
+}
+
+// 오늘
+function pageToday(v) {
+  // 다른 달 자료를 들고 있으면 오늘 화면을 그리지 않는다(틀린 '오늘'을 보여 주지 않게)
+  if (v.ym !== cur()) return head('오늘', '오늘') + '<p style="font-size:17px;padding:20px 0 10px">오늘 화면을 아직 불러오지 못했어요.</p><button type="button" class="go" data-act="tab" data-tab="today">다시 불러오기</button>';
+  var d = v.today.split('-');
+  var dow = ['일', '월', '화', '수', '목', '금', '토'][new Date(Date.UTC(+d[0], +d[1] - 1, +d[2])).getUTCDay()];
+  var work = [], rest = [];
+  v.people.forEach(function (p) { var t = todayOf(p); if (t && t.kind !== 'hol' && t.kind !== 'off') work.push([p, t]); else rest.push([p, t]); });
+  var inN = work.filter(function (x) { return x[1].in; }).length;
+  var outN = work.filter(function (x) { return x[1].out; }).length;
+  var h = head((+d[1]) + '.' + (+d[2]) + ' ' + dow + ' · ' + v.now, '오늘');
+  h += '<div class="stats"><div><p>오늘 근무</p><p class="v">' + work.length + '<small>명</small></p></div><div><p>출근 체크</p><p class="v">' + inN + '<small>명</small></p></div><div><p>퇴근 체크</p><p class="v">' + outN + '<small>명</small></p></div></div>';
+  // 지난 날 빠진 것, 돌려받은 것, 지난달 제출
+  var prev = v.months[0];
+  var late = v.counts.todo;
+  if (late) h += '<div class="note"><p class="q">지난 날 중 체크하지 않은 날이 ' + late + '일 있어요.</p><button type="button" class="b2" data-act="tab" data-tab="month">달력에서 채우기</button></div>';
+  var al = v.alerts || { notices: 0, files: 0, months: [] };
+  if (al.notices || al.files) {
+    h += '<div class="alert"><p><b>수행기관이 돌려보낸 것이 있어요.</b> ' + [al.notices ? '근태 알림 ' + al.notices + '건' : '', al.files ? '서류 ' + al.files + '건' : ''].filter(Boolean).join(' · ') + '</p>' +
+      '<div class="btns" style="margin-top:8px">' + al.months.map(function (y) {
+        return (al.notices ? '<button type="button" class="b2 sm" data-act="goto" data-tab="notice" data-ym="' + y + '">' + mo(y) + ' 근태 알림 보기</button>' : '') +
+          (al.files ? '<button type="button" class="b2 sm" data-act="goto" data-tab="docs" data-ym="' + y + '">' + mo(y) + ' 서류 보기</button>' : '');
+      }).join('') + '</div></div>';
+  }
+  if (prev && prev.returned && !prev.submitted && !prev.locked) {
+    h += '<div class="note"><p class="q">수행기관이 ' + mo(prev.ym) + ' 제출을 되돌렸어요: ' + esc(prev.returned.reason) + '</p><button type="button" class="b2" data-act="goto" data-tab="month" data-ym="' + prev.ym + '">' + mo(prev.ym) + ' 고치러 가기</button></div>';
+  } else if (prev && prev.need && !prev.locked && !prev.submitted) {
+    h += '<div class="note"><p class="q">' + mo(prev.ym) + ' 체크를 아직 제출하지 않았어요.</p><button type="button" class="b2" data-act="goto" data-tab="docs" data-ym="' + prev.ym + '">' + mo(prev.ym) + ' 제출하러 가기</button></div>';
+  }
+  if (!work.length) h += '<p style="font-size:19px;font-weight:800;padding:28px 0 6px">오늘 근무하는 참여자가 없어요.</p>';
+  h += work.map(function (x) { return todayCard(x[0], x[1]); }).join('');
+  if (rest.length) {
+    h += '<section><p class="lab">오늘 근무일이 아닌 참여자</p><div class="rows">' + rest.map(function (x) {
+      var p = x[0], t = x[1];
+      return '<div class="row"><div class="hd"><span class="t">' + esc(p.name) + '</span><span class="gray">' + esc(t ? t.text : p.noSchedule ? '근무일정이 아직 없어요' : '근무일 아님') + '</span></div></div>';
+    }).join('') + '</div></section>';
+  }
+  return h;
+}
+function todayCard(p, t) {
+  var h = '<div class="card"><div class="hd"><span class="nm">' + esc(p.name) + '</span><span class="sub mono">' + esc(t.start + '–' + t.end) + '</span></div>';
+  var open = S.open && S.open.pid === p.id && S.open.date === t.date;
+  if (t.kind === 'paper') h += '<div class="fact plain"><span>종이 근무상황일지로 확인해요</span></div>';
+  else if (t.kind === 'leave' || t.kind === 'wait') h += '<div class="fact plain"><span>' + esc(t.text) + '</span></div>';
+  else if (t.kind === 'done') {
+    h += '<div class="fact"><span>출근 <span class="mono">' + esc(t.in) + '</span> · 퇴근 <span class="mono">' + esc(t.out) + '</span></span>' +
+      (t.lock ? '<span style="font-size:14px">' + esc(t.text) + '</span>' : '<button type="button" class="b2 sm" data-act="open" data-pid="' + p.id + '" data-date="' + t.date + '">고치기</button>') + '</div>';
+    if (t.note) h += '<p class="hint">' + esc(t.note) + ' — 지각·조퇴는 “근태 알림”으로 사유를 알려 주세요.</p>';
+  } else if (t.kind === 'in') {
+    h += '<div class="fact plain"><span>출근 <span class="mono">' + esc(t.in) + '</span></span><span class="gray" style="font-size:14px">근무 중</span></div>' +
+      '<button type="button" class="go" style="margin-top:8px" data-act="now" data-pid="' + p.id + '" data-kind="퇴근">지금 퇴근 체크</button>' +
+      '<div class="pair"><button type="button" data-act="open" data-pid="' + p.id + '" data-date="' + t.date + '">시각 넣기</button><button type="button" data-act="absent" data-pid="' + p.id + '" data-date="' + t.date + '" data-kind="조퇴">조퇴·외출 알리기</button></div>';
+  } else {
+    h += '<button type="button" class="go" data-act="now" data-pid="' + p.id + '" data-kind="출근">지금 출근 체크</button>' +
+      '<div class="pair"><button type="button" data-act="open" data-pid="' + p.id + '" data-date="' + t.date + '">시각 넣기</button><button type="button" data-act="absent" data-pid="' + p.id + '" data-date="' + t.date + '" data-kind="">못 나왔어요</button></div>';
+  }
+  if (open) h += dayPanel(p, t);
+  return h + '</div>';
+}
+
+// 하루 고치기
+function dayPanel(p, d) {
+  var today = d.date === S.v.today;
+  var h = '<div class="panel in" data-form="day"><p class="lab">' + esc(d.label) + ' · ' + esc(p.name) + ' · 근무일정 ' + esc(d.start + '–' + d.end) + '</p>' +
+    '<div class="fields" style="margin-top:10px"><label>출근<input type="time" name="in" value="' + esc(d.in || (today ? '' : d.start)) + '"></label>' +
+    '<label>퇴근<input type="time" name="out" value="' + esc(d.out || (today ? '' : d.end)) + '"></label></div>' +
+    '<div class="btns" style="margin-top:12px"><button type="button" class="b1" data-act="save-day" data-pid="' + p.id + '" data-date="' + d.date + '">저장</button>' +
+    (today || (d.in && d.out) ? '' : '<button type="button" class="b2" data-act="as-sched" data-pid="' + p.id + '" data-date="' + d.date + '">근무일정대로</button>') +
+    (d.in || d.out ? '<button type="button" class="b2" data-act="clear-day" data-pid="' + p.id + '" data-date="' + d.date + '">' + (S.sure === 'clear' ? '한 번 더 누르면 지워요' : '체크 지우기') + '</button>' : '') +
+    '<button type="button" class="b2" data-act="absent" data-pid="' + p.id + '" data-date="' + d.date + '" data-kind="">휴가·병가·결근 알리기</button>' +
+    '<button type="button" class="b2" data-act="close-day">닫기</button></div>' +
+    '<p class="hint">' + (!today && (!d.in || !d.out) ? '<b>' + (d.in || d.out ? '체크하지 않은 칸' : '빈 칸') + '에는 근무일정 시각을 미리 넣어 두었어요 — 실제 시각으로 고친 뒤 저장해 주세요.</b> ' : '') +
+    (today ? '오늘은 이미 지난 시각만 넣을 수 있어요. 퇴근은 퇴근한 뒤에 체크해 주세요.' : '지난 날에 넣은 체크는 “나중에 넣음”으로 표시돼요.') + ' 고치면 앞서 넣은 기록도 지워지지 않고 남아요.</p></div>';
+  return h;
+}
+
+// 달력
+var DAY_TEXT = { todo: '체크 필요', plan: '예정', paper: '종이 일지', off: '근무 없음' };
+function missingPastDays(person, today) {
+  if (person.paper) return [];
+  return person.days.filter(function (day) {
+    return !day.lock && day.date < today && (day.kind === 'todo' || day.kind === 'in');
+  });
+}
+function bulkAttendance(v) {
+  if (!canEdit()) return '';
+  var groups = v.people.map(function (person) {
+    return { person: person, days: missingPastDays(person, v.today) };
+  }).filter(function (group) { return group.days.length; });
+  if (!groups.length) return '';
+  if (S.bulk !== 'all') return '<button type="button" class="b2" data-act="bulk" data-pid="all">여러 참여자의 지난 기록 체크</button>';
+  var limit = v.limits.checkItems;
+  return '<section class="panel in" data-form="bulk-attendance"><h2>지난 기록 일괄 체크</h2>' +
+    '<p class="hint">실제 출퇴근이 근무일정과 일치한 날짜만 선택하세요. 선택한 기록의 빈 시각을 채웁니다. 한 번에 ' + limit + '건까지 저장할 수 있습니다.</p>' +
+    groups.map(function (group) {
+      return '<fieldset><legend>' + esc(group.person.name) + '</legend>' + group.days.map(function (day) {
+        return '<label style="display:block;margin:.5em 0"><input type="checkbox" data-pid="' + esc(group.person.id) +
+          '" data-date="' + esc(day.date) + '"> ' + esc(day.label) + ' · ' + esc(day.in || day.start) + ' ~ ' +
+          esc(day.out || day.end) + '</label>';
+      }).join('') + '</fieldset>';
+    }).join('') +
+    '<div class="btns"><button type="button" class="b1" data-act="bulk-selected">선택한 기록 저장</button>' +
+    '<button type="button" class="b2" data-act="bulk" data-pid="">닫기</button></div></section>';
+}
+function pageMonth(v) {
+  var h = head(v.ym.replace('-', '.'), mo(v.ym) + ' 체크') + monthSwitch() + lockNote();
+  if (!v.people.length) return h + '<p style="font-size:19px;font-weight:800;padding:28px 0">이 달에 근무한 참여자가 없어요.</p>';
+  h += '<div class="stats"><div><p>체크한 날</p><p class="v">' + v.counts.done + '<small>일</small></p></div><div><p>체크할 날</p><p class="v' + (v.counts.todo ? ' red' : '') + '">' + v.counts.todo + '<small>일</small></p></div><div><p>남은 근무일</p><p class="v">' + v.counts.left + '<small>일</small></p></div></div>';
+  h += bulkAttendance(v);
+  h += v.people.map(function (p) {
+    var edit = canEdit() && !p.paper;
+    var x = '<div class="card"><div class="hd"><span class="nm">' + esc(p.name) + '</span><span class="sub">' + esc(p.paper ? '종이 근무상황일지' : p.todo ? '체크할 날 ' + p.todo + '일' : '빠진 날 없음') + '</span></div>' +
+      '<p class="sub" style="margin:-6px 0 0">' + esc(p.schedule || '근무일정이 아직 없어요 — 수행기관에 알려 주세요') + '</p>';
+    if (edit && p.todo > 0) {
+      var list = missingPastDays(p, v.today);
+      if (S.bulk === p.id && list.length) {
+        x += '<div class="panel in"><p style="margin:0;font-weight:800">' + list.map(function (d) { return esc(d.label); }).join(', ') + ' — 이 ' + list.length + '일을 근무일정 시각대로 근무한 것으로 체크할까요?</p>' +
+          '<p class="hint">늦게 왔거나 일찍 간 날, 나오지 않은 날이 있으면 그날은 따로 눌러서 넣어 주세요.</p>' +
+          '<div class="btns" style="margin-top:12px"><button type="button" class="b1" data-act="bulk-go" data-pid="' + p.id + '">네, ' + list.length + '일 체크</button><button type="button" class="b2" data-act="bulk" data-pid="">아니요</button></div></div>';
+      } else if (list.length) {
+        x += '<button type="button" class="b2" style="margin-top:12px" data-act="bulk" data-pid="' + p.id + '">체크 안 한 ' + list.length + '일을 근무일정대로 채우기</button>';
+      }
+    }
+    x += '<div class="days">' + p.days.map(function (d) {
+      var can = edit && !d.lock && (d.kind === 'todo' || d.kind === 'in' || d.kind === 'done') && d.date <= v.today;
+      var sel = S.open && S.open.pid === p.id && S.open.date === d.date;
+      var text = (d.kind === 'done' || d.kind === 'in') && (d.in || d.out) ? (d.in || '') + '–' + (d.out || '')
+        : d.kind === 'todo' && (d.in || d.out) ? (d.in || '?') + '–' + (d.out || '?') + ' 체크 필요'
+          : (d.kind === 'todo' && d.date === v.today ? '오늘' : (d.text || DAY_TEXT[d.kind] || ''));
+      return '<button type="button" class="dy ' + d.kind + '"' + (can ? ' data-act="open" data-pid="' + p.id + '" data-date="' + d.date + '" aria-pressed="' + !!sel + '"' : ' disabled') + '><b>' + esc(d.label) + '</b><span>' + esc(text) + '</span>' + (d.note ? '<span>' + esc(d.note) + '</span>' : '') + '</button>';
+    }).join('') + '</div>';
+    if (S.open && S.open.pid === p.id) { var od = dayOf(p.id, S.open.date); if (od) x += dayPanel(p, od); }
+    return x + '</div>';
+  }).join('');
+  h += '<p class="hint">칸을 누르면 그날의 출근·퇴근 시각을 넣거나 고칠 수 있어요. 휴가·병가·결근은 “근태 알림”으로 알려 주세요 — 수행기관이 확인한 뒤에 달력에 나타나요.</p>';
+  return h;
+}
+
+// 근태 알림
+function pageNotice(v) {
+  var f = S.form || {};
+  var h = head('휴가 · 병가 · 결근 · 지각 · 조퇴', '근태 알림');
+  h += '<p style="font-size:17px;margin:16px 0 0">참여자가 쉬거나, 늦거나, 일찍 간 날을 수행기관에 알려요. 서류가 있으면 사진을 찍어 같이 보내 주세요.</p>';
+  if (!v.people.length) return h + '<p style="font-size:19px;font-weight:800;padding:28px 0">참여자가 없어요.</p>';
+  h += '<div class="panel" data-form="notice"><div class="fields">' +
+    '<label>누가<select name="pid" data-chg="notice">' + v.people.map(function (p) { return '<option value="' + p.id + '"' + (f.pid === p.id ? ' selected' : '') + '>' + esc(p.name) + '</option>'; }).join('') + '</select></label>' +
+    '<label>무슨 일<select name="kind" data-chg="notice"></select></label>' +
+    '<label>날짜<input type="date" name="from" value="' + esc(f.from || v.today) + '" data-chg="notice"></label>' +
+    '<label data-f="to">끝나는 날(여러 날이면)<input type="date" name="to" value="' + esc(f.to || '') + '"></label>' +
+    '<label data-f="minutes">몇 분<input type="number" name="minutes" min="1" max="600" inputmode="numeric" value="' + esc(f.minutes || '') + '"></label>' +
+    '<label class="w">사유<textarea name="reason" maxlength="300" placeholder="예: 감기 몸살로 병원 진료">' + esc(f.reason || '') + '</textarea></label></div>' +
+    '<p class="hint" id="need"></p>' +
+    '<div id="nfiles"></div>' +
+    '<div class="up"><select name="fkind" aria-label="붙일 서류 종류">' + v.docKinds.filter(function (k) { return k[0] !== '근무상황일지'; }).map(function (k) { return '<option value="' + k[0] + '">' + esc(k[1]) + '</option>'; }).join('') + '</select>' +
+    '<label class="b2 sm">서류 붙이기(사진·PDF)<input type="file" accept="image/*,application/pdf" data-chg="nfile"></label></div>' +
+    '<button type="button" class="go" style="margin-top:16px" data-act="notice-send">수행기관에 알리기</button>' +
+    '<p class="hint">알린 날은 수행기관이 확인할 때까지 “확인 중”으로 보여요. 수행기관이 확인하면 달력에 휴가·병가 등으로 나타나요.</p></div>';
+  h += '<section style="border-bottom:0"><p class="lab">알린 것</p>';
+  if (!v.notices.length) h += '<p style="font-size:17px;padding:14px 0 0">아직 알린 것이 없어요.</p>';
+  else h += '<div class="rows">' + v.notices.map(function (n) {
+    var x = '<div class="row"><div class="hd"><span class="t">' + esc(n.name) + ' · ' + esc(n.label) + ' ' + esc(n.kind) + (n.minutes ? ' ' + n.minutes + '분' : '') + '</span>' + mark(n.state) + '</div>' +
+      '<p style="margin:6px 0 0;font-size:15px">' + esc(n.reason) + '</p>';
+    if (n.state === '반려' || n.state === '반영 취소') {
+      x += '<div class="alert" style="margin-top:8px"><p><b>' + (n.state === '반려' ? '수행기관이 돌려보냈어요.' : '수행기관이 반영을 취소했어요.') + '</b> ' + esc(n.memo) + '</p>' +
+        (n.open ? '<p class="hint" style="margin-top:4px">내용을 고쳐서 다시 알려 주세요.</p>' : '<p class="hint" style="margin-top:4px">다시 알렸어요.</p>') + '</div>';
+    }
+    else if (n.state === '반영' && n.memo) x += '<p class="hint" style="margin-top:6px">수행기관: ' + esc(n.memo) + '</p>';
+    x += n.files.map(function (fl) { return fileRow(fl); }).join('');
+    if (n.state === '제출') x += '<div class="btns" style="margin-top:10px"><button type="button" class="b2 sm" data-act="notice-cancel" data-id="' + n.id + '">' + (S.sure === 'n' + n.id ? '한 번 더 누르면 취소해요' : '알린 것 취소') + '</button></div>';
+    return x + '</div>';
+  }).join('') + '</div>';
+  return h + '</section>';
+}
+/** 근태 알림 양식: 고른 사람·종류에 맞춰 칸과 안내를 맞춘다(다시 그리지 않고) */
+function noticeSync() {
+  var box = document.querySelector('[data-form="notice"]');
+  if (!box) return;
+  var v = S.v, f = S.form || {};
+  var pid = box.querySelector('[name=pid]').value;
+  var p = v.people.filter(function (x) { return x.id === pid; })[0];
+  var sel = box.querySelector('[name=kind]');
+  var cur0 = sel.value || f.kind || '';
+  sel.innerHTML = '<option value="">고르기</option>' + p.kinds.map(function (k) { return '<option value="' + k[0] + '"' + (k[0] === cur0 ? ' selected' : '') + '>' + esc(k[1]) + '</option>'; }).join('');
+  var kind = sel.value;
+  var minute = kind === '지각' || kind === '조퇴' || kind === '외출';
+  box.querySelector('[data-f=to]').hidden = minute || !kind;
+  box.querySelector('[data-f=minutes]').hidden = !minute;
+  var need = (v.needs[kind] || []);
+  document.getElementById('need').textContent = kind ? (need.length ? '받는 서류: ' + need.join(' · ') + '. 지금 없으면 나중에 “서류·제출”에서 올려도 돼요.' : '서류는 필요하지 않아요.') : '';
+  var first = (need[0] || '').indexOf('근태') === 0 ? '근태신청서' : '';
+  var fk = box.querySelector('[name=fkind]');
+  if (first && !S.nfiles.length) fk.value = first;
+  nfilesDraw();
+}
+function nfilesDraw() {
+  var el = document.getElementById('nfiles');
+  if (!el) return;
+  el.innerHTML = S.nfiles.map(function (f, i) {
+    return '<div class="file"><span><b>' + esc(labelOf(f.kind)) + '</b> · ' + esc(f.name) + '</span><button type="button" class="b2 sm" data-act="nfile-del" data-i="' + i + '">빼기</button></div>';
+  }).join('');
+}
+function labelOf(kind) { var k = (S.v.docKinds || []).filter(function (x) { return x[0] === kind; })[0]; return k ? k[1] : kind; }
+function fileRow(f) {
+  return '<div class="file"><span><b>' + esc(f.label) + '</b> · ' + esc(f.name) + ' <span class="gray mono" style="font-size:12px">' + esc(String(f.at).slice(5, 16)) + '</span></span><span>' + mark(f.state) +
+    (f.state === '제출' && f.mine ? ' <button type="button" class="b2 sm" data-act="file-cancel" data-id="' + f.id + '">' + (S.sure === 'f' + f.id ? '한 번 더' : '빼기') + '</button>' : '') + '</span>' +
+    (f.state === '반려' && f.memo ? '<p class="red" style="flex-basis:100%;margin:0;font-weight:700">돌려받은 까닭: ' + esc(f.memo) + '</p>' : '') + '</div>';
+}
+
+// 서류·제출
+function pageDocs(v) {
+  var h = head(v.ym.replace('-', '.'), mo(v.ym) + ' 서류·제출') + monthSwitch();
+  // 월 제출
+  h += '<section><h2>① ' + mo(v.ym) + ' 체크 제출</h2>';
+  if (v.locked) h += '<div class="fact plain" style="margin-top:12px"><span>수행기관이 마감을 확정한 달이에요</span></div>';
+  else if (v.submitted) h += '<div class="fact" style="margin-top:12px"><span>제출했어요 · ' + esc(v.state.by) + '</span><span class="mono" style="font-size:14px">' + esc(v.state.at.slice(5, 16)) + '</span></div><p class="hint">고칠 것이 있으면 수행기관에 알려 주세요.</p>';
+  else {
+    if (v.state.returned) h += '<div class="alert"><p><b>수행기관이 제출을 되돌렸어요.</b> ' + esc(v.state.returned.reason) + '</p></div>';
+    if (v.canSubmit.ok) {
+      h += '<p style="font-size:17px;margin:10px 0 12px">참여자 ' + v.canSubmit.people + '명 · 근무 ' + v.canSubmit.days + '일을 모두 체크했어요. 달력을 한 번 더 살펴본 뒤 제출해 주세요.</p>' +
+        '<button type="button" class="go' + (S.sure === 'submit' ? ' teal' : '') + '" data-act="submit">' + (S.sure === 'submit' ? '기록이 맞아요 · 한 번 더 눌러 제출' : mo(v.ym) + ' 체크 제출하기') + '</button>' +
+        '<p class="hint">제출하면 이 달의 체크는 더 고칠 수 없어요(수행기관이 되돌려 주면 고칠 수 있어요).</p>';
+    } else {
+      h += '<div class="rows">' + v.canSubmit.reasons.map(function (r) { return '<div class="row"><span style="font-size:17px;font-weight:700">' + esc(r) + '</span></div>'; }).join('') + '</div>' +
+        '<button type="button" class="go" style="margin-top:12px" disabled>아직 제출할 수 없어요</button>';
+    }
+  }
+  h += '</section>';
+  // 근무상황일지
+  h += '<section><h2>② 근무상황일지 서명본</h2><p style="font-size:16px;margin:8px 0 12px">일지를 열어 인쇄하고, 참여자의 이름(서명)과 담당자 확인을 받은 뒤 사진을 찍거나 스캔해서 올려 주세요.</p>' +
+    '<div class="btns"><button type="button" class="b1" data-act="doc" data-pid="">' + mo(v.ym) + ' 근무상황일지 열기 · 인쇄</button></div>' +
+    (S.docUrl ? '<p class="hint">새 창이 열리지 않았으면 <a href="' + esc(S.docUrl) + '" target="_blank" rel="noopener">여기를 눌러 여세요</a> (10분 동안 열려요).</p>' : '');
+  if (!v.docs.people.length) h += '<p style="font-size:17px;padding:14px 0 0">이 달에 근무한 참여자가 없어요.</p>';
+  h += '<div class="rows">' + v.docs.people.map(function (p) {
+    var w = p.worklog;
+    var x = '<div class="row"><div class="hd"><span class="t">' + esc(p.name) + '</span>' + mark(w.paper ? '받음' : w.state) + '</div>' +
+      (w.paper ? '<p class="hint" style="margin-top:4px">수행기관이 종이로 받았어요.</p>' : '') + w.files.map(fileRow).join('');
+    if (w.state !== '받음') x += uploader(p.pid, v.ym, [['근무상황일지', '근무상황일지 서명본']], '', w.state === '없음' ? '서명본 올리기' : '다시 올리기');
+    return x + '</div>';
+  }).join('') + '</div></section>';
+  // 근태 서류
+  var items = [];
+  v.docs.people.forEach(function (p) { p.items.forEach(function (it) { items.push([p, it]); }); });
+  h += '<section style="border-bottom:0"><h2>③ 휴가·병가·지각 서류</h2>';
+  if (!items.length) h += '<p style="font-size:17px;padding:10px 0 0">이 달에 받을 서류가 없어요.</p>';
+  else h += '<p style="font-size:16px;margin:8px 0 0">근태 신청서는 나중에 받아도 돼요. 병가는 연속해서 근무일 5일을 넘을 때만 진단서 등이 필요해요.</p><div class="rows">' + items.map(function (x) {
+    var p = x[0], it = x[1];
+    var r = '<div class="row"><div class="hd"><span class="t">' + esc(p.name) + ' · ' + esc(it.label) + '</span>' + (it.pending ? '<span class="mark todo">수행기관 확인 중</span>' : '') + '</div>' +
+      '<div style="display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:6px;font-size:15px">' + it.need.map(function (n) { return '<span>' + esc(n.label) + ' ' + mark(n.state) + '</span>'; }).join('') + '</div>' +
+      it.files.map(fileRow).join('');
+    var lack = it.need.filter(function (n) { return n.state === '없음' || n.state === '돌려보냄'; }).map(function (n) { return [n.kind, n.label]; });
+    if (lack.length) r += uploader(p.pid, v.ym, lack.concat([['기타', '그 밖의 서류']]), it.link, '올리기');
+    return r + '</div>';
+  }).join('') + '</div>';
+  h += '<div class="panel" style="margin-top:18px"><p class="lab">그 밖의 서류 보내기</p>' + anyUploader(v) + '</div>';
+  var others = [];
+  v.docs.people.forEach(function (p) { p.others.forEach(function (f) { others.push('<div class="row"><div class="hd"><span class="t">' + esc(p.name) + '</span></div>' + fileRow(f) + '</div>'); }); });
+  if (others.length) h += '<div class="rows">' + others.join('') + '</div>';
+  h += '<p class="hint">올린 서류는 수행기관만 열어 볼 수 있어요. 이 화면에서는 이름과 상태만 보여요. 사진·PDF, 한 개에 5MB까지.</p></section>';
+  return h;
+}
+function uploader(pid, ym, kinds, link, text) {
+  return '<div class="up" data-up data-pid="' + pid + '" data-ym="' + ym + '" data-link="' + esc(link) + '">' +
+    (kinds.length > 1 ? '<select name="ukind" aria-label="서류 종류">' + kinds.map(function (k) { return '<option value="' + k[0] + '">' + esc(k[1]) + '</option>'; }).join('') + '</select>' : '<input type="hidden" name="ukind" value="' + kinds[0][0] + '">') +
+    '<label class="b2 sm">' + esc(text) + '(사진·PDF)<input type="file" accept="image/*,application/pdf" data-chg="upload"></label></div>';
+}
+function anyUploader(v) {
+  if (!v.people.length) return '';
+  return '<div class="up" data-up data-ym="' + v.ym + '" data-link=""><select name="upid" aria-label="참여자">' + v.people.map(function (p) { return '<option value="' + p.id + '">' + esc(p.name) + '</option>'; }).join('') + '</select>' +
+    '<input type="hidden" name="ukind" value="기타"><label class="b2 sm">올리기(사진·PDF)<input type="file" accept="image/*,application/pdf" data-chg="upload"></label></div>';
+}
+
+// ── 파일 읽기 ─────────────────────────────
+
+/** 사진은 긴 쪽 2000px JPEG 로 줄이고, PDF 는 그대로 읽는다 → { name, mime, data(base64) } */
+function readFile(file) {
+  return new Promise(function (resolve, reject) {
+    if (!file) return reject(new Error('파일을 골라 주세요.'));
+    var pdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
+    if (!pdf && file.type.indexOf('image/') !== 0) return reject(new Error('사진이나 PDF 파일만 올릴 수 있어요.'));
+    var limit = (S.v.limits && S.v.limits.bytes) || 5 * 1024 * 1024;
+    var fr = new FileReader();
+    fr.onerror = function () { reject(new Error('파일을 읽지 못했어요. 다시 골라 주세요.')); };
+    if (pdf) {
+      if (file.size > limit) return reject(new Error('파일이 너무 커요(5MB까지). PDF는 나눠서 올려 주세요.'));
+      fr.onload = function () { resolve({ name: file.name, mime: 'application/pdf', data: String(fr.result).split(',')[1] || '' }); };
+      fr.readAsDataURL(file);
+      return;
+    }
+    fr.onload = function () {
+      var img = new Image();
+      img.onerror = function () { reject(new Error('이 사진은 읽을 수 없어요. JPG나 PNG로 다시 올려 주세요.')); };
+      img.onload = function () {
+        var max = 2000, w = img.naturalWidth, hh = img.naturalHeight;
+        var s = Math.min(1, max / Math.max(w, hh));
+        var c = document.createElement('canvas');
+        c.width = Math.max(1, Math.round(w * s)); c.height = Math.max(1, Math.round(hh * s));
+        var g = c.getContext('2d');
+        g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height);
+        g.drawImage(img, 0, 0, c.width, c.height);
+        var data = c.toDataURL('image/jpeg', 0.82).split(',')[1] || '';
+        if (data.length * 3 / 4 > limit) return reject(new Error('사진이 너무 커요. 다시 찍어 주세요.'));
+        resolve({ name: file.name.replace(/\.[^.]+$/, '') + '.jpg', mime: 'image/jpeg', data: data });
+      };
+      img.src = fr.result;
+    };
+    fr.readAsDataURL(file);
+  });
+}
+
+// ── 누르기 ─────────────────────────────
+
+var ACTS = {};
+var CHG = {};
+function sure(key) { if (S.sure === key) { S.sure = ''; return true; } S.sure = key; render(); return false; }
+
+ACTS.enter = function (b) {
+  if (S.busy) return; // 응답을 기다리는 동안 엔터를 여러 번 눌러도 한 번만 보낸다(틀린 횟수가 쌓이지 않게)
+  var pin = (b.closest('form').querySelector('[name=pin]').value || '').replace(/\D/g, '');
+  if (pin.length !== 6) return say('확인번호 6자리를 넣어 주세요.', true);
+  S.pin = pin; S.note = '';
+  busy(true);
+  api('enter', {}).then(function (d) { busy(false); S.v = d; S.tab = 'today'; S.last = Date.now(); render(); }, function (e) { busy(false); S.pin = ''; S.note = e.message; render(); });
+};
+function closeAll(note) { S.pin = ''; S.v = null; S.form = null; S.nfiles = []; S.sure = ''; S.open = null; S.bulk = ''; S.docUrl = ''; S.note = note || ''; render(); }
+ACTS.leave = function () { closeAll(''); };
+ACTS.tab = function (b) {
+  var tab = b.dataset.tab;
+  S.open = null; S.bulk = ''; S.sure = ''; S.docUrl = '';
+  // 다른 달을 보고 있었으면 이번 달을 불러온 뒤에 탭을 바꾼다(불러오지 못하면 그대로 둔다)
+  if (tab === 'today' && S.v.ym !== cur()) return run('home', { ym: cur() }, '', function () { S.tab = tab; });
+  S.tab = tab; render(); window.scrollTo(0, 0);
+};
+ACTS.goto = function (b) { var tab = b.dataset.tab; S.open = null; S.sure = ''; S.docUrl = ''; run('home', { ym: b.dataset.ym }, '', function () { S.tab = tab; }); };
+ACTS.ym = function (b) { S.open = null; S.bulk = ''; S.sure = ''; S.docUrl = ''; run('home', { ym: b.dataset.ym }); };
+ACTS.now = function (b) { run('check.save', { ym: S.v.ym, pid: b.dataset.pid, now: b.dataset.kind }, b.dataset.kind + '을 체크했어요.', function () { S.open = null; }); };
+ACTS.open = function (b) { S.open = { pid: b.dataset.pid, date: b.dataset.date }; S.sure = ''; S.bulk = ''; render(); var p = document.querySelector('[data-form=day]'); if (p) p.scrollIntoView({ block: 'nearest' }); };
+ACTS['close-day'] = function () { S.open = null; S.sure = ''; render(); };
+ACTS['save-day'] = function (b) {
+  var box = b.closest('[data-form]');
+  run('check.save', { ym: S.v.ym, pid: b.dataset.pid, date: b.dataset.date, in: box.querySelector('[name=in]').value, out: box.querySelector('[name=out]').value }, '체크했어요.', function () { S.open = null; });
+};
+ACTS['as-sched'] = function (b) { run('check.save', { ym: S.v.ym, pid: b.dataset.pid, date: b.dataset.date, as: 'schedule' }, '근무일정대로 체크했어요.', function () { S.open = null; }); };
+ACTS['clear-day'] = function (b) { if (!sure('clear')) return; run('check.clear', { ym: S.v.ym, pid: b.dataset.pid, date: b.dataset.date }, '체크를 지웠어요.', function () { S.open = null; }); };
+ACTS.bulk = function (b) { S.bulk = b.dataset.pid; S.open = null; render(); };
+ACTS['bulk-go'] = function (b) {
+  var p = S.v.people.filter(function (x) { return x.id === b.dataset.pid; })[0];
+  var items = missingPastDays(p, S.v.today).map(function (d) { return { pid: p.id, date: d.date, as: 'schedule' }; });
+  run('check.save', { ym: S.v.ym, items: items }, items.length + '일을 체크했어요.', function () { S.bulk = ''; });
+};
+ACTS['bulk-selected'] = function (button) {
+  var picks = button.closest('[data-form]').querySelectorAll('input[type=checkbox]:checked');
+  var limit = S.v.limits.checkItems;
+  if (!picks.length) return say('체크할 참여자와 날짜를 선택하세요.', true);
+  if (picks.length > limit) return say('한 번에 ' + limit + '건까지 선택할 수 있습니다.', true);
+  var items = Array.from(picks, function (pick) {
+    return { pid: pick.dataset.pid, date: pick.dataset.date, as: 'schedule' };
+  });
+  run('check.save', { ym: S.v.ym, items: items }, items.length + '건을 저장했습니다.', function () { S.bulk = ''; });
+};
+ACTS.absent = function (b) {
+  // 다른 사람에게 붙여 두었던 서류가 따라가지 않게 비운다
+  if (S.nfiles.length && (!S.form || S.form.pid !== b.dataset.pid)) { S.nfiles = []; say('붙여 두었던 서류는 뺐어요. 이 사람의 서류를 다시 붙여 주세요.', true); }
+  S.form = { pid: b.dataset.pid, from: b.dataset.date, kind: b.dataset.kind || '' }; S.tab = 'notice'; S.open = null; render(); window.scrollTo(0, 0);
+};
+function noticeRead() {
+  var box = document.querySelector('[data-form="notice"]');
+  if (!box) return S.form || {};
+  var g = function (n) { var el = box.querySelector('[name=' + n + ']'); return el ? el.value : ''; };
+  return { pid: g('pid'), kind: g('kind'), from: g('from'), to: g('to'), minutes: g('minutes'), reason: g('reason') };
+}
+CHG.notice = function () {
+  var before = S.form && S.form.pid;
+  S.form = noticeRead();
+  if (before && before !== S.form.pid && S.nfiles.length) { S.nfiles = []; say('사람을 바꿔서 붙여 두었던 서류는 뺐어요. 다시 붙여 주세요.', true); }
+  noticeSync();
+};
+CHG.nfile = function (el) {
+  var kind = el.closest('.up').querySelector('[name=fkind]').value;
+  S.form = noticeRead();
+  if (S.nfiles.length >= ((S.v.limits && S.v.limits.files) || 4)) { el.value = ''; return say('서류는 한 번에 4개까지 붙일 수 있어요.', true); }
+  readFile(el.files[0]).then(function (f) { f.kind = kind; S.nfiles.push(f); el.value = ''; nfilesDraw(); }, function (e) { el.value = ''; say(e.message, true); });
+};
+ACTS['nfile-del'] = function (b) { S.nfiles.splice(+b.dataset.i, 1); nfilesDraw(); };
+ACTS['notice-send'] = function () {
+  var f = noticeRead();
+  S.form = f;
+  if (!f.kind) return say('무슨 일인지 골라 주세요.', true);
+  var minute = f.kind === '지각' || f.kind === '조퇴' || f.kind === '외출';
+  var p = { ym: S.v.ym, pid: f.pid, kind: f.kind, from: f.from, to: minute ? f.from : (f.to || f.from), reason: f.reason, files: S.nfiles };
+  if (minute) p.minutes = f.minutes;
+  run('notice.add', p, '수행기관에 알렸어요.', function () { S.form = null; S.nfiles = []; });
+};
+ACTS['notice-cancel'] = function (b) { if (!sure('n' + b.dataset.id)) return; run('notice.cancel', { ym: S.v.ym, id: b.dataset.id }, '알린 것을 취소했어요.'); };
+CHG.upload = function (el) {
+  var up = el.closest('[data-up]');
+  var pidSel = up.querySelector('[name=upid]');
+  var payload = { view: S.v.ym, ym: up.dataset.ym, pid: pidSel ? pidSel.value : up.dataset.pid, kind: up.querySelector('[name=ukind]').value, link: up.dataset.link || '' };
+  if (S.busy) { el.value = ''; return say('앞의 일이 끝난 뒤에 다시 골라 주세요.', true); }
+  busy(true); // 사진을 줄이는 동안에도 기다리라고 보여 준다
+  readFile(el.files[0]).then(function (f) { busy(false); payload.file = f; el.value = ''; return run('file.add', payload, '서류를 올렸어요. 수행기관이 확인하면 “확인됨”으로 바뀌어요.'); }, function (e) { busy(false); el.value = ''; say(e.message, true); });
+};
+ACTS['file-cancel'] = function (b) { if (!sure('f' + b.dataset.id)) return; run('file.cancel', { view: S.v.ym, id: b.dataset.id }, '서류를 뺐어요.'); };
+ACTS.submit = function () { if (!sure('submit')) return; run('month.submit', { ym: S.v.ym }, mo(S.v.ym) + ' 체크를 제출했어요. 고맙습니다.'); };
+ACTS.doc = function (b) {
+  // 누른 바로 그때 창을 열어 두어야 막히지 않는다. 주소는 10분짜리 표를 받은 뒤에 넣는다.
+  var w = null;
+  try { w = window.open('', '_blank'); } catch (e) { w = null; }
+  var ym = S.v.ym, pid = b.dataset.pid || '';
+  api('doc.link', { ym: ym }).then(function (r) {
+    var url = (APP.base || '') + '?doc=17-1&k=' + encodeURIComponent(S.k) + '&t=' + encodeURIComponent(r.t) + '&ym=' + ym + (pid ? '&pid=' + pid : '');
+    if (!S.v || S.v.ym !== ym) { if (w) w.location.href = url; return; } // 그 사이 달을 바꿨으면 이 화면에는 붙이지 않는다
+    S.docUrl = url;
+    if (w) { try { w.location.href = url; } catch (e) { w = null; } }
+    render();
+  }, function (e) { if (w) w.close(); say(e.message, true); });
+};
+
+document.addEventListener('click', function (ev) {
+  if (stale()) { ev.preventDefault(); return; }
+  touch();
+  var b = ev.target.closest('[data-act]');
+  if (!b || b.disabled) return;
+  ev.preventDefault();
+  var fn = ACTS[b.dataset.act];
+  if (fn) fn(b);
+});
+document.addEventListener('submit', function (ev) {
+  ev.preventDefault();
+  if (ev.target.dataset && ev.target.dataset.form === 'gate') ACTS.enter(ev.target.querySelector('[data-act=enter]')); // 엔터로도 들어가게
+});
+document.addEventListener('change', function (ev) {
+  if (stale()) return;
+  touch();
+  var el = ev.target.closest('[data-chg]');
+  if (el && CHG[el.dataset.chg]) CHG[el.dataset.chg](el);
+});
+document.addEventListener('input', function (ev) { touch(); if (ev.target.closest && ev.target.closest('[data-form="notice"]') && ev.target.name === 'reason') S.form = noticeRead(); });
+/** 한동안 쓰지 않으면 확인번호를 다시 묻는다(같이 쓰는 컴퓨터에서 열어 둔 채 자리를 떠도 괜찮게).
+ *  타이머는 화면이 꺼진 동안 멈출 수 있어서, 마지막으로 쓴 때부터 지난 시간도 함께 본다. */
+var IDLE_NOTE = '오래 쓰지 않아 닫았어요. 확인번호를 다시 넣어 주세요.';
+function stale() {
+  if (S.v && S.last && Date.now() - S.last > IDLE_MS) { closeAll(IDLE_NOTE); return true; }
+  return false;
+}
+function touch() {
+  if (S.v) S.last = Date.now();
+  clearTimeout(idleTimer);
+  idleTimer = setTimeout(function () { if (S.v) closeAll(IDLE_NOTE); }, IDLE_MS);
+}
+document.addEventListener('visibilitychange', function () { if (!document.hidden) stale(); });
+window.addEventListener('pageshow', stale);
+window.addEventListener('focus', stale);
+
+document.getElementById('logo').src = APP.logo || '';
+render();
+</script>
+</body>
+</html>

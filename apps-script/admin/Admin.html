@@ -1,0 +1,1814 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>장애인일자리사업 지원시스템 — 수행기관</title>
+<style>
+:root{--g:#F7F7F2;--ink:#111;--teal:#00B3CD;--red:#E63323;--red2:#C8321F;--gray:#6C6D70;--hover:#ECEBE4;--link:#00758A;--mono:ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--g);color:var(--ink)}
+body{font-family:'Helvetica Neue',Arial,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;font-size:15px;line-height:1.45}
+a{color:var(--ink)}a:hover{color:var(--link)}
+button,input,select,textarea{font:inherit;color:inherit;border-radius:0}
+button{cursor:pointer}
+button:disabled{cursor:not-allowed;opacity:.45}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.mono{font-family:var(--mono)}
+.gray{color:var(--gray)}
+.red{color:var(--red2)}
+.b1,.b2,.b3{height:44px;padding:0 16px;font-size:15px;font-weight:800;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.b1{border:0;background:var(--ink);color:#fff}
+.b2{border:1px solid var(--ink);background:transparent;color:var(--ink)}
+.b3{border:0;background:var(--red2);color:#fff;height:52px;padding:0 22px;font-size:17px}
+.b1:hover{background:#333;color:#fff}.b2:hover{background:var(--hover);color:var(--ink)}
+.sm{height:36px;padding:0 10px;font-size:14px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.lab{margin:0;font-size:12px;font-weight:700;letter-spacing:.08em;font-family:var(--mono)}
+.cap{margin:0;font-size:12px;font-weight:700;letter-spacing:.1em}
+
+header.top{min-height:56px;padding:10px 32px;border-bottom:1px solid var(--ink);display:flex;flex-wrap:wrap;align-items:center;gap:8px 32px}
+header.top img{height:42px;width:auto;display:block}
+header.top .t{flex:1 1 280px;font-size:12px;font-weight:700;letter-spacing:.08em}
+.wrap{display:flex;flex-wrap:wrap;padding:0 32px}
+nav.side{flex:1 1 200px;max-width:260px;padding:24px 24px 40px 0;display:flex;flex-direction:column;gap:22px}
+nav.side .grp{margin:0 0 6px;font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--gray)}
+nav.side .list{border-top:1px solid var(--ink)}
+.nv{display:flex;justify-content:space-between;align-items:center;min-height:42px;padding:0 10px;font-size:16px;font-weight:700;text-decoration:none;border-bottom:1px solid var(--ink)}
+.nv:hover{background:var(--hover);color:var(--ink)}
+.nv[aria-current=page]{background:var(--ink);color:#fff}
+.nb{min-width:24px;padding:0 6px;background:var(--red2);color:#fff;font-size:13px;line-height:24px;font-family:var(--mono);text-align:center}
+main{flex:999 1 560px;min-width:0;border-left:1px solid var(--ink);padding-left:32px;padding-bottom:48px}
+footer{margin:0 32px;border-top:4px solid var(--ink);padding:20px 0 36px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:13px}
+footer .ct{flex-basis:100%;font-size:14px;font-weight:700}
+
+.hero{display:flex;flex-wrap:wrap;gap:24px 40px;align-items:flex-end;padding:24px 0 40px;border-bottom:1px solid var(--ink)}
+.hero .l{flex:999 1 460px;min-width:0}
+.hero h1{margin:28px 0 0;font-size:clamp(56px,8.6vw,112px);line-height:.92;font-weight:800;letter-spacing:-.065em;word-break:keep-all}
+.hero .r{flex:1 1 240px;margin:0;font-size:17px;line-height:1.5}
+.mnav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.mnav .b2{height:30px;padding:0 10px;font-size:13px}
+.big{font-size:76px;line-height:.9;font-weight:800;letter-spacing:-.05em}
+.big small{font-size:28px;letter-spacing:0;font-weight:800}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));border-bottom:1px solid var(--ink)}
+.stats>div{padding:20px 0 24px}
+.stats>div+div{padding-left:22px;border-left:1px solid var(--ink)}
+.stats .v{margin:22px 0 0;font-size:56px;line-height:.9;font-weight:800;letter-spacing:-.05em}
+.stats .v small{font-size:20px;letter-spacing:0}
+section.s{padding:24px 0 40px;border-bottom:1px solid var(--ink)}
+.sh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:18px}
+.rows{border-top:1px solid var(--ink)}
+.row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;padding:12px 0;border-bottom:1px solid var(--ink);font-size:16px}
+
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--ink)}
+.steps button{border:0;background:transparent;padding:18px 18px 20px;text-align:left;display:flex;flex-direction:column;gap:14px}
+.steps button+button{border-left:1px solid var(--ink)}
+.steps button[aria-current=step]{background:var(--ink);color:#fff}
+.steps button.done{background:var(--teal)}
+.steps .no{font-size:48px;line-height:.9;font-weight:800;letter-spacing:-.05em}
+.steps .nm{font-size:18px;font-weight:800}
+
+.scroll{overflow-x:auto}
+table.t{width:100%;border-collapse:collapse;font-size:15px;line-height:1.45}
+table.t th{font-size:12px;letter-spacing:.06em;text-align:left;padding:0 12px 10px 0;border-bottom:1px solid var(--ink);vertical-align:bottom;white-space:nowrap}
+table.t td{padding:12px 12px 12px 0;border-bottom:1px solid var(--ink);vertical-align:top}
+table.t td.n,table.t th.n{text-align:right}
+table.t tr.sub td{padding-top:0}
+table.t tr.tot td{border-bottom:4px solid var(--ink);font-weight:800}
+.money{font-size:20px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.k{font-weight:800}
+.teal{background:var(--teal);padding:14px 16px}
+.teal .f{margin:0;font-size:17px;font-weight:800;font-family:var(--mono);word-break:break-all}
+.alert{border:2px solid var(--red2);padding:14px 16px;margin:16px 0}
+.alert p{margin:0}
+.panel{border:1px solid var(--ink);background:#fff;padding:16px;margin:8px 0 12px}
+.fields{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:flex-end}
+.fields label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700;letter-spacing:.04em}
+input[type=text],input[type=date],input[type=time],input[type=number],input[type=email],input[type=tel],input:not([type]),select,textarea{height:40px;border:1px solid var(--ink);background:#fff;padding:0 10px;font-size:15px;min-width:0}
+textarea{height:auto;padding:10px;width:100%;font-family:var(--mono);font-size:13px}
+input.num{width:96px;text-align:right;font-family:var(--mono);height:36px}
+input[readonly],input:disabled,select:disabled{background:transparent;border-color:#bbb}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:16px;font-weight:700}
+.chk input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--ink)}
+.mark{display:inline-block;min-width:74px;padding:2px 8px;font-size:12px;font-weight:800;letter-spacing:.06em;text-align:center}
+.mark.ok{background:var(--teal)}
+.mark.warn{background:var(--red2);color:#fff}
+.mark.todo{border:1px solid var(--ink)}
+.tag{display:inline-block;font-size:12px;font-weight:800;padding:1px 6px;border:1px solid var(--ink);margin-left:6px;vertical-align:2px}
+.empty{padding:28px 0;font-size:17px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);max-width:min(680px,92vw);background:var(--ink);color:#fff;padding:14px 18px;font-size:15px;font-weight:700;z-index:30}
+.toast.err{background:var(--red2)}
+.nt,.dp{padding:18px 0;border-bottom:1px solid var(--ink)}
+.nh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 16px}
+.dr{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 16px;padding:10px 0 0;border-top:1px dashed #999;margin-top:10px;font-size:15px}
+.needs{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;align-items:center}
+.fl{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 12px;padding:8px 0 8px 14px;border-left:3px solid var(--ink);margin-top:8px;font-size:14px}
+.fl .btns{align-items:center}
+.viewer{position:fixed;inset:0;z-index:20;background:var(--g);display:flex;flex-direction:column}
+.vbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;padding:12px 20px;border-bottom:1px solid var(--ink);font-size:16px}
+.vbody{flex:1 1 auto;min-height:0;overflow:auto;background:#2b2b2b;display:flex;justify-content:center;align-items:flex-start}
+.vbody img{max-width:100%;height:auto;display:block}
+.vbody iframe{width:100%;height:100%;border:0;background:#fff}
+.vnote{margin:0;padding:10px 20px;font-size:13px;border-top:1px solid var(--ink)}
+.in{animation:in .36s steps(6,end) both}
+@keyframes in{from{transform:translateX(-24px)}}
+@media(prefers-reduced-motion:reduce){.in{animation:none}}
+.loading{padding:40px 0;font-size:17px;font-weight:700}
+.daytbl td{padding:8px 12px 8px 0}
+.daytbl tr.off td{color:var(--gray)}
+.daytbl tr.bad td{background:#FBE9E6}
+.hint{font-size:14px;color:var(--gray);margin:10px 0 0;line-height:1.5}
+[hidden]{display:none!important}
+.types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--ink);border:1px solid var(--ink);margin-top:12px}
+.tp{position:relative;display:block;cursor:pointer}
+.tp input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.tp .c{display:flex;flex-direction:column;gap:6px;height:100%;background:#fff;padding:14px 14px 16px}
+.tp .k1{font-size:12px;font-weight:700;letter-spacing:.08em}
+.tp .k2{font-size:34px;line-height:1;font-weight:800;letter-spacing:-.04em}
+.tp .k3{font-size:14px;line-height:1.45;margin-top:6px;word-break:keep-all}
+.tp:hover .c{background:var(--hover)}
+.tp input:checked+.c{background:var(--ink);color:#fff}
+.tp input:focus-visible+.c{outline:3px solid var(--teal);outline-offset:-3px}
+.fields .fg{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700;letter-spacing:.04em}
+.chips{display:flex}
+.fields label.chip{position:relative;display:block;cursor:pointer}
+.chip input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.chip span{display:flex;align-items:center;justify-content:center;width:44px;height:40px;border:1px solid var(--ink);margin-left:-1px;font-size:15px;font-weight:800;background:#fff;letter-spacing:0}
+.chip:first-child span{margin-left:0}
+.chip input:checked+span{background:var(--ink);color:#fff}
+.chip input:focus-visible+span{outline:3px solid var(--teal);outline-offset:2px;position:relative;z-index:1}
+.sum{padding:14px 16px;border:1px solid var(--ink)}
+.sum.ok{background:var(--teal);border-color:var(--teal)}
+.sum.bad{border:2px solid var(--red2)}
+.sum p{margin:0}
+.sum .f{font-size:17px;font-weight:800;font-family:var(--mono)}
+.sum .n2{margin-top:6px;font-weight:700}
+@media(max-width:700px){.types{grid-template-columns:1fr}.tp .c{display:grid;grid-template-columns:1fr 1fr;align-items:center}.tp .k2{font-size:25px}.tp .k3{grid-column:2;grid-row:1/3;margin:0}}
+@media(max-width:1000px){nav.side{max-width:none;flex-basis:100%;flex-direction:row;flex-wrap:wrap;gap:12px 20px;padding:16px 0}nav.side>div{flex:1 1 180px}main{border-left:0;padding-left:0;border-top:1px solid var(--ink)}}
+@media(max-width:760px){header.top,.wrap{padding-left:16px;padding-right:16px}footer{margin:0 16px}.steps .no{font-size:32px}.steps .nm{font-size:15px}}
+@media print{nav.side,header.top,footer,.btns,.steps{display:none}main{border:0;padding:0}}
+</style>
+</head>
+<body>
+<script>window.APP = /*APP*/{}/*APP*/;</script>
+<header class="top">
+  <a id="home" href="#" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"><img id="logo" alt="" src=""></a>
+  <span class="t">장애인일자리사업 지원시스템 — 수행기관</span>
+  <span class="t mono" id="who" style="flex:none"></span>
+</header>
+<div class="wrap">
+  <nav class="side" aria-label="관리 메뉴">
+    <div><p class="grp">매월</p><div class="list">
+      <a class="nv" href="#/close" data-nav="close">월 마감</a>
+      <a class="nv" href="#/docs" data-nav="docs">서식</a>
+      <a class="nv" href="#/check" data-nav="check">서류 점검</a>
+    </div></div>
+    <div><p class="grp">매일</p><div class="list">
+      <a class="nv" href="#/inbox" data-nav="inbox"><span>배치기관 제출</span><span class="nb" id="nb" hidden></span></a>
+      <a class="nv" href="#/person" data-nav="person">근태 입력</a>
+    </div></div>
+    <div><p class="grp">가끔</p><div class="list">
+      <a class="nv" href="#/people" data-nav="people">참여자</a>
+      <a class="nv" href="#/sites" data-nav="sites">배치기관</a>
+      <a class="nv" href="#/holidays" data-nav="holidays">휴일</a>
+      <a class="nv" href="#/settings" data-nav="settings">설정</a>
+      <a class="nv" href="#/log" data-nav="log">변경 기록</a>
+    </div></div>
+  </nav>
+  <main id="main" tabindex="-1"><p class="loading">불러오는 중…</p></main>
+</div>
+<footer>
+  <b id="org">장애인일자리사업</b>
+  <span>원본 기록은 고치거나 지울 수 없어요. 모든 정정은 사유와 처리자가 남아요.</span>
+  <span class="ct">프로그램 문의는 <a id="contact" target="_blank" rel="noopener" href="#"></a>으로 보내 주세요.</span>
+</footer>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<div id="viewer" class="viewer" role="dialog" aria-modal="true" aria-label="서류 보기" hidden></div>
+
+<script>
+'use strict';
+var APP = window.APP || {};
+var S = { boot: null, route: { page: 'close' }, data: {}, open: '', step: 0, busy: false, draft: {}, nd: {}, peopleFilters: {}, closeFilters: {} };
+
+// ── 버전별 이름·로고·문의처(shared/00_Brand.js) ─────────────────────────────
+function brandApply(who) {
+  var B = APP.brand || {};
+  if (B.accent) document.documentElement.style.setProperty('--teal', B.accent);
+  if (B.link) document.documentElement.style.setProperty('--link', B.link);
+  if (B.name) document.title = B.name + ' · ' + B.system + ' — ' + who;
+  var home = document.getElementById('home'), logo = document.getElementById('logo'), mail = document.getElementById('contact');
+  if (B.home) home.href = B.home; else home.removeAttribute('href');
+  logo.alt = B.homeLabel ? B.homeLabel + ' (새 창)' : (B.name || '');
+  if (B.contact) { mail.textContent = B.contact; mail.href = 'mailto:' + B.contact; } else mail.parentNode.hidden = true;
+}
+brandApply('수행기관');
+
+// ── 서버 호출 ─────────────────────────────
+function api(action, payload) {
+  return new Promise(function (resolve, reject) {
+    if (window.google && google.script && google.script.run) {
+      google.script.run
+        .withSuccessHandler(function (s) { var r = JSON.parse(s); r.ok ? resolve(r.data) : reject(new Error(r.error)); })
+        .withFailureHandler(function (e) { reject(e); })
+        .api(action, JSON.stringify(payload || {}));
+    } else {
+      fetch('api', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ action: action, payload: payload || {} }) })
+        .then(function (r) { return r.json(); })
+        .then(function (r) { r.ok ? resolve(r.data) : reject(new Error(r.error)); }, reject);
+    }
+  });
+}
+function docUrl(kind, ym, pid) {
+  var base = APP.docBase || 'doc';
+  return base + (base.indexOf('?') >= 0 ? '&' : '?') + 'doc=' + encodeURIComponent(kind) + '&ym=' + encodeURIComponent(ym) + (pid ? '&pid=' + encodeURIComponent(pid) : '');
+}
+
+// ── 도우미 ─────────────────────────────
+function esc(v) { return String(v === undefined || v === null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
+function won(n) { return String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+function hrs(n) { return String(Math.round((Number(n) || 0) * 100) / 100); }
+function mo(ym) { return +String(ym).slice(5, 7) + '월'; }
+function ymFull(ym) { return ym.slice(0, 4) + '년 ' + mo(ym); }
+function ymAdd(ym, n) { var y = +ym.slice(0, 4), m = +ym.slice(5, 7) - 1 + n; y += Math.floor(m / 12); m = ((m % 12) + 12) % 12; return y + '-' + (m < 9 ? '0' : '') + (m + 1); }
+var DOW = ['일', '월', '화', '수', '목', '금', '토'];
+function dlabel(d) { if (!d) return ''; var p = d.split('-'); var w = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])).getUTCDay(); return (+p[1]) + '.' + (+p[2]) + '(' + DOW[w] + ')'; }
+function isAdmin() { return S.boot && S.boot.user.role === '관리자'; }
+/** 사업유형을 지침의 이름으로: 시간제 → 일반형 시간제, 복지 → 복지일자리 */
+function tlabel(t) { var L = (S.boot && S.boot.typeLabels) || {}; return L[t] || t || ''; }
+function say(text, err) {
+  var t = document.getElementById('toast');
+  t.textContent = text; t.className = 'toast' + (err ? ' err' : ''); t.hidden = false;
+  clearTimeout(say.timer); say.timer = setTimeout(function () { t.hidden = true; }, err ? 7000 : 3500);
+}
+function fail(e) { say(e && e.message ? e.message : String(e), true); }
+function formData(el) {
+  var box = el.closest('[data-form]') || el.closest('form');
+  var o = {};
+  if (!box) return o;
+  box.querySelectorAll('[name]').forEach(function (i) {
+    if (i.type === 'radio') { if (i.checked) o[i.name] = i.value; else if (o[i.name] === undefined) o[i.name] = ''; return; }
+    o[i.name] = i.type === 'checkbox' ? i.checked : i.value.trim();
+  });
+  return o;
+}
+function hero(label, title, side, extra) {
+  return '<section class="hero"><div class="l"><div class="mnav"><p class="lab">' + label + '</p>' + (extra || '') + '</div><h1>' + title + '</h1></div>' +
+    (side ? '<p class="r">' + side + '</p>' : '') + '</section>';
+}
+function monthNav(ym, page) {
+  return '<a class="b2" href="#/' + page + '/' + ymAdd(ym, -1) + '">‹ ' + mo(ymAdd(ym, -1)) + '</a><a class="b2" href="#/' + page + '/' + ymAdd(ym, 1) + '">' + mo(ymAdd(ym, 1)) + ' ›</a>';
+}
+function opt(list, cur) { return list.map(function (v) { var val = Array.isArray(v) ? v[0] : v, lab = Array.isArray(v) ? v[1] : v; return '<option value="' + esc(val) + '"' + (String(cur) === String(val) ? ' selected' : '') + '>' + esc(lab) + '</option>'; }).join(''); }
+function loading() { return '<p class="loading">불러오는 중…</p>'; }
+
+// ── 화면 이동 ─────────────────────────────
+function parseRoute() {
+  var p = location.hash.replace(/^#\/?/, '').split('/');
+  var dec = function (x) { try { return decodeURIComponent(x || ''); } catch (e) { return ''; } };
+  var r = { page: p[0] || 'close', a: dec(p[1]), b: dec(p[2]) };
+  var YM = /^(19|20)\d{2}-(0[1-9]|1[0-2])$/;
+  // 주소에 들어온 값은 정해진 모양일 때만 쓴다(화면에 그대로 찍히지 않게)
+  if (r.page === 'close' || r.page === 'docs' || r.page === 'check' || r.page === 'inbox') { if (!YM.test(r.a)) r.a = ''; r.b = ''; }
+  else if (r.page === 'person') { if (!/^P\d{1,6}$/.test(r.a)) r.a = ''; if (!YM.test(r.b)) r.b = ''; }
+  else if (r.page === 'holidays') { if (!/^(19|20)\d{2}$/.test(r.a)) r.a = ''; r.b = ''; }
+  else if (r.page === 'log') { r.a = r.a.slice(0, 60); r.b = ''; }
+  else { r.a = ''; r.b = ''; }
+  return r;
+}
+function hasDraft() { var m = S.data.month; return !!m && !m.locked && S.route.page === 'close' && Object.keys(S.draft).length > 0; }
+/** 칸에 넣었지만 아직 저장하지 않은 공제액을 저장한다. 바뀐 사람 수를 돌려준다. */
+function saveDraft() {
+  var m = S.data.month;
+  if (!hasDraft()) return Promise.resolve(0);
+  var known = {};
+  m.pay.forEach(function (x) { known[x.id] = 1; });
+  var items = Object.keys(S.draft).filter(function (id) { return known[id]; }).map(function (id) {
+    var v = {};
+    Object.keys(S.draft[id]).forEach(function (k) { v[k] = String(S.draft[id][k] === null || S.draft[id][k] === undefined ? '' : S.draft[id][k]).replace(/[,원\s]/g, ''); });
+    return { pid: id, values: v };
+  });
+  return api('settle.save', { ym: m.ym, items: items }).then(function (r) { S.draft = {}; return r.changed; });
+}
+function route() {
+  var r = parseRoute();
+  if (!Object.prototype.hasOwnProperty.call(PAGES, r.page)) { location.hash = '#/close'; return; }
+  var same = S.route.page === r.page && S.route.a === r.a && S.route.b === r.b;
+  if (!same && hasDraft() && !window.confirm('저장하지 않은 공제액이 있어요. 버리고 이동할까요?')) { location.hash = S.hash || '#/close'; return; }
+  if (r.page === 'close' && S.closeFilterMonth !== (r.a || S.boot.defaultYm)) {
+    S.closeFilterMonth = r.a || S.boot.defaultYm;
+    S.closeFilters = {};
+  }
+  S.route = r;
+  S.hash = location.hash;
+  if (!same) { S.personImport = null; S.open = ''; S.draft = {}; S.step = 0; S.copied = false; S.issued = null; viewerClose(); }
+  // Apps Script 웹 앱에서는 화면이 틀(iframe) 안에 있어, 바깥 주소에도 지금 화면을 적어 둔다(새로 고침·주소 공유용)
+  try { if (window.google && google.script && google.script.history) google.script.history.replace(null, null, location.hash.replace(/^#/, '')); } catch (e) {}
+  document.querySelectorAll('[data-nav]').forEach(function (a) { a.setAttribute('aria-current', a.getAttribute('data-nav') === r.page ? 'page' : 'false'); });
+  render();
+  return load().then(function () { render(); }, function (e) { fail(e); S.data.error = e.message; render(); });
+}
+/** 응답이 늦게 와도 지금 보고 있는 화면일 때만 쓴다 — 달을 빨리 넘길 때 앞 달 자료가 덮어쓰지 않게 */
+function current(r) { return S.route === r; }
+function load() {
+  var r = S.route, ym;
+  if (r.page === 'close') { ym = r.a || S.boot.defaultYm; return api('month', { ym: ym }).then(function (d) { if (!current(r)) return; S.data.month = d; if (!S.step) S.step = d.locked ? 4 : ((d.flags.length || d.docs.received < d.docs.total || d.inbox.notices) ? 1 : 2); }); }
+  if (r.page === 'inbox') { ym = r.a || S.boot.defaultYm; return api('inbox', { ym: ym }).then(function (d) { S.boot.inbox = d.count; badge(); if (current(r)) S.data.inbox = d; }); }
+  if (r.page === 'person') {
+    ym = r.b || S.boot.defaultYm;
+    var p1 = S.data.people ? Promise.resolve(S.data.people) : api('people').then(function (d) { S.data.people = d; });
+    return p1.then(function () { if (!r.a) { S.data.person = null; return; } return api('person', { pid: r.a, ym: ym }).then(function (d) { S.data.person = d; }); });
+  }
+  if (r.page === 'docs') { ym = r.a || S.boot.defaultYm; return api('month', { ym: ym }).then(function (d) { if (current(r)) S.data.month = d; }); }
+  if (r.page === 'check') { ym = r.a || S.boot.defaultYm; return api('inspection', { ym: ym }).then(function (d) { if (current(r)) S.data.check = d; }); }
+  if (r.page === 'people' || r.page === 'sites') return api('people').then(function (d) { S.data.people = d; });
+  if (r.page === 'holidays') return api('holidays', { year: r.a || S.boot.today.slice(0, 4) }).then(function (d) { S.data.holidays = d; });
+  if (r.page === 'settings') return api('settings').then(function (d) { S.data.settings = d; });
+  if (r.page === 'log') return api('audit', { q: r.a || '' }).then(function (d) { S.data.log = d; });
+  return Promise.resolve();
+}
+function render() {
+  var main = document.getElementById('main');
+  var y = window.scrollY;
+  main.innerHTML = PAGES[S.route.page]();
+  window.scrollTo(0, y);
+  afterRender();
+}
+function reload(msg) { return load().then(function () { render(); if (msg) say(msg); }, fail); }
+function busy(btn, p) {
+  if (S.busy) return Promise.resolve();
+  S.busy = true;
+  var old = btn ? btn.textContent : '';
+  if (btn) { btn.disabled = true; btn.textContent = '처리 중…'; }
+  return p().then(function (x) { S.busy = false; return x; }, function (e) { S.busy = false; if (btn) { btn.disabled = false; btn.textContent = old; } fail(e); });
+}
+
+var PAGES = {};
+var ACTS = {};
+var CHANGES = {};
+var FLAG = { NO_OUT: '퇴근 누락', NO_IN: '출근 누락', NO_RECORD: '기록 없음', LATE: '지각·조퇴 처리', NO_SCHEDULE: '근무일정 없음', SCHEDULE: '근무일정 오류', HOURS: '근무시간 기준', SICK_OVER: '병가 한도', LEAVE_OVER: '연가 한도', RATE: '단가 없음', DEDUCTION: '공제 확인', DATA: '시트 값 오류', OFF_PUNCH: '근무 없는 날 기록', MIN_CHECK: '지각·조퇴 분 확인' };
+
+// ════════ 월 마감 ════════
+PAGES.close = function () {
+  var m = S.data.month;
+  var ym = S.route.a || S.boot.defaultYm;
+  if (!m || m.ym !== ym) return hero('01 / 월 마감', mo(ym) + ' 마감', '', monthNav(ym, 'close')) + loading();
+  var side = m.locked ? '확정되어 잠겨 있어요. 서식은 확정할 때 찍어 둔 값으로 만들어져요.'
+    : (m.today <= m.last ? '아직 ' + mo(m.ym) + '이에요. 지금 숫자는 오늘까지 기록으로 만든 초안이고, 남은 날은 근무로 보고 계산해요.'
+      : '출퇴근 기록과 근태 입력으로 초안을 자동으로 만들었어요. 담당자가 확인하고 확정해야 끝나요. 저절로 확정되지 않아요.');
+  var labels = ['확인 필요 해결', '인건비 검토', '확정'];
+  var cur = m.locked ? 4 : S.step;
+  var steps = '<div class="steps" role="group" aria-label="마감 단계">' + labels.map(function (l, i) {
+    var n = i + 1, done = cur > n, act = cur === n;
+    return '<button data-act="step" data-n="' + n + '" class="' + (done ? 'done' : '') + '"' + (act ? ' aria-current="step"' : '') + '><span class="cap">' + (done ? '끝남' : act ? '지금 단계' : '다음') + '</span><span style="display:flex;align-items:baseline;gap:12px"><span class="no">0' + n + '</span><span class="nm">' + l + '</span></span></button>';
+  }).join('') + '</div>';
+  var body = cur === 1 ? closeStep1(m) : cur === 2 ? closeStep2(m) : cur === 3 ? closeStep3(m) : closeDone(m);
+  return hero('01 / 월 마감 · ' + ymFull(m.ym), mo(m.ym) + ' 마감', side, monthNav(m.ym, 'close')) + steps + body;
+};
+
+function filterSelect(label, name, choices, current) {
+  return '<label>' + esc(label) + '<select data-filter="' + name + '">' + opt(choices, current || '') + '</select></label>';
+}
+
+function uniqueChoices(values, label) {
+  return Array.from(new Set(values)).filter(Boolean).sort(function (a, b) { return a.localeCompare(b, 'ko'); })
+    .map(function (value) { return [value, label ? label(value) : value]; });
+}
+
+function closeFilters(m) {
+  var f = S.closeFilters;
+  var sites = uniqueChoices(m.people.map(function (p) { return p.siteName; }).concat(m.flags.map(function (p) { return p.siteName; })));
+  var types = uniqueChoices(m.flags.map(function (p) { return p.code; }), function (code) { return FLAG[code] || code; });
+  return '<div class="fields" style="margin:16px 0" data-filters="close">' +
+    filterSelect('배치기관', 'site', [['', '전체 배치기관'], ['none', '배치기관 없음']].concat(sites.map(function (v) { return ['site:' + v[0], v[1]]; })), f.site) +
+    filterSelect('확인 항목', 'flag', [['', '전체 항목']].concat(types), f.flag) +
+    filterSelect('근무상황일지', 'docs', [['', '전체 수령 상태'], ['missing', '미수령만']], f.docs) +
+    '<button class="b2 sm" data-act="filter-reset">필터 초기화</button></div>';
+}
+
+function closeStep1(m) {
+  var flags = m.flags;
+  var h = '<section class="in" style="padding:28px 0 40px"><p class="big"' + (flags.length ? ' style="color:var(--red)"' : '') + '>' + flags.length + '<small> 건 남음</small></p>';
+  h += closeFilters(m);
+  if (flags.length) {
+    h += '<p class="hint" data-flag-count role="status"></p>';
+    h += '<div class="scroll" style="margin-top:24px"><table class="t" style="min-width:820px"><thead><tr><th style="width:120px">종류</th><th style="width:170px">참여자 · 배치기관</th><th>내용</th><th style="width:300px">처리</th></tr></thead><tbody>';
+    flags.forEach(function (f, i) {
+      var key = 'flag' + i;
+      var act = '';
+      if (f.code === 'NO_OUT' || f.code === 'NO_IN') act = '<button class="b1 sm" data-act="open" data-key="' + key + '">' + (f.code === 'NO_OUT' ? '퇴근' : '출근') + ' 시각 넣기</button>';
+      else if (f.code === 'NO_RECORD') act = '<button class="b1 sm" data-act="open" data-key="' + key + '">처리하기</button>';
+      else if (f.code === 'MIN_CHECK') act = '<span class="btns"><button class="b1 sm" data-act="open" data-key="' + key + '">분 넣기</button><a class="b2 sm" href="#/person/' + esc(f.pid) + '/' + m.ym + '">근태 입력 보기</a></span>';
+      else if (f.code === 'LATE' || (f.code === 'LEAVE_OVER' && f.only === '공제')) {
+        // 연가가 없거나(복지일자리) 남지 않았으면 임금에서 공제만 고를 수 있다
+        act = '<span class="btns">' + (f.only === '공제' ? '' : '<button class="b1 sm" data-act="late" data-pid="' + esc(f.pid) + '" data-v="연가">연가에서 차감</button>') +
+          '<button class="' + (f.only === '공제' ? 'b1' : 'b2') + ' sm" data-act="late" data-pid="' + esc(f.pid) + '" data-v="공제">임금에서 공제</button></span>';
+      }
+      else if (f.code === 'HOURS' && /근무 없는 날/.test(f.text)) act = '<a class="b2 sm" href="#/person/' + esc(f.pid) + '/' + m.ym + '">근무 없는 날 넣기</a>';
+      else if (f.code === 'NO_SCHEDULE' || f.code === 'SCHEDULE' || f.code === 'HOURS') act = '<a class="b2 sm" href="#/person/' + esc(f.pid) + '/' + m.ym + '">근무일정 ' + (f.code === 'NO_SCHEDULE' ? '넣기' : '고치기') + '</a>';
+      else if (f.code === 'SICK_OVER' || f.code === 'LEAVE_OVER' || f.code === 'OFF_PUNCH') act = '<a class="b2 sm" href="#/person/' + esc(f.pid) + '/' + m.ym + '">근태 입력 고치기</a>';
+      else if (f.code === 'DEDUCTION') act = '<button class="b2 sm" data-act="step" data-n="2">인건비 검토</button>';
+      else if (f.code === 'DATA') act = '<span class="gray" style="font-size:14px">구글 시트에서 고친 뒤 이 화면을 새로 고쳐 주세요</span>';
+      else act = '<a class="b2 sm" href="#/settings">설정 보기</a>';
+      h += '<tr data-flag-index="' + i + '"><td class="k' + (f.code === 'LATE' ? '' : ' red') + '">' + esc(FLAG[f.code] || f.code) + '</td><td><b>' + esc(f.name) + '</b><br><span class="gray">' + esc(f.siteName) + '</span></td><td>' + esc(f.label ? f.label + ' ' : '') + esc(f.text) +
+        (f.pid ? '<br><a href="#/person/' + esc(f.pid) + '/' + m.ym + '" class="gray" style="font-size:14px">이달 기록 보기</a>' : '') + '</td><td>' + act + '</td></tr>';
+      if (S.open === key) h += '<tr class="sub" data-flag-index="' + i + '" data-filter-detail><td colspan="4">' + flagForm(f) + '</td></tr>';
+    });
+    h += '</tbody></table></div>';
+  } else {
+    h += '<p class="hint" style="font-size:16px">출퇴근 기록과 근태 입력에서 더 확인할 것이 없어요.</p>';
+  }
+  if (m.notes && m.notes.length) {
+    h += '<div class="alert"><p class="k">확인해 두면 좋은 것 (확정을 막지는 않아요)</p><p style="margin-top:6px">' + m.notes.map(function (n) { return '<b>' + esc(n.name) + '</b> · ' + esc(n.text); }).join('<br>') + '</p></div>';
+  }
+  // 배치기관이 알린 근태 · 올린 서류
+  if (m.inbox && (m.inbox.notices || m.inbox.files)) {
+    h += '<div class="alert"' + (m.inbox.notices ? '' : ' style="border-color:var(--ink)"') + '><p class="k' + (m.inbox.notices ? ' red' : '') + '">배치기관 제출</p><p style="margin-top:6px">' +
+      [m.inbox.notices ? '배치기관이 알린 근태 ' + m.inbox.notices + '건을 아직 처리하지 않았어요(확정하려면 반영하거나 돌려보내야 해요).' : '', m.inbox.files ? '확인을 기다리는 서류가 ' + m.inbox.files + '건 있어요.' : ''].filter(Boolean).join('<br>') +
+      '</p><div class="btns" style="margin-top:10px"><a class="b1 sm" href="#/inbox/' + m.ym + '">배치기관 제출 보기</a></div></div>';
+  }
+  // 근무상황일지 수령
+  var docs = m.docs;
+  h += '<div style="margin-top:32px" class="rows"><div class="row"><span>근무상황일지(서식17-1) 서명 · 배치기관 확인 받음</span><b' + (docs.received < docs.total ? ' class="red"' : '') + '>' + docs.received + ' / ' + docs.total + ' 받음</b></div>';
+  h += '<p class="hint" data-doc-count role="status"></p>';
+  m.people.forEach(function (p, i) {
+    var got = p.docReceived === '받음';
+    h += '<div class="row" style="font-size:15px" data-doc-index="' + i + '"><span><b>' + esc(p.name) + '</b> <span class="gray">· ' + esc(p.siteName) + ' · ' + esc(p.method === '수기' ? '종이 일지' : '배치기관 체크') + '</span></span>' +
+      (m.locked ? '<b>' + (got ? '받음' : '안 받음') + '</b>' : '<span class="btns"><a class="b2 sm" target="_blank" rel="noopener" href="' + esc(docUrl('17-1', m.ym, p.id)) + '">일지 인쇄 ↗</a>' +
+        (got && p.docFile ? '<a class="b2 sm" href="#/inbox/' + m.ym + '">받음 ✓ · 올린 서류 보기</a>'
+          : '<button class="' + (got ? 'b2' : 'b1') + ' sm" data-act="doc-recv" data-pid="' + esc(p.id) + '" data-v="' + (got ? '' : '받음') + '">' + (got ? '받음 ✓ · 취소' : '종이로 받음 표시') + '</button>') + '</span>') + '</div>';
+  });
+  h += '</div><div class="btns" style="margin-top:24px"><a class="b2" target="_blank" rel="noopener" href="' + esc(docUrl('17-1', m.ym)) + '">근무상황일지 전체 인쇄 ↗</a><button class="b1" data-act="step" data-n="2">다음 · 인건비 검토</button></div></section>';
+  return h;
+}
+
+function flagForm(f) {
+  if (f.code === 'MIN_CHECK') {
+    var mm = f.minutes || {};
+    var first = !mm.late && mm.early ? '조퇴' : '지각';
+    return '<div class="panel in" data-form><div class="fields"><input type="hidden" name="pid" value="' + esc(f.pid) + '"><input type="hidden" name="from" value="' + esc(f.date) + '">' +
+      '<label>무엇<select name="kind">' + opt(['지각', '조퇴'], first) + '</select></label>' +
+      '<label>실제로 빠진 분<input class="num" name="minutes" inputmode="numeric" required style="width:110px"></label>' +
+      '<label style="flex:1 1 240px">사유 · 확인한 방법 (꼭 적기)<input name="reason" placeholder="예: 점심시간(12:00–13:00) 빼고 240분 — 배치기관 확인"></label>' +
+      '<button class="b1" data-act="entry-save">저장</button><button class="b2" data-act="open" data-key="">닫기</button></div>' +
+      '<p class="hint">넣은 분이 기록으로 잡힌 분 대신 쓰여요. 기록상 지각과 조퇴가 둘 다 있으면 둘 다 넣어 주세요. 외출과 같은 시간이었으면 ‘근태 입력 보기’에서 외출 입력을 취소해 주세요. 하루를 다 쉬었으면 결근·연가로 넣어요.</p></div>';
+  }
+  if (f.code === 'NO_OUT' || f.code === 'NO_IN') {
+    var kind = f.code === 'NO_OUT' ? '퇴근시각' : '출근시각';
+    return '<div class="panel in" data-form><div class="fields"><input type="hidden" name="pid" value="' + esc(f.pid) + '"><input type="hidden" name="from" value="' + esc(f.date) + '"><input type="hidden" name="kind" value="' + kind + '">' +
+      '<label>' + (kind === '퇴근시각' ? '퇴근' : '출근') + ' 시각<input type="time" name="time" required></label>' +
+      '<label style="flex:1 1 260px">사유 · 확인한 방법 (꼭 적기)<input name="reason" placeholder="예: 배치기관 담당자 확인 — 정시 퇴근"></label>' +
+      '<label style="flex:1 1 180px">근거 (선택)<input name="basis" placeholder="예: 배치기관 통화 3.2"></label>' +
+      '<button class="b1" data-act="entry-save">저장</button><button class="b2" data-act="open" data-key="">닫기</button></div>' +
+      '<p class="hint">원본 기록은 그대로 두고, 정정 기록이 따로 남아요.</p></div>';
+  }
+  return '<div class="panel in" data-form><div class="fields"><input type="hidden" name="pid" value="' + esc(f.pid) + '"><input type="hidden" name="from" value="' + esc(f.date) + '">' +
+    '<label>무엇으로 처리할까요<select name="kind">' + opt([['근무', '근무로 인정'], '결근', '연가', '병가', '공가', '특별휴가']) + '</select></label>' +
+    '<label style="flex:1 1 240px">사유 (근무 인정·결근은 꼭 적기)<input name="reason" placeholder="예: 종이 일지·배치기관 확인으로 근무 확인"></label>' +
+    '<label style="flex:1 1 180px">근거<input name="basis" placeholder="예: 근태신청서 3.2 · 진단서"></label>' +
+    '<button class="b1" data-act="entry-save">저장</button><button class="b2" data-act="open" data-key="">닫기</button></div>' +
+    '<p class="hint">결근은 그 주 주휴도 생기지 않아요. 연가·병가·공가는 임금에서 빠지지 않아요.</p></div>';
+}
+
+function missText(p) {
+  var g = {};
+  p.items.forEach(function (i) {
+    if (i.kind === '미발생 주휴') return;
+    var k = i.kind;
+    g[k] = g[k] || { n: 0, h: 0 }; g[k].n++; g[k].h += i.hours;
+  });
+  var parts = Object.keys(g).map(function (k) { return k === '지각·조퇴·외출' ? k + ' ' + hrs(g[k].h) + '시간' : k.replace(' 미근로', '') + ' ' + g[k].n + '일 · ' + hrs(g[k].h) + '시간'; });
+  var extra = [];
+  ['병가', '연가', '공가', '특별휴가'].forEach(function (k) { if (p.counts[k]) extra.push(k + ' ' + p.counts[k] + '일'); });
+  if (p.lateTotal) extra.push('지각·조퇴 ' + p.lateTotal + '분' + (p.lateChoice ? '(' + p.lateChoice + ')' : ''));
+  return (parts.length ? parts.join(', ') : '없음') + (extra.length ? '<br><span class="gray">' + esc(extra.join(' · ')) + '</span>' : '');
+}
+function holText(p) {
+  var d = p.items.filter(function (i) { return i.kind === '미발생 주휴'; });
+  if (!d.length) return '없음';
+  return d.length + '일 · ' + hrs(d.reduce(function (s, i) { return s + i.hours; }, 0)) + '시간';
+}
+
+function payTable(m, readonly) {
+  var byId = {};
+  m.people.forEach(function (p) { byId[p.id] = p; });
+  var h = '<div class="scroll"><table class="t" style="min-width:860px"><thead><tr><th>참여자</th><th>미근로</th><th>미발생 주휴</th><th class="n">차감</th><th class="n">세전 임금</th><th style="width:110px"></th></tr></thead><tbody>';
+  m.pay.forEach(function (r) {
+    var p = byId[r.id] || { items: [], counts: {}, lateTotal: 0 };
+    var key = 'pay' + r.id;
+    var open = S.open === key;
+    var minus = r.method === '월 임금에서 차감' ? r.monthly - r.wage : null;
+    h += '<tr><td><b style="font-size:16px">' + esc(r.name) + '</b><br><span class="gray">' + esc([r.siteName, tlabel(r.type)].filter(Boolean).join(' · ')) + '</span></td><td>' + missText(p) + '</td><td>' + holText(p) + '</td>' +
+      '<td class="n">' + (minus === null ? '<span class="gray">' + esc(r.method) + '</span>' : won(minus)) + '</td><td class="n money">' + (r.error ? '<span class="red">계산 불가</span>' : won(r.wage)) + '</td>' +
+      '<td><button class="b2 sm" data-act="open" data-key="' + (open ? '' : key) + '" aria-expanded="' + open + '">' + (open ? '산식 닫기' : '산식 보기') + '</button></td></tr>';
+    if (open) {
+      var basis = p.items.map(function (i) { return (i.label ? i.label + ' ' : '') + i.kind + ' ' + hrs(i.hours) + '시간' + (i.reason ? ' — ' + i.reason : ''); });
+      h += '<tr class="sub"><td colspan="6"><div class="teal in"><p class="f">' + esc(r.formula) + '</p>' +
+        (r.lines.length ? '<p style="margin:8px 0 0;font-size:15px;font-weight:700">' + r.lines.map(function (l) { return esc(l.text) + ' = ' + won(l.amount) + '원' + (l.dates ? ' <span style="font-weight:400">(' + esc(l.dates) + ')</span>' : ''); }).join('<br>') + '</p>' : '') +
+        (basis.length ? '<p style="margin:8px 0 0;font-size:14px">' + esc(basis.join(' · ')) + '</p>' : '') +
+        '<p style="margin:8px 0 0;font-size:14px">근로시간(A) ' + hrs(r.A) + ' · 주휴(B) ' + hrs(r.B) + ' · 미근로(C) ' + hrs(r.C) + ' · 미주휴(D) ' + hrs(r.D) + ' · ' + esc(r.method) +
+        ' · <a href="#/person/' + esc(r.id) + '/' + m.ym + '">날짜별 기록</a></p>' +
+        (p.leave ? '<p style="margin:8px 0 0;font-size:14px">' + esc(p.leave) + '</p>' : '') +
+        (p.warnings && p.warnings.length ? '<p style="margin:8px 0 0;font-weight:800">' + esc(p.warnings.join(' ')) + '</p>' : '') + '</div></td></tr>';
+    }
+  });
+  h += '<tr class="tot"><td style="font-size:16px">합계 ' + m.pay.length + '명</td><td></td><td></td><td></td><td class="n" style="font-size:26px;letter-spacing:-.03em">' + won(m.totals.wage) + '</td><td></td></tr></tbody></table></div>';
+  return h;
+}
+
+var DED = [['국민연금', '국민연금'], ['건강보험', '건강보험'], ['장기요양보험', '장기요양'], ['고용보험', '고용보험'], ['소득세', '소득세·지방세'], ['환급환수', '환급·환수']];
+function deductionDetails(r, draft) {
+  var e = r.estimate;
+  if (!e || (e.taxable === undefined && !e.notes.length)) return '';
+  var controls = [
+    ['공제가족수', '가족 수 (본인 포함)', 1], ['공제자녀수', '그중 8~20세 자녀', 0],
+    ['원천징수율', '징수율 (%)', 100], ['비과세액', '비과세액', 0]
+  ];
+  if (r.type !== '복지') controls.push(['기준소득월액', '연금 기준소득월액', e.pensionBase], ['보수월액', '건강보험 보수월액', e.healthBase]);
+  var info = e.taxable === undefined ? '입력값 확인 필요' : '과세급여 ' + won(e.taxable) + '원';
+  if (e.income !== undefined) info += ' · 간이세액표 기준 소득세 ' + won(e.income) + '원 + 지방세 ' + won(e.local) + '원';
+  return '<tr><td colspan="8"><details data-profile="' + esc(r.id) + '"><summary style="cursor:pointer">' +
+    esc(tlabel(r.type)) + ' · ' + (e.manual.length ? '직접 입력 ' + esc(e.manual.join(', ')) : '자동 계산') +
+    ' · 이번 달 계산 기준 변경</summary><div class="fields" style="margin:12px 0">' +
+    controls.map(function (c) {
+      var key = c[0], val = draft[key] !== undefined ? draft[key] : e.profile[key];
+      return '<label>' + c[1] + '<input inputmode="numeric" data-param="' + key + '" placeholder="' + c[2] + '" value="' + esc(val) + '"></label>';
+    }).join('') + '</div><p class="hint">' + esc(info) + ' · 징수율은 80, 100, 120 중 선택해요. 저장하면 다시 계산돼요.</p></details>' +
+    (e.notes.length ? '<p class="hint red">' + esc(e.notes.join(' / ')) + '</p>' : '') + '</td></tr>';
+}
+function dedTable(m) {
+  var lock = m.locked;
+  var byId = {};
+  m.people.forEach(function (p) { byId[p.id] = p; });
+  var h = (!lock && Object.keys(S.draft).length ? '<p class="k red" style="margin:0 0 8px">아직 저장하지 않은 값이 있어요. 다음 단계로 넘어가면 저장돼요.</p>' : '') +
+    '<div class="scroll" data-form="ded"><table class="t" style="min-width:900px"><thead><tr><th>참여자</th>' + DED.map(function (d) { return '<th class="n">' + d[1] + '</th>'; }).join('') + '<th class="n">실지급액</th></tr></thead><tbody>';
+  m.pay.forEach(function (r) {
+    var dr = lock ? {} : (S.draft[r.id] || {}); // 확정된 달에는 저장 안 된 입력을 보여 주지 않는다
+    h += '<tr data-pid="' + esc(r.id) + '" data-wage="' + r.wage + '"><td><b>' + esc(r.name) + '</b></td>' + DED.map(function (d) {
+      // 확정된 달은 확정본 값, 아니면 저장된 정산 값(칸에 넣고 아직 저장 안 한 값이 있으면 그 값)
+      var auto = !lock && r.estimate && r.estimate.values[d[0]];
+      var v = dr[d[0]] !== undefined ? dr[d[0]] : (d[0] === '환급환수' ? (r.adjust || '') : r.deductions[d[0]]);
+      var direct = !lock && (dr[d[0]] !== undefined ? dr[d[0]] !== '' : r.estimate && r.estimate.manual.indexOf(d[0]) >= 0);
+      if (v === '' && typeof auto === 'number') v = auto;
+      return '<td class="n"><input class="num" inputmode="numeric" data-ded="' + d[0] + '" aria-label="' + esc(r.name + ' ' + d[1]) + '" value="' + esc(v) + '" data-auto="' + (typeof auto === 'number' ? auto : '') + '"' + (direct ? ' style="background:#fff1ce"' : '') + (lock ? ' readonly' : '') + '></td>';
+    }).join('') + '<td class="n money" data-net>' + won(r.net) + '</td></tr>';
+    if (!lock) h += deductionDetails(r, dr);
+  });
+  h += '</tbody></table></div>';
+  if (!lock) {
+    h += '<div class="btns" style="margin-top:14px"><button class="b1" data-act="ded-save">공제액 저장</button><button class="b2" data-act="ded-prev">지난달 값 가져오기</button><button class="b2" data-act="open" data-key="' + (S.open === 'paste' ? '' : 'paste') + '">엑셀에서 붙여 넣기</button></div>';
+    if (S.open === 'paste') {
+      h += '<div class="panel in" data-form><p style="margin:0 0 8px;font-weight:700">엑셀(4대보험 고지 내역 등)에서 머리글 줄까지 복사해 붙여 넣으세요.</p><p class="hint" style="margin:0 0 10px">머리글 예: 성명 · 국민연금 · 건강보험 · 장기요양보험 · 고용보험 · 소득세. 이름이 같은 참여자 칸에 채우고, 저장은 따로 눌러야 해요.</p>' +
+        '<textarea name="paste" rows="7" placeholder="성명&#9;국민연금&#9;건강보험&#9;장기요양보험&#9;고용보험&#9;소득세"></textarea><div class="btns" style="margin-top:10px"><button class="b1" data-act="ded-paste">칸에 채우기</button></div></div>';
+    }
+  }
+  return h;
+}
+
+function closeStep2(m) {
+  var rates = m.rates.map(function (r) { return r.type + (r.monthly ? ' 월 ' + won(r.monthly) + '원' : '') + ' · 시급 ' + won(r.hourly) + '원'; }).join(' / ');
+  var h = '<section class="in" style="padding:24px 0 40px"><div class="sh"><p class="lab">02 / 인건비 ' + (m.locked ? '확정본' : '초안') + '</p><p style="margin:0;font-size:14px;font-weight:700" class="gray">' + esc(m.ym.slice(0, 4)) + '년 단가 · ' + esc(rates) + '</p></div>' +
+    payTable(m) + '<p class="hint">지침 계산 예시로 검증한 산식을 그대로 써요. 1일 임금액과 주휴 1일분은 10원 미만을 올리고, 지각·조퇴 공제는 10원 미만을 버려요.</p>';
+  h += '<div style="margin-top:36px"><div class="sh"><p class="lab">03 / 공제 · 실지급액</p><p style="margin:0;font-size:14px;font-weight:700" class="gray">산재보험은 사업주 부담</p></div>' +
+    (m.locked ? '' : '<p class="hint">2026·2027년 전일제와 시간제는 연금·건강·요양·고용, 복지일자리는 고용보험을 자동 계산해요. 소득세는 본인 1명·징수율 100% 기준이에요. 이름 아래에서 이번 달 기준을 바꿀 수 있어요.</p><p class="hint">노란 칸은 직접 입력한 금액이에요. 고지액과 다르면 수정하고, 면제는 0을 넣으세요. 값을 지우고 저장하면 자동 계산으로 돌아가요.</p>') + dedTable(m) + '</div>';
+  h += '<div class="btns" style="margin-top:28px">' +
+    '<a class="b2" target="_blank" rel="noopener" href="' + esc(docUrl('20', m.ym)) + '">보수대장(서식20) 미리보기 ↗</a>' +
+    '<a class="b2" target="_blank" rel="noopener" href="' + esc(docUrl('21', m.ym)) + '">임금명세서(서식21) 미리보기 ↗</a>' +
+    (m.locked ? '' : '<button class="b1" data-act="step" data-n="3">다음 · 확정</button>') + '</div></section>';
+  return h;
+}
+
+function closeStep3(m) {
+  var c = m.canClose;
+  var h = '<section class="in" style="padding:28px 0 40px"><div class="stats" style="border-top:1px solid var(--ink)">' +
+    '<div><p class="cap">참여자</p><p class="v">' + m.totals.count + '<small>명</small></p></div>' +
+    '<div><p class="cap">세전 합계</p><p class="v">' + won(m.totals.wage) + '<small>원</small></p></div>' +
+    '<div><p class="cap">실지급 합계</p><p class="v">' + won(m.totals.net) + '<small>원</small></p></div></div>';
+  if (c.blockers.length) h += '<div class="alert"><p class="k red">아직 확정할 수 없어요</p><p style="margin-top:6px">' + c.blockers.map(esc).join('<br>') + '</p></div>';
+  if (c.warnings && c.warnings.length) h += '<div class="alert" style="border-color:var(--ink)"><p class="k">확정 전에 확인해 주세요 (확정을 막지는 않아요)</p><p style="margin-top:6px">' + c.warnings.map(esc).join('<br>') + '</p><div class="btns" style="margin-top:10px"><a class="b2 sm" href="#/inbox/' + m.ym + '">배치기관 제출 보기</a></div></div>';
+  h += '<p style="margin:24px 0 0;font-size:20px;line-height:1.5;font-weight:800;max-width:660px">확정하면 ' + mo(m.ym) + ' 기록이 잠겨요. 이후에 바꾸려면 관리자가 사유를 적고 잠금을 풀어야 하고, 그 기록도 남아요.</p>' +
+    '<p class="hint" style="max-width:660px;font-size:15px">확정과 함께 보수대장 · 임금명세서 · 근무상황일지 · 근태 신청서 PDF와 전산 입력표, 시트 사본이 보관 폴더에 저장돼요. 전산시스템 입력표는 확정한 뒤에 복사할 수 있어요. 임금 지급일은 ' + esc(dlabel(m.payDay)) + '이에요.</p>';
+  h += '<div data-form>';
+  if (c.needsConfirm && c.ok) h += '<label class="chk" style="margin-top:18px"><input type="checkbox" name="confirm"><span>' + esc(c.needsConfirm) + ' 확인하고 확정합니다.<br><span class="gray" style="font-weight:400;font-size:14px">지침: 보수 계산 전 근무상황일지로 근무 여부를 확인해야 해요.</span></span></label>';
+  h += '<div class="btns" style="margin-top:24px"><button class="b3" data-act="close"' + (c.ok ? '' : ' disabled') + '>' + mo(m.ym) + ' 마감 확정</button><button class="b2" style="height:52px" data-act="step" data-n="2">인건비 다시 보기</button></div></div></section>';
+  return h;
+}
+
+function closeDone(m) {
+  var c = m.close || {};
+  var h = '<section role="status" class="in teal" style="margin:28px 0 0;padding:24px 24px 26px"><p class="cap">마감 완료 · 잠김</p><p style="margin:18px 0 0;font-size:clamp(36px,5vw,64px);line-height:.95;font-weight:800;letter-spacing:-.055em">' + mo(m.ym) + ' 마감을 확정했어요.</p>' +
+    '<div class="rows" style="margin-top:22px"><div class="row"><span>확정</span><b>' + esc(c['확정시각']) + ' · ' + esc(c['확정자']) + ' · 버전 ' + esc(c['버전']) + '</b></div>' +
+    '<div class="row"><span>보관</span><b>' + (/^https:\/\//.test(c['보관폴더'] || '') ? '<a href="' + esc(c['보관폴더']) + '" target="_blank" rel="noopener">보관 폴더 열기 ↗</a>'
+      : '<span style="text-decoration:underline;text-underline-offset:3px">보관 폴더에 아직 저장되지 않았어요</span> <button class="b2 sm" data-act="archive">지금 보관</button>') + '</b></div>' +
+    '<div class="row"><span>임금 지급일</span><b>' + esc(dlabel(m.payDay)) + '</b></div>' +
+    '<div class="row"><span>인원 · 세전 합계 · 실지급 합계</span><b>' + m.totals.count + '명 · ' + won(m.totals.wage) + '원 · ' + won(m.totals.net) + '원</b></div></div>' +
+    '<div class="btns" style="margin-top:20px"><a class="b1" target="_blank" rel="noopener" href="' + esc(docUrl('21', m.ym)) + '">임금명세서 인쇄 ↗</a><a class="b2" target="_blank" rel="noopener" href="' + esc(docUrl('20', m.ym)) + '">보수대장 ↗</a><a class="b2" target="_blank" rel="noopener" href="' + esc(docUrl('17-1', m.ym)) + '">근무상황일지 ↗</a><button class="b2" data-act="copy-system">' + (S.copied ? '복사했어요' : '전산 입력표 복사') + '</button>' +
+    (isAdmin() ? '<button class="b2" data-act="open" data-key="' + (S.open === 'reopen' ? '' : 'reopen') + '">사유 적고 잠금 풀기</button>' : '') + '</div></section>';
+  if (S.open === 'reopen') h += '<div class="panel in" data-form><div class="fields"><label style="flex:1 1 360px">잠금을 푸는 사유 (구체적으로)<input name="reason" placeholder="예: 3.5 세무서 안내로 소득세 정정"></label><button class="b3" style="height:40px;font-size:15px" data-act="reopen">잠금 풀기</button></div><p class="hint">확정본(버전 ' + esc(c['버전']) + ')은 지우지 않고 남아요. 다시 확정하면 새 버전이 생겨요.</p></div>';
+  if (m.changedSinceLock.length) {
+    h += '<div class="alert"><p class="k red">확정본과 지금 기록이 달라요</p><p style="margin-top:6px">' + m.changedSinceLock.map(function (c) { return '<b>' + esc(c.name) + '</b> · ' + esc((c.what || []).join(' · ')); }).join('<br>') + '</p><p class="hint">확정한 뒤에 시트에서 직접 고쳐진 기록이 있어요. 변경 기록과 시트의 버전 기록을 확인하세요. 화면과 서식은 확정본(월보수 시트) 값으로 나와요.</p></div>';
+  }
+  h += '<section class="s"><div class="sh"><p class="lab">확정본 · 인건비</p></div>' + payTable(m, true) + '<div style="margin-top:28px">' + dedTable(m) + '</div></section>';
+  return h;
+}
+
+ACTS.step = function (b) {
+  var n = +b.dataset.n;
+  var go = function () { S.step = n; S.open = ''; render(); var st = document.getElementById('main').querySelector('.steps'); if (st) st.scrollIntoView({ block: 'start' }); };
+  if (S.step !== 2 || n === 2 || !hasDraft()) { go(); return; }
+  // 칸에 넣고 저장하지 않은 공제액이 확정에서 빠지지 않게, 단계를 옮기기 전에 저장한다
+  if (S.busy) return;
+  S.busy = true;
+  saveDraft().then(function (changed) {
+    return load().then(function () { S.busy = false; go(); if (changed) say('공제액 ' + changed + '명을 저장했어요.'); });
+  }).catch(function (e) { S.busy = false; fail(e); });
+};
+ACTS.open = function (b) { S.open = b.dataset.key || ''; render(); var f = document.querySelector('.panel input:not([type=hidden]), .panel select'); if (f) f.focus(); };
+ACTS['entry-save'] = function (b) {
+  var f = formData(b);
+  busy(b, function () {
+    return api('entry.add', { pid: f.pid, from: f.from, to: f.to || f.from, kind: f.kind, time: f.time, minutes: f.minutes, reason: f.reason, basis: f.basis })
+      .then(function () { S.open = ''; return reload('저장했어요. 원본 옆에 정정 기록으로 남았어요.'); });
+  });
+};
+ACTS.late = function (b) {
+  busy(b, function () {
+    return api('settle.save', { ym: S.data.month.ym, items: [{ pid: b.dataset.pid, values: { '지각처리': b.dataset.v } }] })
+      .then(function () { return reload(b.dataset.v === '연가' ? '남은 연가에서 차감하기로 했어요. 임금은 그대로예요.' : '임금에서 공제했어요.'); });
+  });
+};
+ACTS['doc-recv'] = function (b) {
+  busy(b, function () {
+    return api('settle.save', { ym: S.data.month.ym, items: [{ pid: b.dataset.pid, values: { '근무상황일지수령': b.dataset.v } }] }).then(function () { return reload(); });
+  });
+};
+function recalcNet(tr) {
+  var wage = +tr.dataset.wage, sum = 0, adj = 0;
+  tr.querySelectorAll('[data-ded]').forEach(function (i) { var n = Number((i.value || i.dataset.auto || '').replace(/,/g, '')) || 0; if (i.dataset.ded === '환급환수') adj = n; else sum += n; });
+  tr.querySelector('[data-net]').textContent = won(wage - sum + adj);
+}
+ACTS['ded-save'] = function (b) {
+  busy(b, function () {
+    return saveDraft().then(function (changed) {
+      return reload(changed ? changed + '명 공제액을 저장하고 다시 계산했어요.' : '바뀐 값이 없어요.');
+    });
+  });
+};
+ACTS['ded-prev'] = function (b) {
+  busy(b, function () {
+    return api('settle.prev', { ym: S.data.month.ym }).then(function (r) {
+      var n = 0;
+      S.data.month.pay.forEach(function (person) {
+        var prev = r.values[person.id] || {}, draft = S.draft[person.id] || {};
+        var keys = Object.keys(prev).filter(function (key) {
+          return prev[key] !== '' && draft[key] === undefined && (!person.estimate || person.estimate.manual.indexOf(key) < 0);
+        });
+        if (!keys.length) return;
+        keys.forEach(function (key) { draft[key] = prev[key]; });
+        S.draft[person.id] = draft;
+        n++;
+      });
+      render();
+      say(n ? mo(r.ym) + ' 공제액 ' + n + '명을 칸에 채웠어요. 확인하고 저장을 누르세요.' : mo(r.ym) + '에 저장된 공제액이 없어요.', !n);
+    });
+  });
+};
+ACTS['ded-paste'] = function (b) {
+  var text = formData(b).paste || '';
+  var lines = text.split(/\r?\n/).filter(function (l) { return l.trim(); }).map(function (l) { return l.split('\t').map(function (c) { return c.trim(); }); });
+  if (lines.length < 2) { say('머리글 줄과 값 줄을 함께 붙여 넣어 주세요.', true); return; }
+  var head = lines[0];
+  var col = function (re) { for (var i = 0; i < head.length; i++) if (re.test(head[i])) return i; return -1; };
+  var ci = { name: col(/성명|이름/), '국민연금': col(/국민|연금/), '건강보험': col(/건강/), '장기요양보험': col(/장기|요양/), '고용보험': col(/고용/), '소득세': col(/소득|세금/) };
+  if (ci.name < 0) { say('머리글에 성명(이름) 열이 없어요.', true); return; }
+  var byName = {};
+  S.data.month.pay.forEach(function (p) { (byName[p.name] = byName[p.name] || []).push(p.id); });
+  var ok = 0, miss = [];
+  lines.slice(1).forEach(function (r) {
+    var ids = byName[r[ci.name]];
+    if (!ids || ids.length !== 1) { if (r[ci.name]) miss.push(r[ci.name] + (ids ? '(동명이인)' : '')); return; }
+    var v = {};
+    ['국민연금', '건강보험', '장기요양보험', '고용보험', '소득세'].forEach(function (k) { if (ci[k] >= 0 && r[ci[k]] !== undefined) v[k] = r[ci[k]].replace(/[,원\s]/g, ''); });
+    S.draft[ids[0]] = Object.assign({}, S.draft[ids[0]] || {}, v); ok++;
+  });
+  S.open = ''; render();
+  say(ok + '명을 칸에 채웠어요.' + (miss.length ? ' 못 찾은 이름: ' + miss.join(', ') + '.' : '') + ' 확인하고 저장을 누르세요.', miss.length > 0);
+};
+ACTS['copy-system'] = function (b) {
+  busy(b, function () {
+    return api('system', { ym: S.data.month.ym }).then(function (t) {
+      return copyText(t.tsv).then(function () { S.copied = true; render(); say(t.rows.length + '명 · ' + t.cols.length + '칸을 복사했어요. 전산시스템이나 엑셀에 붙여 넣으세요.'); });
+    });
+  });
+};
+function copyText(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text).catch(function () { return fallbackCopy(text); });
+  return fallbackCopy(text);
+}
+function fallbackCopy(text) {
+  var ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select();
+  var ok = false;
+  try { ok = document.execCommand('copy'); } catch (e) { ok = false; } finally { document.body.removeChild(ta); }
+  return ok ? Promise.resolve() : Promise.reject(new Error('복사하지 못했어요. 서식의 전산시스템 입력표를 열어 표를 직접 복사해 주세요.'));
+}
+ACTS.close = function (b) {
+  var f = formData(b);
+  var m = S.data.month;
+  if (hasDraft()) { say('저장하지 않은 공제액이 있어요. 인건비 검토에서 저장한 뒤 확정해 주세요.', true); return; }
+  if (!window.confirm(mo(m.ym) + ' 마감을 확정할까요?\n' + m.totals.count + '명 · 세전 ' + won(m.totals.wage) + '원\n확정하면 ' + mo(m.ym) + ' 기록이 잠겨요.')) return;
+  busy(b, function () {
+    // stamp: 이 화면에 보인 값의 표식. 그 사이 다른 사람이 기록을 바꿨으면 서버가 확정을 거절한다.
+    return api('close', { ym: m.ym, confirm: !!f.confirm, stamp: m.stamp }).then(function (r) {
+      S.step = 4; S.draft = {};
+      return reload().then(function () { say(mo(m.ym) + ' 마감을 확정했어요 (버전 ' + r.version + ').' + (r.archiveError ? ' 다만 ' + r.archiveError : ''), !!r.archiveError); });
+    }, function (e) {
+      // 거절되면 화면을 새로 불러와 지금 값을 보여 준다
+      return load().then(function () { render(); throw e; }, function () { throw e; });
+    });
+  });
+};
+ACTS.archive = function (b) {
+  busy(b, function () { return api('archive', { ym: S.data.month.ym }).then(function () { return reload('보관 폴더에 저장했어요.'); }); });
+};
+ACTS.reopen = function (b) {
+  var f = formData(b);
+  busy(b, function () { return api('reopen', { ym: S.data.month.ym, reason: f.reason }).then(function () { S.open = ''; S.step = 1; return reload('잠금을 풀었어요. 사유가 변경 기록에 남았어요.'); }); });
+};
+
+// ════════ 근태 입력 (참여자별) ════════
+var KINDS = [['근무', '근무로 인정'], '결근', '연가', '병가', '공가', '특별휴가', '휴직', '지각', '조퇴', '외출', ['출근시각', '출근 시각 정정'], ['퇴근시각', '퇴근 시각 정정']];
+PAGES.person = function () {
+  var r = S.route;
+  var ym = r.b || S.boot.defaultYm;
+  var ppl = S.data.people;
+  if (!ppl) return hero('근태 입력', '근태 입력', '') + loading();
+  var list = ppl.participants;
+  var pick = '<select data-act-change="pick-person" aria-label="참여자 고르기"><option value="">참여자 고르기</option>' + list.map(function (p) {
+    return '<option value="' + esc(p['참여자ID']) + '"' + (p['참여자ID'] === r.a ? ' selected' : '') + '>' + esc(p['이름'] + ' · ' + (p['배치기관'] || '')) + '</option>';
+  }).join('') + '</select>';
+  if (!r.a) {
+    return hero('근태 입력', '누구 기록을<br>볼까요?', '날짜별 출퇴근 기록, 연가·병가·결근 입력, 시각 정정, 근무일정을 한 사람씩 관리해요.', '') +
+      '<section class="s"><div class="rows">' + list.map(function (p) {
+        return '<a class="nv" style="font-weight:400" href="#/person/' + esc(p['참여자ID']) + '/' + ym + '"><span><b>' + esc(p['이름']) + '</b> <span class="gray">· ' + esc(p['배치기관']) + ' · ' + esc(tlabel(p['사업유형'])) + '</span></span><span class="mono">' + esc(p['참여자ID']) + '</span></a>';
+      }).join('') + '</div></section>';
+  }
+  var d = S.data.person;
+  if (!d || d.person['참여자ID'] !== r.a || d.ym !== ym) return hero('근태 입력 · ' + ymFull(ym), '…', '', pick) + loading();
+  var p = d.person, row = d.row;
+  var side = esc([row ? row.siteName : '', tlabel(p['사업유형']), p['체크방식'] === '수기' ? '종이 근무상황일지' : '배치기관 체크'].filter(Boolean).join(' · ')) +
+    '<br>' + esc(row && row.scheduleText ? row.scheduleText : '근무일정 없음') + '<br><span class="gray">참여 ' + esc(p['참여시작일']) + ' ~ ' + esc(p['참여종료일'] || '') + '</span>';
+  var h = hero('근태 입력 · ' + ymFull(ym), esc(p['이름']), side, pick + '<a class="b2" style="height:30px;padding:0 10px;font-size:13px" href="#/person/' + esc(r.a) + '/' + ymAdd(ym, -1) + '">‹ ' + mo(ymAdd(ym, -1)) + '</a><a class="b2" style="height:30px;padding:0 10px;font-size:13px" href="#/person/' + esc(r.a) + '/' + ymAdd(ym, 1) + '">' + mo(ymAdd(ym, 1)) + ' ›</a>');
+  if (d.locked) h += '<div class="alert"><p class="k">' + mo(ym) + '은 마감이 확정되어 잠겨 있어요. 바꾸려면 월 마감에서 관리자가 잠금을 풀어야 해요.</p></div>';
+  if (row && row.pay) {
+    h += '<div class="stats"><div><p class="cap">세전 임금' + (d.locked ? ' (확정본)' : ' (초안)') + '</p><p class="v">' + won(row.pay.wage) + '<small>원</small></p></div>' +
+      '<div><p class="cap">근로 A · 주휴 B</p><p class="v">' + hrs(row.pay.A) + '<small> · ' + hrs(row.pay.B) + '시간</small></p></div>' +
+      '<div><p class="cap">미근로 C · 미주휴 D</p><p class="v"' + (row.pay.C + row.pay.D ? ' style="color:var(--red)"' : '') + '>' + hrs(row.pay.C) + '<small> · ' + hrs(row.pay.D) + '시간</small></p></div></div>' +
+      '<div class="teal" style="margin-top:0"><p class="f">' + esc(row.pay.formula) + '</p>' + (row.pay.lines.length ? '<p style="margin:6px 0 0;font-weight:700">' + row.pay.lines.map(function (l) { return esc(l.text); }).join(' · ') + '</p>' : '') + '</div>';
+  }
+  if (row && row.changed && row.changed.length) {
+    h += '<div class="alert"><p class="k red">확정본과 지금 기록이 달라요</p><p style="margin-top:6px">' + row.changed.map(esc).join('<br>') + '</p><p class="hint">위 임금·시간은 확정본 값이에요. 아래 날짜별 표는 지금 기록이에요. 변경 기록과 시트의 버전 기록을 확인하세요.</p></div>';
+  }
+  if (row && (row.leave || (row.notes && row.notes.length))) {
+    h += '<p style="margin:14px 0 0;font-size:15px;font-weight:700">' + esc(row.leave || '') + (row.notes && row.notes.length ? '<br><span class="red">' + row.notes.map(esc).join('<br>') + '</span>' : '') + '</p>';
+  }
+  if (row) {
+    h += '<section class="s"><div class="sh"><p class="lab">01 / 날짜별 기록</p><p style="margin:0;font-size:14px;font-weight:700" class="gray">출근은 첫 기록, 퇴근은 마지막 기록 · 정정하면 원본은 회색으로 남아요</p></div><div class="scroll"><table class="t daytbl" style="min-width:820px"><thead><tr><th>날짜</th><th>예정</th><th>출근</th><th>퇴근</th><th>상태</th><th>근거 · 비고</th><th></th></tr></thead><tbody>';
+    row.days.forEach(function (x) {
+      var off = !x.inP || x.hours <= 0;
+      var bad = x.flags.length > 0;
+      var key = 'day' + x.date;
+      var st = x.status;
+      var stCls = (st === '결근' || st === '확인 필요') ? ' class="k red"' : (st === '근무' ? '' : ' class="k"');
+      var orig = function (now, orig) { return now && orig && now !== orig ? '<br><span class="gray" style="font-size:13px">원본 ' + esc(orig) + '</span>' : (!now && orig ? esc(orig) : ''); };
+      h += '<tr class="' + (off ? 'off' : '') + (bad ? ' bad' : '') + '"><td class="mono">' + esc(x.label) + '</td><td>' + (x.hours ? esc((x.start ? x.start + '-' + x.end : '') + ' ' + hrs(x.hours) + 'h') : '') + '</td>' +
+        '<td class="mono">' + esc(x.in) + orig(x.in, x.punchIn) + '</td><td class="mono">' + esc(x.out) + orig(x.out, x.punchOut) + '</td>' +
+        '<td' + stCls + '>' + esc(st === '미참여' ? '참여 기간 밖' : st) + '</td><td style="font-size:14px">' + esc([x.source, x.minuteNote].concat(x.flags.map(function (f) { return f.text; })).filter(Boolean).join(' · ')) + '</td>' +
+        '<td>' + (!d.locked && x.inP && x.hours > 0 ? '<button class="b2 sm" data-act="open" data-key="' + (S.open === key ? '' : key) + '">' + (S.open === key ? '닫기' : '입력') + '</button>' : '') + '</td></tr>';
+      if (S.open === key) h += '<tr class="sub"><td colspan="7">' + entryForm(p['참여자ID'], x) + '</td></tr>';
+    });
+    h += '</tbody></table></div></section>';
+  }
+  // 근태 입력 목록
+  h += '<section class="s"><div class="sh"><p class="lab">02 / 이달 근태 입력</p><p style="margin:0;font-size:14px;font-weight:700" class="gray">취소해도 지워지지 않고 취소 표시와 사유가 남아요</p></div>';
+  if (!d.entries.length) h += '<p class="empty gray">이달에 넣은 근태가 없어요.</p>';
+  else {
+    h += '<div class="scroll"><table class="t" style="min-width:820px"><thead><tr><th>기간</th><th>종류</th><th>사유</th><th>근거</th><th>입력</th><th></th></tr></thead><tbody>';
+    d.entries.slice().reverse().forEach(function (e) {
+      var canceled = !!e['취소시각'];
+      var key = 'cancel' + e['입력ID'];
+      var span = e['시작일'] + (e['종료일'] && e['종료일'] !== e['시작일'] ? ' ~ ' + e['종료일'] : '');
+      h += '<tr' + (canceled ? ' class="off" style="color:var(--gray)"' : '') + '><td class="mono">' + esc(span) + '</td><td class="k">' + esc(e['종류']) + esc(e['분'] ? ' ' + e['분'] + '분' : '') + esc(e['시각'] ? ' ' + e['시각'] : '') + (canceled ? '<span class="tag">취소됨</span>' : '') + '</td>' +
+        '<td>' + esc(e['사유']) + (canceled ? '<br><span style="font-size:13px">취소: ' + esc(e['취소사유']) + ' · ' + esc(e['취소자']) + '</span>' : '') + '</td><td style="font-size:14px">' + esc(e['근거']) + '</td><td style="font-size:13px">' + esc(e['입력자']) + '<br>' + esc(e['입력시각']) + '</td>' +
+        '<td>' + (!canceled && !d.locked ? '<button class="b2 sm" data-act="open" data-key="' + (S.open === key ? '' : key) + '">취소</button>' : '') + '</td></tr>';
+      if (S.open === key) h += '<tr class="sub"><td colspan="6"><div class="panel in" data-form><div class="fields"><input type="hidden" name="id" value="' + esc(e['입력ID']) + '"><label style="flex:1 1 320px">취소 사유<input name="reason" placeholder="예: 날짜를 잘못 넣음"></label><button class="b1" data-act="entry-cancel">입력 취소</button></div></div></td></tr>';
+    });
+    h += '</tbody></table></div>';
+  }
+  if (!d.locked) h += '<div class="btns" style="margin-top:14px"><button class="b2" data-act="open" data-key="' + (S.open === 'range' ? '' : 'range') + '">여러 날 한꺼번에 넣기 (연가·병가 등)</button></div>' + (S.open === 'range' ? entryForm(p['참여자ID'], null) : '');
+  h += '</section>';
+  // 근무일정
+  h += '<section class="s"><div class="sh"><p class="lab">03 / 근무일정 (참여조건합의서)</p><p style="margin:0;font-size:14px;font-weight:700" class="gray">바뀌면 새 줄을 더해요. 적용 시작일부터 새 일정으로 계산해요</p></div>';
+  if (d.restProblems.length) h += '<div class="alert"><p class="k red">점검 때 지적될 수 있어요</p><p style="margin-top:6px">' + d.restProblems.map(esc).join('<br>') + '</p></div>';
+  h += '<div class="scroll"><table class="t" style="min-width:820px"><thead><tr><th>적용 시작일</th>' + ['월', '화', '수', '목', '금', '토', '일'].map(function (w) { return '<th>' + w + '</th>'; }).join('') + '<th>입력</th></tr></thead><tbody>' +
+    (d.schedules.length ? d.schedules.map(function (s) { return '<tr><td class="mono">' + esc(s['적용시작일']) + '</td>' + ['월', '화', '수', '목', '금', '토', '일'].map(function (w) { return '<td style="font-size:13px">' + esc(s[w]) + '</td>'; }).join('') + '<td style="font-size:13px">' + esc(s['입력자']) + '</td></tr>'; }).join('') : '<tr><td colspan="9" class="gray">근무일정이 없어요. 인건비를 계산하려면 꼭 넣어야 해요.</td></tr>') +
+    '</tbody></table></div>';
+  var last = d.schedules[d.schedules.length - 1] || {};
+  h += '<div class="btns" style="margin-top:14px"><button class="b2" data-act="open" data-key="' + (S.open === 'sched' ? '' : 'sched') + '">새 근무일정 넣기</button></div>';
+  if (S.open === 'sched') {
+    h += '<div class="panel in" data-form><input type="hidden" name="pid" value="' + esc(p['참여자ID']) + '"><div class="fields"><label>적용 시작일<input type="date" name="from" value="' + esc(S.boot.today) + '" data-act-change="sched-date"></label></div>' +
+      schedEditor(schedFromRow(last), { date: 'from', type: p['사업유형'] }) +
+      '<div class="btns" style="margin-top:16px"><button class="b1" data-act="sched-save">저장</button></div>' +
+      '<p class="hint">적용 시작일부터 이 근무 시간으로 계산해요. 4시간 이상 일하면 휴게 30분 이상, 8시간 이상이면 1시간 이상이 필요해요. 12월은 주 근로시간이 줄어드니 12월 1일부터 적용할 일정을 따로 넣어요. 잘못 넣었으면 같은 적용 시작일로 다시 넣으면 나중 것이 쓰여요.</p></div>';
+  }
+  h += '</section>';
+  return h;
+};
+function entryForm(pid, day) {
+  var date = day ? day.date : S.boot.today;
+  var kinds = day ? KINDS : KINDS.slice(1, 7);
+  var welfare = S.data.person && S.data.person.person['사업유형'] === '복지';
+  // 복지일자리: 연가가 없고, 월 56시간을 맞추려고 '근무 없는 날'을 넣는다
+  if (welfare) kinds = kinds.filter(function (k) { return k !== '연가'; }).concat([['휴무', '근무 없는 날']]);
+  return '<div class="panel in" data-form><input type="hidden" name="pid" value="' + esc(pid) + '"><div class="fields">' +
+    '<label>종류<select name="kind" data-act-change="kind-change">' + opt(kinds) + '</select></label>' +
+    '<label>' + (day ? '날짜' : '시작일') + '<input type="date" name="from" value="' + esc(date) + '"' + (day ? ' readonly' : '') + '></label>' +
+    (day ? '' : '<label>끝나는 날<input type="date" name="to" value="' + esc(date) + '"></label>') +
+    '<label data-show="min" hidden>분<input type="number" name="minutes" min="1" max="600" style="width:90px"></label>' +
+    '<label data-show="time" hidden>시각<input type="time" name="time"></label>' +
+    '<label style="flex:1 1 220px">사유<input name="reason" placeholder="근무 인정·결근·시각 정정은 꼭 적기"></label>' +
+    '<label style="flex:1 1 180px">근거<input name="basis" placeholder="예: 근태신청서 · 진단서"></label>' +
+    '<button class="b1" data-act="entry-save">저장</button></div>' +
+    '<p class="hint">' + (welfare
+      ? '복지일자리는 근로시간 × 시급이고 월 56시간까지예요. 근무일정이 56시간을 넘는 달은 근무하지 않는 날을 “근무 없는 날”로 넣어요(사유 필요). 그날은 근무일이 아니게 돼요. 연가는 없어요.'
+      : '연가·병가·공가·특별휴가는 유급이라 임금이 빠지지 않아요. 결근·휴직은 빠지고 그 주 주휴도 생기지 않아요. 지각·조퇴·외출은 결근이 아니고, 월 마감에서 연가 차감 또는 공제를 골라요.') + '</p></div>';
+}
+ACTS['entry-cancel'] = function (b) {
+  var f = formData(b);
+  busy(b, function () { return api('entry.cancel', { id: f.id, reason: f.reason }).then(function () { S.open = ''; return reload('입력을 취소했어요. 취소 기록이 남았어요.'); }); });
+};
+ACTS['sched-save'] = function (b) {
+  var f = formData(b);
+  var r = schedRead(b.closest('[data-form]').querySelector('[data-sched]'));
+  if (r.errors.length) return say(r.errors[0] + '.', true);
+  if (!r.list.length) return say('근무하는 요일을 하나 이상 골라 주세요.', true);
+  busy(b, function () { return api('schedule.add', { pid: f.pid, from: f.from, days: r.days }).then(function () { S.open = ''; S.data.people = null; return reload('근무일정을 넣었어요.'); }); });
+};
+
+// ── 근무 시간 입력(요일 · 출근 · 퇴근 · 휴게) — 참여자 등록과 근무일정 넣기가 함께 쓴다 ──
+var WD = ['월', '화', '수', '목', '금', '토', '일'];
+var RESTS = [['0', '없음'], ['30', '30분'], ['60', '1시간'], ['90', '1시간 30분'], ['120', '2시간'], ['waive', '없음 · 본인이 미이용 요청']];
+function tmin(t) { var m = /^(\d{1,2}):(\d{2})$/.exec(t || ''); return m ? +m[1] * 60 + +m[2] : null; }
+function hhmm(n) { return ('0' + Math.floor(n / 60)).slice(-2) + ':' + ('0' + (n % 60)).slice(-2); }
+/** 그 날짜(참여시작일·적용시작일)에 그 유형이 따르는 기준. 12월은 주 근로시간과 임금이 다르다. */
+function ruleFor(type, date) {
+  var R = (S.data.people && S.data.people.rules) || {};
+  var ok = /^\d{4}-\d{2}-\d{2}$/.test(date || '');
+  var y = ok ? date.slice(0, 4) : S.boot.today.slice(0, 4);
+  var t = R[y] && R[y][type];
+  if (!t) return null;
+  var dec = ok && date.slice(5, 7) === '12';
+  return { year: y, dec: dec, weekly: dec ? t.weeklyDecember : t.weekly, monthly: dec ? t.december : t.monthly, hourly: t.hourly, capHours: t.capHours, weeklyMax: t.weeklyMax, leave: t.leave };
+}
+/** 시트의 근무일정 한 줄('09:00-13:30 휴게30')을 입력 칸 값으로 */
+function schedFromRow(row) {
+  var v = { on: [], per: {}, start: '', end: '', rest: '0', each: false };
+  var first = null;
+  WD.forEach(function (w) {
+    var t = String(row[w] || '').trim();
+    if (!t) return;
+    v.on.push(w);
+    var m = /^(\d{1,2}):(\d{2})\s*[-~]\s*(\d{1,2}):(\d{2})(?:\s*휴게\s*(?:(\d+)\s*분?|(없음|미이용|생략)))?$/.exec(t);
+    var c = m ? { s: ('0' + m[1]).slice(-2) + ':' + m[2], e: ('0' + m[3]).slice(-2) + ':' + m[4], r: m[6] ? 'waive' : String(+(m[5] || 0)) } : { s: '', e: '', r: '0' };
+    v.per[w] = c;
+    if (!first) first = c; else if (c.s !== first.s || c.e !== first.e || c.r !== first.r) v.each = true;
+  });
+  if (first) { v.start = first.s; v.end = first.e; v.rest = first.r; }
+  if (!v.on.length) v.on = WD.slice(0, 5);
+  return v;
+}
+function schedEditor(v, o) {
+  var on = {};
+  (v.on || []).forEach(function (w) { on[w] = 1; });
+  var rests = RESTS.slice(), known = {};
+  rests.forEach(function (r) { known[r[0]] = 1; });
+  [v.rest].concat(WD.map(function (w) { return v.per && v.per[w] ? v.per[w].r : ''; })).forEach(function (r) {
+    if (r && !known[r]) { known[r] = 1; rests.splice(rests.length - 1, 0, [r, r + '분']); }
+  });
+  var c = ' data-act-change="sched-change"';
+  return '<div data-sched data-date="' + esc(o.date) + '" data-type="' + esc(o.type || '') + '">' +
+    '<div class="fields" style="margin-top:12px"><div class="fg"><span>근무 요일</span><span class="chips">' + WD.map(function (w) {
+      return '<label class="chip"><input type="checkbox" name="s_on_' + w + '"' + (on[w] ? ' checked' : '') + c + ' aria-label="' + w + '요일"><span>' + w + '</span></label>';
+    }).join('') + '</span></div>' +
+    '<label data-same>출근<input type="time" name="s_start" value="' + esc(v.start || '') + '"' + c + '></label>' +
+    '<label data-same>퇴근<input type="time" name="s_end" value="' + esc(v.end || '') + '"' + c + '></label>' +
+    '<label data-same>휴게시간<select name="s_rest" style="width:132px"' + c + '>' + opt(rests, v.rest || '0') + '</select></label>' +
+    '<button type="button" class="b2 sm" style="height:40px" data-act="sched-preset">기본 시간으로</button></div>' +
+    '<label class="chk" style="margin-top:14px;font-size:15px"><input type="checkbox" name="s_each"' + (v.each ? ' checked' : '') + ' data-act-change="sched-each">요일마다 시간이 달라요</label>' +
+    '<div class="scroll" data-each hidden><table class="t" style="min-width:560px;margin-top:10px"><thead><tr><th>요일</th><th>출근</th><th>퇴근</th><th>휴게시간</th><th class="n">근로시간</th></tr></thead><tbody>' +
+    WD.map(function (w) {
+      var p = (v.per && v.per[w]) || {};
+      return '<tr data-w="' + w + '"><td class="k">' + w + '</td><td><input type="time" name="s_s_' + w + '" value="' + esc(p.s || '') + '"' + c + ' aria-label="' + w + '요일 출근"></td>' +
+        '<td><input type="time" name="s_e_' + w + '" value="' + esc(p.e || '') + '"' + c + ' aria-label="' + w + '요일 퇴근"></td>' +
+        '<td><select name="s_r_' + w + '" style="width:132px"' + c + ' aria-label="' + w + '요일 휴게시간">' + opt(rests, p.r || '0') + '</select></td><td class="n mono" data-h></td></tr>';
+    }).join('') + '</tbody></table></div>' +
+    '<div data-sched-sum style="margin-top:14px" aria-live="polite"></div></div>';
+}
+function schedType(form, box) { if (box.dataset.type) return box.dataset.type; var r = form.querySelector('[name="사업유형"]:checked'); return r ? r.value : ''; }
+function schedDate(form, box) { var i = form.querySelector('[name="' + box.dataset.date + '"]'); return i ? i.value : ''; }
+/** 입력 칸 → 시트에 적을 값({월:'09:00-13:30 휴게30', …})과 요일별 근로시간 */
+function schedRead(box) {
+  var val = function (n) { return box.querySelector('[name="' + n + '"]').value; };
+  var each = box.querySelector('[name=s_each]').checked;
+  var out = { days: {}, list: [], errors: [] };
+  WD.forEach(function (w) {
+    out.days[w] = '';
+    if (!box.querySelector('[name="s_on_' + w + '"]').checked) return;
+    var s = each ? val('s_s_' + w) : val('s_start'), e = each ? val('s_e_' + w) : val('s_end'), r = each ? val('s_r_' + w) : val('s_rest');
+    var who = each ? w + '요일 ' : '';
+    var err = '';
+    var rest = r === 'waive' ? 0 : +r;
+    if (!s || !e) err = who + '출근·퇴근 시각을 넣어 주세요';
+    else if (!(tmin(e) - tmin(s) - rest > 0)) err = who + '퇴근 시각이 출근 시각보다 늦어야 해요(휴게시간을 빼고도 일하는 시간이 남아야 해요)';
+    if (err) { if (out.errors.indexOf(err) < 0) out.errors.push(err); return; }
+    out.days[w] = s + '-' + e + (r === 'waive' ? ' 휴게없음' : rest ? ' 휴게' + rest : '');
+    out.list.push({ w: w, hours: Math.round((tmin(e) - tmin(s) - rest) / 60 * 100) / 100, rest: rest, waive: r === 'waive' });
+  });
+  return out;
+}
+/** 근로기준법 제54조: 4시간 이상이면 30분 이상, 8시간 이상이면 1시간 이상 휴게 */
+function restNotes(list) {
+  var out = [];
+  list.forEach(function (d) {
+    var t = '';
+    if (d.hours >= 8 && d.rest < 60) t = hrs(d.hours) + '시간 근무에는 휴게 1시간 이상이 필요해요';
+    else if (d.hours === 4 && d.waive) t = '';
+    else if (d.hours >= 4 && d.rest < 30) t = hrs(d.hours) + '시간 근무에는 휴게 30분 이상이 필요해요' + (d.hours === 4 ? '. 본인이 미이용을 요청했으면 휴게시간을 “없음 · 본인이 미이용 요청”으로 골라요' : '');
+    if (t && out.indexOf(t) < 0) out.push(t);
+  });
+  return out;
+}
+function typeInfo(type, r) {
+  if (!r) return '';
+  if (r.weeklyMax) return '주 ' + hrs(r.weeklyMax) + '시간 이내<br>월 ' + hrs(r.capHours) + '시간까지<br>시급 ' + won(r.hourly) + '원<br>연가 없음';
+  return '주 ' + hrs(r.weekly) + '시간' + (r.dec ? ' (12월)' : '') + '<br>월 ' + won(r.monthly) + '원<br>연가 있음';
+}
+/** 유형의 기본 근무 시간을 칸에 채운다(09:00 출근). 유형을 아직 고르지 않았으면 false */
+function presetApply(form) {
+  var box = form.querySelector('[data-sched]');
+  var type = schedType(form, box);
+  var r = type ? ruleFor(type, schedDate(form, box)) : null;
+  if (!r) return false;
+  var n = r.weeklyMax ? 4 : 5;
+  var daily = (r.weeklyMax || r.weekly) / n;
+  var rest = daily >= 6 ? 60 : daily >= 4 ? 30 : 0;
+  WD.forEach(function (w, i) { box.querySelector('[name="s_on_' + w + '"]').checked = i < n; });
+  box.querySelector('[name=s_start]').value = '09:00';
+  box.querySelector('[name=s_end]').value = hhmm(540 + Math.round(daily * 60) + rest);
+  box.querySelector('[name=s_rest]').value = String(rest);
+  box.querySelector('[name=s_each]').checked = false;
+  return true;
+}
+/** 보이는 칸, 유형 카드의 기준, 주 근로시간 요약을 지금 값에 맞춘다 */
+function schedSync(form) {
+  var box = form.querySelector('[data-sched]');
+  if (!box) return;
+  var each = box.querySelector('[name=s_each]').checked;
+  var later = form.querySelector('[name=s_later]');
+  box.hidden = !!(later && later.checked);
+  box.querySelectorAll('[data-same]').forEach(function (l) { l.hidden = each; });
+  box.querySelector('[data-each]').hidden = !each;
+  var r = schedRead(box);
+  var byW = {};
+  r.list.forEach(function (x) { byW[x.w] = x; });
+  box.querySelectorAll('tr[data-w]').forEach(function (tr) {
+    tr.hidden = !box.querySelector('[name="s_on_' + tr.dataset.w + '"]').checked;
+    tr.querySelector('[data-h]').textContent = byW[tr.dataset.w] ? hrs(byW[tr.dataset.w].hours) + '시간' : '';
+  });
+  var date = schedDate(form, box), type = schedType(form, box);
+  form.querySelectorAll('[data-tinfo]').forEach(function (el) { el.innerHTML = typeInfo(el.dataset.tinfo, ruleFor(el.dataset.tinfo, date)); });
+  var yEl = form.querySelector('[data-rule-year]');
+  var anyRule = type ? ruleFor(type, date) : ruleFor('시간제', date) || ruleFor('전일제', date) || ruleFor('복지', date);
+  if (yEl) yEl.textContent = anyRule ? '· ' + anyRule.year + '년 ' + (anyRule.dec ? '12월 ' : '') + '기준' : '· 해당 연도 단가 또는 근무 기준 미등록';
+  var rule = type ? ruleFor(type, date) : null;
+  var total = 0;
+  r.list.forEach(function (x) { total += x.hours; });
+  total = Math.round(total * 100) / 100;
+  var state = '', line, note = '';
+  if (!type && !form.dataset.touched) line = '사업유형을 고르면 그 유형의 기본 근무 시간이 채워져요';
+  else if (r.errors.length) { state = 'bad'; line = r.errors[0]; }
+  else if (!r.list.length) { state = 'bad'; line = '근무하는 요일을 하나 이상 골라 주세요'; }
+  else {
+    var same = r.list.every(function (x) { return x.hours === r.list[0].hours; });
+    line = (same ? '하루 ' + hrs(r.list[0].hours) + '시간 × 주 ' + r.list.length + '일' : r.list.map(function (x) { return x.w + ' ' + hrs(x.hours); }).join(' · ')) + ' = 주 ' + hrs(total) + '시간';
+    var name = rule ? (rule.dec && !rule.weeklyMax ? '12월 ' : '') + tlabel(type) : '';
+    if (!type) note = '사업유형을 고르면 기준과 맞는지 알려 드려요';
+    else if (!rule) note = '해당 연도 단가 또는 근무 기준이 없어 근무시간 기준을 확인할 수 없어요.';
+    else if (rule.weeklyMax) {
+      if (total > rule.weeklyMax + 0.001) { state = 'bad'; note = name + ' 기준은 주 ' + hrs(rule.weeklyMax) + '시간 이내예요. 요일이나 시각을 줄여 주세요'; }
+      else { state = 'ok'; note = name + ' 기준(주 ' + hrs(rule.weeklyMax) + '시간 이내)에 맞아요. 한 달 ' + hrs(rule.capHours) + '시간을 넘는 달은 근태 입력에서 “근무 없는 날”을 넣어 맞춰요'; }
+    } else if (Math.abs(total - rule.weekly) > 0.01) { state = 'bad'; note = name + ' 기준은 주 ' + hrs(rule.weekly) + '시간이에요. 요일이나 시각을 고쳐 주세요'; }
+    else { state = 'ok'; note = name + ' 기준(주 ' + hrs(rule.weekly) + '시간)과 같아요'; }
+  }
+  box.querySelector('[data-sched-sum]').innerHTML = '<div class="sum ' + state + '"><p class="f">' + esc(line) + '</p>' + (note ? '<p class="n2' + (state === 'bad' ? ' red' : '') + '">' + esc(note) + '</p>' : '') + '</div>' +
+    restNotes(r.list).map(function (t) { return '<p class="red" style="margin:8px 0 0;font-weight:700">' + esc(t) + ' — 점검 때 지적될 수 있어요</p>'; }).join('');
+}
+CHANGES['sched-change'] = function (el) {
+  var form = el.closest('[data-form]');
+  form.dataset.touched = '1';
+  // 출근 시각을 옮기면 퇴근 시각도 같은 만큼 옮긴다(일하는 시간은 그대로)
+  if (el.name === 's_start') {
+    var end = form.querySelector('[name=s_end]');
+    var a = tmin(el.dataset.baseS), b = tmin(el.value), e = tmin(el.dataset.baseE);
+    if (a !== null && b !== null && e !== null) { var n = e + (b - a); end.value = n > b && n <= 1439 ? hhmm(n) : el.dataset.baseE; }
+  }
+  schedSync(form);
+};
+CHANGES['sched-each'] = function (el) {
+  var form = el.closest('[data-form]'), box = form.querySelector('[data-sched]');
+  if (el.checked) WD.forEach(function (w) {
+    [['s', 's_start'], ['e', 's_end'], ['r', 's_rest']].forEach(function (k) { box.querySelector('[name="s_' + k[0] + '_' + w + '"]').value = box.querySelector('[name=' + k[1] + ']').value; });
+  });
+  form.dataset.touched = '1';
+  schedSync(form);
+};
+CHANGES['sched-date'] = function (el) { schedSync(el.closest('[data-form]')); };
+CHANGES['sched-later'] = function (el) { schedSync(el.closest('[data-form]')); };
+// 사업유형이나 참여시작일을 고르면, 근무 시간을 손대지 않았을 때만 그 유형의 기본 시간을 채운다
+CHANGES['type-pick'] = function (el) { var form = el.closest('[data-form]'); if (!form.dataset.touched) presetApply(form); schedSync(form); };
+ACTS['sched-preset'] = function (b) {
+  var form = b.closest('[data-form]');
+  if (!presetApply(form)) return say('사업유형을 먼저 골라 주세요.', true);
+  delete form.dataset.touched;
+  schedSync(form);
+};
+CHANGES['pick-person'] = function (el) { if (el.value) location.hash = '#/person/' + el.value + '/' + (S.route.b || S.boot.defaultYm); };
+CHANGES['kind-change'] = function (el) { kindFields(el.closest('[data-form]')); };
+function kindFields(box) {
+  if (!box) return;
+  var k = box.querySelector('[name=kind]');
+  if (!k) return;
+  var v = k.value;
+  box.querySelectorAll('[data-show]').forEach(function (l) {
+    var s = l.dataset.show;
+    l.hidden = !((s === 'min' && ['지각', '조퇴', '외출'].indexOf(v) >= 0) || (s === 'time' && ['출근시각', '퇴근시각'].indexOf(v) >= 0));
+  });
+}
+
+// ════════ 서식 ════════
+PAGES.docs = function () {
+  var ym = S.route.a || S.boot.defaultYm;
+  var m = S.data.month;
+  var ready = m && m.ym === ym;
+  var people = ready ? m.pay : [];
+  var sel = function (kind) {
+    return '<span class="btns" data-form><select name="pid" aria-label="참여자">' + people.map(function (p) { return '<option value="' + esc(p.id) + '">' + esc(p.name) + '</option>'; }).join('') + '</select><button class="b2" data-act="doc-one" data-kind="' + kind + '">한 사람 ↗</button></span>';
+  };
+  var row = function (no, title, desc, kind, one) {
+    return '<div class="row" style="align-items:flex-start;padding:20px 0"><span style="display:flex;gap:24px;align-items:baseline;flex:1 1 420px"><span class="mono" style="font-size:40px;font-weight:800;letter-spacing:-.04em;min-width:96px">' + no + '</span><span><b style="font-size:19px">' + title + '</b><br><span class="gray" style="font-size:15px">' + desc + '</span></span></span>' +
+      '<span class="btns"><a class="b1" target="_blank" rel="noopener" href="' + esc(docUrl(kind, ym)) + '">' + (one ? '전체 인쇄 ↗' : '열기 ↗') + '</a>' + (one && ready ? sel(kind) : '') + '</span></div>';
+  };
+  var state = !ready ? '' : m.locked ? '확정본이에요. 확정할 때 찍어 둔 값으로 만들어져요.' : '아직 확정 전이라 모든 쪽에 ‘초안’ 도장이 찍혀요.';
+  return hero('02 / 서식 · ' + ymFull(ym), '서식', '지침 서식 모양 그대로 A4로 뽑아요. 인쇄 창에서 PDF로 저장할 수도 있어요. ' + state, monthNav(ym, 'docs')) +
+    '<section class="s"><div class="rows">' +
+    row('17-1', '근무상황일지', '배치기관이 체크한 출퇴근과 근태 입력으로 채워요. 참여자 서명과 배치기관 확인을 받아 보관하고, 지자체에 내요.', '17-1', true) +
+    row('18', '근태 신청서', '이달 연가·병가·공가·결근과 지각·조퇴(출퇴근 기록으로 잡힌 것 포함)를 서명용 신청서로 뽑아요.', '18', true) +
+    row('20', '보수대장', ym.slice(0, 4) + '년 확정된 달과 이 달을 6개월씩 한 장에. 보수월액 · 4대보험 공제액 · 실지급액.', '20', false) +
+    row('21', '임금명세서', '참여자에게 매달 주는 명세서. A·B·C·D 시간과 산식, 공제 내역이 들어가요.', '21', true) +
+    row('전산', '전산시스템 입력표', '실적·임금 입력용 표. 확정한 뒤 ‘월 마감’에서 전산 입력 순서로 복사할 수 있어요.', 'system', false) +
+    '</div></section>';
+};
+ACTS['doc-one'] = function (b) { var f = formData(b); window.open(docUrl(b.dataset.kind, S.route.a || S.boot.defaultYm, f.pid), '_blank', 'noopener'); };
+
+// ════════ 서류 점검 ════════
+PAGES.check = function () {
+  var ym = S.route.a || S.boot.defaultYm;
+  var c = S.data.check;
+  if (!c || c.month.ym !== ym) return hero('03 / 서류 점검 · ' + ymFull(ym), '서류 점검', '', monthNav(ym, 'check')) + loading();
+  var mth = c.month, yr = c.year;
+  var h = hero('03 / 서류 점검 · ' + ymFull(ym), '서류 점검', '지도점검표 항목을 기록에서 바로 확인해요. 빨간 항목만 고치면 돼요. 직접 하는 일(전산 입력, 제출 등)은 끝나면 표시해 두세요.', monthNav(ym, 'check'));
+  h += '<div class="stats"><div><p class="cap">갖춤</p><p class="v">' + mth.counts.ok + '</p></div><div><p class="cap red">고칠 것</p><p class="v"' + (mth.counts.warn ? ' style="color:var(--red)"' : '') + '>' + mth.counts.warn + '</p></div><div><p class="cap">표시할 일</p><p class="v">' + mth.counts.todo + '</p></div></div>';
+  h += '<section class="s"><p class="lab" style="margin-bottom:12px">기한</p><div class="rows">' + mth.deadlines.map(function (d) { return '<div class="row"><span>' + esc(d.title) + '</span><b>' + esc(dlabel(d.date)) + (d.note ? ' <span class="gray" style="font-weight:400">· ' + esc(d.note) + '</span>' : '') + '</b></div>'; }).join('') + '</div></section>';
+  ['참여자 관리', '보수지급'].forEach(function (g, gi) {
+    h += '<section class="s"><div class="sh"><p class="lab">0' + (gi + 1) + ' / ' + g + '</p></div><div class="rows">';
+    mth.items.filter(function (i) { return i.group === g; }).forEach(function (i, n) {
+      var key = 'chk' + gi + '-' + n;
+      var mark = i.status === 'ok' ? '<span class="mark ok">갖춤</span>' : i.status === 'warn' ? '<span class="mark warn">고칠 것</span>' : '<span class="mark todo">표시 필요</span>';
+      h += '<div class="row" style="align-items:flex-start"><span style="display:flex;gap:14px;flex:1 1 420px">' + mark + '<span><b>' + esc(i.title) + '</b><br><span class="gray" style="font-size:14px">' + esc(i.basis) + '</span></span></span><span style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><b' + (i.status === 'warn' ? ' class="red"' : '') + '>' + esc(i.value) + '</b>' +
+        (i.detail.length ? '<button class="b2 sm" data-act="open" data-key="' + (S.open === key ? '' : key) + '">' + (S.open === key ? '닫기' : '자세히') + '</button>' : '') +
+        (i.manual ? '<button class="b2 sm" data-act="open" data-key="' + (S.open === key ? '' : key) + '">' + (i.status === 'ok' ? '고치기' : '완료 표시') + '</button>' : '') + '</span></div>';
+      if (S.open === key && i.detail.length) h += '<div class="panel in" style="margin:0 0 8px"><p style="margin:0;line-height:1.7">' + i.detail.map(esc).join('<br>') + '</p></div>';
+      if (S.open === key && i.manual) h += '<div class="panel in" data-form style="margin:0 0 8px"><div class="fields"><input type="hidden" name="key" value="' + esc(i.key) + '"><label style="flex:1 1 300px">무엇을 언제 했나요<input name="value" value="' + esc(i.status === 'ok' ? i.value : '완료 ' + dlabel(S.boot.today)) + '"></label><button class="b1" data-act="check-save">저장</button>' + (i.status === 'ok' ? '<button class="b2" data-act="check-clear">표시 지우기</button>' : '') + '</div>' + (i.by ? '<p class="hint">' + esc(i.by) + ' · ' + esc(i.at) + '</p>' : '') + '</div>';
+    });
+    h += '</div></section>';
+  });
+  // 한 해 요약
+  h += '<section class="s"><div class="sh"><p class="lab">03 / ' + yr.year + '년 한눈에 · 성과평가 준비</p><p style="margin:0;font-size:14px;font-weight:700" class="gray">' +
+    (yr.budget ? '예산 ' + won(yr.budget) + '원 · 집행(확정) ' + won(yr.spent) + '원 · <span style="color:var(--ink)">집행률 ' + yr.execution + '%</span> · 초안 포함 ' + yr.expectedExecution + '%' : '설정에 연간 인건비 예산을 넣으면 집행률이 나와요') + '</p></div>' +
+    '<div class="scroll"><table class="t" style="min-width:760px"><thead><tr><th>월</th><th class="n">인원</th><th class="n">정원 대비</th><th class="n">세전 임금</th><th class="n">누적(확정)</th><th>마감</th><th>전산 입력</th><th>일지 제출</th></tr></thead><tbody>' +
+    yr.months.map(function (x) {
+      return '<tr><td><a href="#/check/' + x.ym + '"><b>' + x.month + '월</b></a></td><td class="n">' + (x.count || '') + '</td><td class="n">' + (x.rate === null ? '' : x.rate + '%') + '</td><td class="n">' + (x.wage ? won(x.wage) : '') + '</td><td class="n">' + (x.locked ? won(x.cumulative) : '') + '</td>' +
+        '<td>' + (x.state === '확정' ? '<span class="mark ok">확정</span>' : esc(x.state)) + '</td><td>' + (x.system ? '완료' : (x.locked ? '<span class="red">아직</span>' : '')) + '</td><td>' + (x.worklog ? '완료' : (x.locked ? '<span class="red">아직</span>' : '')) + '</td></tr>';
+    }).join('') + '</tbody></table></div><p class="hint">정원은 설정에서 넣어요. 성과평가 지표(참여율·예산 집행)의 근거 자료로 쓸 수 있어요.</p></section>';
+  return h;
+};
+ACTS['check-save'] = function (b) {
+  var f = formData(b);
+  busy(b, function () { return api('check.save', { ym: S.route.a || S.boot.defaultYm, key: f.key, value: f.value }).then(function () { S.open = ''; return reload('표시했어요.'); }); });
+};
+ACTS['check-clear'] = function (b) {
+  var f = formData(b);
+  busy(b, function () { return api('check.save', { ym: S.route.a || S.boot.defaultYm, key: f.key, value: '' }).then(function () { S.open = ''; return reload('표시를 지웠어요.'); }); });
+};
+
+// ════════ 참여자 ════════
+function peopleFilters(d) {
+  var f = S.peopleFilters;
+  var sites = d.sites.map(function (site) { return ['site:' + site['배치기관ID'], site['이름']]; });
+  var types = uniqueChoices(d.types.concat(d.participants.map(function (p) { return p['사업유형']; })), tlabel);
+  return '<div class="fields" style="margin:16px 0" data-filters="people">' +
+    '<label>이름 또는 참여자 번호<input type="search" data-filter="query" value="' + esc(f.query || '') + '" placeholder="예: 김하늘 또는 P001"></label>' +
+    filterSelect('배치기관', 'site', [['', '전체 배치기관'], ['none', '배치기관 없음']].concat(sites), f.site) +
+    filterSelect('사업유형', 'type', [['', '전체 유형']].concat(types), f.type) +
+    filterSelect('참여 상태', 'status', [['', '전체 상태'], ['active', '참여중'], ['ended', '종료']], f.status) +
+    filterSelect('근무일정', 'schedule', [['', '전체 일정'], ['missing', '미등록만'], ['rest', '휴게시간 확인']], f.schedule) +
+    '<button class="b2 sm" data-act="filter-reset">필터 초기화</button></div>' +
+    '<p class="hint" data-people-count role="status"></p>';
+}
+
+function siteMatches(filter, site) {
+  return !filter || filter === (site ? 'site:' + site : 'none');
+}
+
+function applyRowFilter(selector, rows, matches) {
+  var count = 0;
+  document.querySelectorAll('[' + selector + ']').forEach(function (row) {
+    row.hidden = !matches(rows[Number(row.getAttribute(selector))]);
+    if (!row.hidden && !row.hasAttribute('data-filter-detail')) count++;
+  });
+  return count;
+}
+
+function applyPeopleFilters() {
+  var list = S.data.people.participants, f = S.peopleFilters;
+  var query = (f.query || '').normalize('NFC').toLowerCase().replace(/\s+/g, '');
+  var count = applyRowFilter('data-people-index', list, function (p) {
+    return siteMatches(f.site, p['배치기관ID']) &&
+      (!query || [p['이름'], p['참여자ID']].some(function (value) {
+        return String(value || '').normalize('NFC').toLowerCase().replace(/\s+/g, '').indexOf(query) >= 0;
+      })) &&
+      (!f.type || f.type === p['사업유형']) &&
+      (!f.status || (f.status === 'ended') === (p['상태'] === '종료')) &&
+      (!f.schedule || (f.schedule === 'missing' ? !p['근무일정'] : p['휴게점검'] && p['휴게점검'].length));
+  });
+  document.querySelector('[data-people-count]').textContent = count + '명 표시 / 전체 ' + list.length + '명' + (count ? '' : ' · 조건에 맞는 참여자가 없어요.');
+}
+
+function applyCloseFilters() {
+  var m = S.data.month, f = S.closeFilters;
+  var flags = document.querySelector('[data-flag-count]');
+  if (flags) {
+    var count = applyRowFilter('data-flag-index', m.flags, function (row) {
+      return siteMatches(f.site, row.siteName) && (!f.flag || row.code === f.flag);
+    });
+    flags.textContent = count + '건 표시 / 전체 ' + m.flags.length + '건' + (count ? '' : ' · 조건에 맞는 항목이 없어요.');
+  }
+  var countDocs = applyRowFilter('data-doc-index', m.people, function (p) {
+    return siteMatches(f.site, p.siteName) && (!f.docs || p.docReceived !== '받음');
+  });
+  document.querySelector('[data-doc-count]').textContent = countDocs + '명 표시 / 전체 ' + m.people.length + '명' + (countDocs ? '' : ' · 조건에 맞는 참여자가 없어요.');
+}
+
+function applyListFilters() {
+  if (document.querySelector('[data-filters="people"]')) applyPeopleFilters();
+  if (document.querySelector('[data-filters="close"]')) applyCloseFilters();
+}
+ACTS['filter-reset'] = function (b) {
+  var kind = b.closest('[data-filters]').dataset.filters;
+  S[kind === 'people' ? 'peopleFilters' : 'closeFilters'] = {};
+  render();
+  document.querySelector('[data-filters] [data-act="filter-reset"]').focus();
+};
+
+function personImportPanel(d) {
+  var state = S.personImport || {}, report = state.report;
+  var download = APP.personTemplate
+    ? '<a class="b2 sm" data-act="person-import-template" href="#">엑셀 양식 내려받기</a>' : '';
+  var html = '<section class="panel in" data-form="person-import"><h2 style="margin-top:0">엑셀 일괄 등록</h2>' +
+    '<p>엑셀의 <b>등록 명단</b> 시트에서 제목 행과 작성한 명단을 복사해 붙여 넣으세요. 한 번에 최대 100명입니다.</p>' + download;
+  if (d.sites.length) {
+    html += '<details style="margin:12px 0"><summary>배치기관ID 확인</summary><ul>' +
+      d.sites.map(function (site) { return '<li>' + esc(site['이름']) + ' · ' + esc(site['배치기관ID']) + '</li>'; }).join('') + '</ul></details>';
+  }
+  html += '<label style="display:block;margin:12px 0">엑셀에서 복사한 명단<textarea data-person-import-text name="roster" rows="7" spellcheck="false" autocomplete="off">' +
+    esc(state.text || '') + '</textarea></label><div class="btns"><button class="b1" data-act="person-import-preview">등록 전 확인</button></div>' +
+    '<p class="hint">등록 후 각 참여자의 근무일정을 입력해야 근태와 보수를 계산할 수 있습니다.</p>';
+  if (!report) return html + '</section>';
+  html += '<div data-person-import-review><p role="status"><b>검토 ' + report.rows.length + '명</b> · 오류 ' + report.errors + '행 · 중복 의심 ' + report.warnings + '행</p>' +
+    '<div class="scroll"><table class="t" style="min-width:650px"><thead><tr><th>엑셀 행</th><th>이름</th><th>유형</th><th>시작일</th><th>배치기관ID</th><th>검토 결과</th></tr></thead><tbody>' +
+    report.rows.map(function (r) {
+      var messages = r.errors.concat(r.warnings);
+      return '<tr><td>' + r.line + '</td><td>' + esc(r.name) + '</td><td>' + esc(r.type) + '</td><td>' + esc(r.start) + '</td><td>' + esc(r.site) +
+        '</td><td' + (r.errors.length ? ' class="red"' : '') + '>' + (messages.map(esc).join('<br>') || '등록 가능') + '</td></tr>';
+    }).join('') + '</tbody></table></div>';
+  if (report.errors) {
+    html += '<p class="hint">오류가 있는 행을 엑셀에서 수정한 뒤 다시 붙여 넣고 확인하세요. 현재 명단은 저장되지 않았습니다.</p>';
+  } else {
+    if (report.warnings) html += '<label style="display:block;margin:12px 0"><input type="checkbox" name="reviewed"> 중복 의심 행을 확인했고 모두 별개 참여 기록입니다.</label>';
+    html += '<div class="btns" style="margin-top:12px"><button class="b1" data-act="person-import-save">' + report.rows.length + '명 등록</button></div>';
+  }
+  return html + '</div></section>';
+}
+
+ACTS['person-import-template'] = function () {
+  var bytes = Uint8Array.from(atob(APP.personTemplate), function (c) { return c.charCodeAt(0); });
+  var url = URL.createObjectURL(new Blob([bytes], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }));
+  var a = document.createElement('a');
+  a.href = url;
+  a.download = '참여자-일괄등록-양식.xlsx';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(function () { URL.revokeObjectURL(url); }, 30000);
+};
+
+function runPersonImport(button, save) {
+  var form = button.closest('[data-form]');
+  var box = form.querySelector('[data-person-import-text]');
+  var text = box.value, route = S.route;
+  var report = S.personImport && S.personImport.report;
+  if (save && (!report || S.personImport.text !== text)) return say('명단이 변경됐습니다. 등록 전 확인을 다시 진행하세요.', true);
+  var check = form.querySelector('[name="reviewed"]');
+  if (save && check && !check.checked) return say('중복 의심 행을 확인한 뒤 확인란을 선택하세요.', true);
+  var review = save ? JSON.stringify(report.rows) : '';
+  busy(button, function () {
+    box.readOnly = true;
+    return api(save ? 'people.import.save' : 'people.import.preview', { text: text, review: review }).then(function (result) {
+      if (!current(route)) return;
+      if (result.saved) {
+        S.personImport = null;
+        S.open = '';
+        S.peopleFilters = {};
+        return reload(result.saved + '명을 등록했습니다.' + (result.notice ? ' ' + result.notice : ''));
+      }
+      S.personImport = { text: text, report: result };
+      render();
+      if (save) say('명단 상태가 변경됐습니다. 검토 결과를 다시 확인하세요.', true);
+    }).finally(function () { box.readOnly = false; });
+  });
+}
+ACTS['person-import-preview'] = function (b) { runPersonImport(b, false); };
+ACTS['person-import-save'] = function (b) { runPersonImport(b, true); };
+
+PAGES.people = function () {
+  var d = S.data.people;
+  if (!d) return hero('가끔 / 참여자', '참여자', '') + loading();
+  var ps = d.participants;
+  var active = ps.filter(function (p) { return p['상태'] !== '종료'; }).length;
+  var h = hero('가끔 / 참여자', '참여자 <span style="color:var(--gray)">' + active + '</span>', '참여자는 수행기관 담당자가 여기에서만 등록해요. 참여조건합의서대로 사업유형과 근무 시간을 넣으면 그에 맞춰 계산해요. 주민등록번호·계좌·장애 정보는 넣지 않아요.', '');
+  h += '<section class="s"><div class="btns" style="margin-bottom:16px"><button class="b1" data-act="open" data-key="' + (S.open === 'new' ? '' : 'new') + '">새 참여자</button><button class="b2" data-act="open" data-key="' + (S.open === 'import' ? '' : 'import') + '">엑셀 일괄 등록</button></div>';
+  if (S.open === 'new') h += regForm(d);
+  if (S.open === 'import') h += personImportPanel(d);
+  h += peopleFilters(d);
+  h += '<div class="scroll"><table class="t" style="min-width:980px"><thead><tr><th>이름</th><th>사업유형</th><th>배치기관 · 업무</th><th>참여 기간</th><th>확인 방식</th><th>근무일정</th><th></th></tr></thead><tbody>';
+  ps.forEach(function (p, i) {
+    var key = 'edit' + p['참여자ID'];
+    h += '<tr data-people-index="' + i + '"' + (p['상태'] === '종료' ? ' style="color:var(--gray)"' : '') + '><td><b>' + esc(p['이름']) + '</b><br><span class="mono gray" style="font-size:13px">' + esc(p['참여자ID']) + '</span></td><td>' + (p['사업유형'] ? esc(tlabel(p['사업유형'])) : '<span class="red">없음</span>') + '</td><td>' + esc(p['배치기관']) + '<br><span class="gray" style="font-size:14px">' + esc(p['주요업무']) + '</span></td>' +
+      '<td class="mono" style="font-size:13px">' + esc(p['참여시작일']) + '<br>~ ' + esc(p['참여종료일']) + '</td><td>' + esc(p['체크방식'] === '수기' ? '종이 일지' : '배치기관 체크') + '</td><td style="font-size:13px">' + esc(p['근무일정'] || '') + (p['휴게점검'] && p['휴게점검'].length ? '<br><span class="red">휴게시간 확인</span>' : '') + (!p['근무일정'] ? '<span class="red">없음</span>' : '') + '</td>' +
+      '<td><span class="btns"><button class="b2 sm" data-act="open" data-key="' + (S.open === key ? '' : key) + '">수정</button><a class="b2 sm" href="#/person/' + esc(p['참여자ID']) + '/' + S.boot.defaultYm + '">근태</a></span></td></tr>';
+    if (S.open === key) h += '<tr class="sub" data-people-index="' + i + '" data-filter-detail><td colspan="7">' + personForm(p, d) + '</td></tr>';
+  });
+  h += '</tbody></table></div></section>';
+  return h;
+};
+function typeName(t) { return t === '복지' ? '복지일자리' : t; }
+var PERSON_KEYS = ['이름', '생년월일', '사업유형', '배치기관ID', '주요업무', '참여시작일', '참여종료일', '체크방식', '선호연락', '휴대폰', '상태', '메모'];
+/** 새 참여자 등록: ① 사업유형 ② 참여자 ③ 근무 시간 — 한 번에 넣는다 */
+function regForm(d) {
+  var f = function (k, lab, type, w, more) { return '<label' + (w ? ' style="flex:' + w + '"' : '') + '>' + lab + '<input' + (type ? ' type="' + type + '"' : '') + ' name="' + k + '"' + (more || '') + '></label>'; };
+  return '<div class="panel in" data-form="reg"><input type="hidden" name="_id" value="">' +
+    '<p class="lab">01 / 사업유형 <span class="gray" data-rule-year></span></p>' +
+    '<div class="types" role="radiogroup" aria-label="사업유형">' + d.types.map(function (t) {
+      return '<label class="tp"><input type="radio" name="사업유형" value="' + esc(t) + '" data-act-change="type-pick"><span class="c"><span class="k1">' + (t === '복지' ? '시급제' : '일반형일자리') + '</span><span class="k2">' + esc(typeName(t)) + '</span><span class="k3" data-tinfo="' + esc(t) + '"></span></span></label>';
+    }).join('') + '</div>' +
+    '<p class="hint">고른 유형에 따라 임금 계산 방식, 근무시간 기준, 연가가 정해져요. 유형이 바뀌면 기존 참여를 종료하고 새로 등록해요.</p>' +
+    '<p class="lab" style="margin-top:28px">02 / 참여자</p><div class="fields" style="margin-top:12px">' +
+    f('이름', '이름') + f('생년월일', '생년월일', 'date') +
+    '<label>배치기관<select name="배치기관ID"><option value="">고르기</option>' + opt(d.sites.map(function (s) { return [s['배치기관ID'], s['이름']]; }), '') + '</select></label>' +
+    f('주요업무', '주요업무(직무명)', '', '1 1 200px') + f('참여시작일', '참여시작일', 'date', '', ' data-act-change="type-pick"') + f('참여종료일', '참여종료일', 'date') +
+    '<label>출퇴근 확인<select name="체크방식">' + opt([['배치기관', '배치기관 체크'], ['수기', '종이 근무상황일지']], '배치기관') + '</select></label>' +
+    f('선호연락', '선호 연락') + f('휴대폰', '휴대폰', 'tel') + f('메모', '메모', '', '1 1 220px') + '</div>' +
+    '<p class="lab" style="margin-top:28px">03 / 근무 시간 (참여조건합의서)</p>' +
+    schedEditor({ on: WD.slice(0, 5) }, { date: '참여시작일', type: '' }) +
+    '<label class="chk" style="margin-top:14px;font-size:15px"><input type="checkbox" name="s_later" data-act-change="sched-later">근무 시간은 나중에 넣기</label>' +
+    '<div class="btns" style="margin-top:22px"><button class="b1" data-act="person-save">참여자 등록</button><button type="button" class="b2" data-act="open" data-key="">닫기</button></div>' +
+    '<p class="hint">참여시작일부터 이 근무 시간으로 계산해요. 출근 시각을 바꾸면 퇴근 시각이 같은 만큼 따라 움직여요. 근무 시간이 바뀌면 근태 입력의 근무일정에 새 줄을 더해요. 참여시작일이 이미 확정된 달에 걸리면 등록되지 않아요.</p></div>';
+}
+function personForm(p, d) {
+  var types = p['사업유형'] === '특화형' ? d.types.concat(['특화형']) : d.types;
+  var f = function (k, lab, type, w) { return '<label' + (w ? ' style="flex:' + w + '"' : '') + '>' + lab + '<input' + (type ? ' type="' + type + '"' : '') + ' name="' + k + '" value="' + esc(p[k] || '') + '"></label>'; };
+  return '<div class="panel in" data-form><input type="hidden" name="_id" value="' + esc(p['참여자ID'] || '') + '"><div class="fields">' +
+    f('이름', '이름') + f('생년월일', '생년월일', 'date') +
+    '<label>사업유형<select name="사업유형">' + (p['사업유형'] ? '' : '<option value="">고르기</option>') + opt(types.map(function (t) { return [t, typeName(t)]; }), p['사업유형']) + '</select></label>' +
+    '<label>배치기관<select name="배치기관ID"><option value="">고르기</option>' + opt(d.sites.map(function (s) { return [s['배치기관ID'], s['이름']]; }), p['배치기관ID']) + '</select></label>' +
+    f('주요업무', '주요업무(직무명)', '', '1 1 200px') + f('참여시작일', '참여시작일', 'date') + f('참여종료일', '참여종료일', 'date') +
+    '<label>출퇴근 확인<select name="체크방식">' + opt([['배치기관', '배치기관 체크'], ['수기', '종이 근무상황일지']], p['체크방식'] === '수기' ? '수기' : '배치기관') + '</select></label>' +
+    (p['참여자ID'] ? '<label>확인 방식을 바꾸는 날<input type="date" name="methodFrom" value="' + esc(S.boot.today) + '"></label>' : '') +
+    (p['참여자ID'] ? '<label>배치기관을 옮기는 날<input type="date" name="siteFrom" value="' + esc(S.boot.today) + '"></label>' : '') +
+    f('선호연락', '선호 연락') + f('휴대폰', '휴대폰', 'tel') +
+    (p['참여자ID'] ? '<label>상태<select name="상태">' + opt(['참여중', '종료'], p['상태'] || '참여중') + '</select></label>' : '') +
+    f('메모', '메모', '', '1 1 220px') + '<button class="b1" data-act="person-save">저장</button></div>' +
+    '<p class="hint">참여 기간을 바꾸면 그 달 인건비가 달라져요. 이미 확정된 달의 계산이 바뀌는 변경은 저장되지 않아요. 출퇴근 확인 방식과 배치기관은 ‘바꾸는 날·옮기는 날’부터 적용되고 그 전 날짜의 기록·제출·서류는 예전 것 그대로예요. 사업유형이 바뀐 참여자는 기존 참여를 종료하고 새 참여자로 등록해 주세요. 근무 시간은 ‘근태’의 근무일정에서 바꿔요.</p></div>';
+}
+ACTS['person-save'] = function (b) {
+  var f = formData(b);
+  var id = f._id;
+  var fields = {};
+  PERSON_KEYS.forEach(function (k) { if (f[k] !== undefined) fields[k] = f[k]; });
+  var payload = { id: id || '', fields: fields, methodFrom: f.methodFrom || '', siteFrom: f.siteFrom || '' };
+  var box = b.closest('[data-form]').querySelector('[data-sched]');
+  if (!id && box) {
+    if (!fields['사업유형']) return say('사업유형을 골라 주세요.', true);
+    if (!f.s_later) {
+      var r = schedRead(box);
+      if (r.errors.length) return say(r.errors[0] + '.', true);
+      if (!r.list.length) return say('근무하는 요일을 하나 이상 골라 주세요.', true);
+      payload.schedule = { days: r.days };
+    }
+  }
+  busy(b, function () {
+    return api('person.save', payload).then(function (r) {
+      S.open = ''; S.data.people = null;
+      return reload(id ? '저장했어요.' : r.id + ' 참여자를 등록했어요.' + (r.schedule ? '' : ' 근무 시간은 근태 입력의 근무일정에서 넣어 주세요.'));
+    });
+  });
+};
+
+// ════════ 배치기관 ════════
+PAGES.sites = function () {
+  var d = S.data.people;
+  var side = '배치기관을 등록한 뒤 기관별 접속 링크와 확인번호를 발급하세요. 배치기관 담당자는 받은 링크로 출퇴근을 기록하고 서류를 제출할 수 있습니다.';
+  if (!d) return hero('가끔 / 배치기관', '배치기관', '') + loading();
+  var count = {};
+  d.participants.forEach(function (p) { if (p['상태'] !== '종료') count[p['배치기관ID']] = (count[p['배치기관ID']] || 0) + 1; });
+  var h = hero('가끔 / 배치기관', '배치기관 <span style="color:var(--gray)">' + d.sites.length + '</span>', side, '');
+  h += '<section class="s"><div class="btns" style="margin-bottom:16px"><button class="b1" data-act="open" data-key="' + (S.open === 'new' ? '' : 'new') + '">새 배치기관</button></div>';
+  if (S.open === 'new') h += siteForm({});
+  h += '<div class="scroll"><table class="t" style="min-width:920px"><thead><tr><th>이름</th><th>담당자 · 연락</th><th class="n">참여자</th><th>상태</th><th>배치기관 화면 링크</th><th style="width:250px"></th></tr></thead><tbody>';
+  d.sites.forEach(function (s) {
+    var id = s['배치기관ID'];
+    var key = 'edit' + id, ikey = 'iss:' + id, rkey = 'rev:' + id;
+    var a = s.access || {};
+    var link = !a.has ? '<span class="mark todo">없음</span>'
+      : (a.locked ? '<span class="mark warn">잠김</span>' : '<span class="mark ok">쓰는 중</span>') + '<br><span class="gray" style="font-size:13px">만든 때 <span class="mono">' + esc(shortAt(a.issued)) + '</span><br>' +
+        (a.locked ? '확인번호를 5번 틀렸어요. 담당자가 틀린 것이면 잠금을 풀고, 누가 틀렸는지 모르면 새로 만들어 주세요.' : a.last ? '마지막 접속 <span class="mono">' + esc(shortAt(a.last)) + '</span>' : '아직 들어오지 않았어요') + '</span>';
+    if (a.has && s['상태'] === '중지') link = '<span class="mark todo">중지됨</span><br><span class="gray" style="font-size:13px">상태가 ‘중지’라 링크로 들어올 수 없어요.</span>';
+    h += '<tr><td><b>' + esc(s['이름']) + '</b><br><span class="mono gray" style="font-size:13px">' + esc(id) + '</span></td><td>' + esc(s['담당자']) + '<br><span style="font-size:14px">' + esc(s['담당자전화']) + (s['담당자메일'] ? '<br>' + esc(s['담당자메일']) : '') + '</span></td>' +
+      '<td class="n">' + (count[id] || 0) + '</td><td>' + esc(s['상태']) + '</td><td>' + link + '</td>' +
+      '<td><span class="btns"><button class="b2 sm" data-act="open" data-key="' + (S.open === key ? '' : key) + '">수정</button>' +
+      (a.has && a.locked ? '<button class="b1 sm" data-act="site-unlock" data-id="' + esc(id) + '">잠금 풀기</button>' : '') +
+      (a.has ? '<button class="b2 sm" data-act="open" data-key="' + (S.open === ikey ? '' : ikey) + '">링크 재발급</button><button class="b2 sm" data-act="open" data-key="' + (S.open === rkey ? '' : rkey) + '">끊기</button>'
+        : '<button class="b1 sm" data-act="site-issue" data-id="' + esc(id) + '">접속 링크 발급</button>') + '</span></td></tr>';
+    if (S.open === key) h += '<tr class="sub"><td colspan="6">' + siteForm(s) + '</td></tr>';
+    if (S.open === ikey) h += '<tr class="sub"><td colspan="6"><div class="panel in"><p class="k" style="margin:0">새로 만들면 앞서 알려 준 링크와 확인번호는 더 쓸 수 없어요.</p><div class="btns" style="margin-top:12px"><button class="b1" data-act="site-issue" data-id="' + esc(id) + '">새로 만들기</button><button class="b2" data-act="open" data-key="">닫기</button></div></div></td></tr>';
+    if (S.open === rkey) h += '<tr class="sub"><td colspan="6"><div class="panel in"><p class="k" style="margin:0">끊으면 이 배치기관은 화면에 들어올 수 없어요. 이미 체크한 기록과 올린 서류는 그대로 남아요.</p><div class="btns" style="margin-top:12px"><button class="b1" data-act="site-revoke" data-id="' + esc(id) + '">링크 끊기</button><button class="b2" data-act="open" data-key="">닫기</button></div></div></td></tr>';
+    if (S.issued && S.issued.id === id) h += '<tr class="sub"><td colspan="6">' + issuedPanel(S.issued) + '</td></tr>';
+  });
+  return h + '</tbody></table></div><p class="hint">링크와 확인번호는 만든 그때 한 번만 보여요. 시트에는 알아볼 수 없는 값만 남아요. 담당자가 바뀌면 담당자 이름을 고친 뒤 링크를 새로 만들어 주세요. 확인번호를 5번 틀리면 잠겨요.</p></section>';
+};
+function issuedUrl(x) { return (APP.siteUrl || '') + (String(APP.siteUrl || '').indexOf('?') >= 0 ? '&' : '?') + 'k=' + x.key; }
+function issuedPanel(x) {
+  return '<div class="panel in"><p class="k" style="margin:0;font-size:17px">' + esc(x.name) + ' · ' + esc(x.person) + ' 님께 알려 주세요</p>' +
+    (APP.siteUrl ? '' : '<div class="alert"><p class="k red">배치기관 화면 주소가 아직 설정되지 않았어요</p><p style="margin-top:4px">스크립트 속성 SITE_URL에 배치기관용 웹 앱 주소를 넣어야 온전한 링크가 만들어져요. 지금은 주소 뒤에 붙일 부분만 보여요.</p></div>') +
+    '<div class="teal" style="margin-top:12px"><p class="lab">링크</p><p class="f" style="font-size:15px;margin-top:4px">' + esc(issuedUrl(x)) + '</p></div>' +
+    '<div class="teal" style="margin-top:8px"><p class="lab">확인번호</p><p class="f" style="font-size:34px;letter-spacing:.18em;margin-top:4px">' + esc(x.pin) + '</p></div>' +
+    '<div class="btns" style="margin-top:12px"><button class="b1" data-act="copy-issued" data-what="link">링크 복사</button><button class="b2" data-act="copy-issued" data-what="pin">확인번호 복사</button><button class="b2" data-act="issued-close">알려 줬어요 · 닫기</button></div>' +
+    '<p class="hint">이 창을 닫으면 링크와 확인번호를 다시 볼 수 없어요. 잊었으면 새로 만들면 돼요. 링크는 메일이나 문자로, 확인번호는 전화처럼 다른 길로 알려 주면 더 안전해요.</p></div>';
+}
+ACTS['site-issue'] = function (b) {
+  var id = b.dataset.id;
+  busy(b, function () {
+    // 만든 링크·확인번호는 받자마자 보여 준다(뒤따르는 다시 불러오기가 실패해도 잃지 않게)
+    return api('site.access', { id: id, mode: 'issue' }).then(function (r) { S.issued = { id: id, key: r.key, pin: r.pin, name: r.name, person: r.person }; S.open = ''; render(); return reload('링크와 확인번호를 만들었어요.'); });
+  });
+};
+ACTS['site-unlock'] = function (b) {
+  var id = b.dataset.id;
+  busy(b, function () { return api('site.access', { id: id, mode: 'unlock' }).then(function () { return reload('잠금을 풀었어요. 같은 링크와 확인번호로 다시 들어올 수 있어요.'); }); });
+};
+ACTS['site-revoke'] = function (b) {
+  var id = b.dataset.id;
+  busy(b, function () { return api('site.access', { id: id, mode: 'revoke' }).then(function () { S.open = ''; if (S.issued && S.issued.id === id) S.issued = null; return reload('링크를 끊었어요.'); }); });
+};
+ACTS['issued-close'] = function () { S.issued = null; render(); };
+ACTS['copy-issued'] = function (b) {
+  if (!S.issued) return;
+  var link = b.dataset.what === 'link';
+  copyText(link ? issuedUrl(S.issued) : S.issued.pin).then(function () { say(link ? '링크를 복사했어요.' : '확인번호를 복사했어요.'); }, function () { say('복사하지 못했어요. 글자를 직접 골라서 복사해 주세요.', true); });
+};
+function siteForm(s) {
+  var f = function (k, lab, type) { return '<label>' + lab + '<input' + (type ? ' type="' + type + '"' : '') + ' name="' + k + '" value="' + esc(s[k] || '') + '"></label>'; };
+  return '<div class="panel in" data-form><input type="hidden" name="_id" value="' + esc(s['배치기관ID'] || '') + '"><div class="fields">' + f('이름', '이름') + f('담당자', '담당자') + f('담당자전화', '전화', 'tel') + f('담당자메일', '메일', 'email') +
+    '<label>상태<select name="상태">' + opt(['사용', '중지'], s['상태'] || '사용') + '</select></label><button class="b1" data-act="site-save">저장</button></div></div>';
+}
+ACTS['site-save'] = function (b) {
+  var f = formData(b); var id = f._id; delete f._id;
+  busy(b, function () { return api('site.save', { id: id || '', fields: f }).then(function () { S.open = ''; return reload('저장했어요.'); }); });
+};
+
+// ════════ 배치기관 제출 ════════
+var EV_MARK = { '받음': ['ok', '받음'], '확인 대기': ['warn', '확인하기'], '돌려보냄': ['todo', '돌려보냄'], '없음': ['todo', '아직 없음'] };
+function evMark(state) { var x = EV_MARK[state] || ['todo', state]; return '<span class="mark ' + x[0] + '">' + esc(x[1]) + '</span>'; }
+function shortAt(at) { return String(at || '').slice(5, 16); }
+function sitePerson(by) { return String(by || '').replace(/^배치기관 /, ''); }
+/** 왼쪽 메뉴의 “배치기관 제출” 옆 숫자: 처리할 근태 알림 + 확인할 서류 */
+function badge() {
+  var el = document.getElementById('nb');
+  var c = (S.boot && S.boot.inbox) || {};
+  var n = (c.notices || 0) + (c.files || 0);
+  el.textContent = n ? n : '';
+  el.hidden = !n;
+}
+function memoPanel(act, id, label, btn, ph) {
+  return '<div class="panel in" data-form><div class="fields"><label style="flex:1 1 320px">' + label + '<input name="memo" maxlength="300" placeholder="' + esc(ph) + '"></label>' +
+    '<button class="b1" data-act="' + act + '" data-id="' + esc(id) + '">' + btn + '</button><button type="button" class="b2" data-act="open" data-key="">닫기</button></div></div>';
+}
+function fileLine(f) {
+  var st = f.state === '확인' ? '<span class="mark ok">받음</span>' : f.state === '제출' ? '<span class="mark warn">확인하기</span>' : '<span class="mark todo">돌려보냄</span>';
+  var h = '<div class="fl"><span><b>' + esc(f.label) + '</b> · ' + esc(f.name) + '<br><span class="gray" style="font-size:13px">' + esc(f.by) + ' · ' + esc(shortAt(f.at)) + (f.memo ? ' · ' + esc(f.memo) : '') + '</span></span><span class="btns">' + st +
+    (f.paper ? '' : '<button class="b2 sm" data-act="file-open" data-id="' + esc(f.id) + '" data-state="' + esc(f.state) + '">열기</button>') +
+    (f.state === '제출' ? '<button class="b1 sm" data-act="file-ok" data-id="' + esc(f.id) + '">확인</button><button class="b2 sm" data-act="open" data-key="' + (S.open === 'fno:' + f.id ? '' : 'fno:' + f.id) + '">돌려보내기</button>' : '') +
+    '<button class="b2 sm" data-act="open" data-key="' + (S.open === 'fdel:' + f.id ? '' : 'fdel:' + f.id) + '">빼기</button></span></div>';
+  if (S.open === 'fno:' + f.id) h += memoPanel('file-no', f.id, '돌려보내는 까닭 (배치기관 화면에 그대로 보여요)', '돌려보내기', '예: 참여자 서명이 빠졌어요');
+  if (S.open === 'fdel:' + f.id) h += memoPanel('file-del', f.id, '빼는 까닭 (기록과 파일은 남아요)', '빼기', '예: 다른 사람 서류를 잘못 올림');
+  return h;
+}
+function upPanel(p, d) {
+  var links = [['', '근무상황일지 · 그 밖의 서류']].concat(p.items.filter(function (it) { return !it.pending; }).map(function (it) { return [it.link, it.label]; }));
+  return '<div class="panel in" data-form><input type="hidden" name="pid" value="' + esc(p.pid) + '">' +
+    '<div class="fields"><label>무엇에 붙이나요<select name="link" data-act-change="up-link">' + opt(links, '') + '</select></label>' +
+    '<label>서류 종류<select name="kind">' + opt(d.docKinds, p.worklog.state === '받음' ? '기타' : '근무상황일지') + '</select></label>' +
+    '<label style="flex:1 1 240px">파일(사진·PDF, 5MB까지)<input type="file" name="file" accept="image/*,application/pdf" style="font-size:14px;padding:8px 0"></label></div>' +
+    '<div class="btns" style="margin-top:12px"><button class="b1" data-act="file-add">파일을 올려 받음으로</button><button class="b2" data-act="file-paper">종이로 받았어요</button><button type="button" class="b2" data-act="open" data-key="">닫기</button></div>' +
+    '<p class="hint">수행기관이 직접 받은 서류를 넣어요. 바로 ‘받음’이 돼요. 종이로 받은 것은 파일 없이 받았다는 기록만 남겨요.</p></div>';
+}
+
+PAGES.inbox = function () {
+  var ym = S.route.a || S.boot.defaultYm;
+  var d = S.data.inbox;
+  var label = '매일 / 배치기관 제출 · ' + ymFull(ym);
+  if (!d || d.ym !== ym) return hero(label, '배치기관<br>제출', '', monthNav(ym, 'inbox')) + loading();
+  var pend = d.notices.filter(function (n) { return n.state === '제출'; });
+  var done = d.notices.filter(function (n) { return n.state !== '제출'; });
+  var checking = d.sites.filter(function (s) { return s.checking; });
+  var subN = checking.filter(function (s) { return s.submitted; }).length;
+  var sm = d.docs.summary;
+  var h = hero(label, '배치기관<br>제출', '배치기관이 체크한 출퇴근은 바로 기록에 들어와요. 휴가·병가·결근 알림은 여기서 반영한 것만 인건비 계산에 쓰이고, 서류도 여기서 열어 보고 받아요.', monthNav(ym, 'inbox'));
+  h += '<div class="stats"><div><p class="cap' + (pend.length ? ' red' : '') + '">처리할 근태 알림</p><p class="v"' + (pend.length ? ' style="color:var(--red)"' : '') + '>' + pend.length + '<small>건</small></p></div>' +
+    '<div><p class="cap' + (d.waiting ? ' red' : '') + '">확인할 서류</p><p class="v"' + (d.waiting ? ' style="color:var(--red)"' : '') + '>' + d.waiting + '<small>건</small></p></div>' +
+    '<div><p class="cap">' + mo(ym) + ' 체크 제출</p><p class="v">' + subN + '<small> / ' + checking.length + '곳</small></p></div>' +
+    '<div><p class="cap">받은 서류</p><p class="v">' + sm.ok + '<small> / ' + sm.need + '건</small></p></div></div>';
+  if (d.more && d.more.length) {
+    h += '<div class="alert" style="border-color:var(--ink)"><p class="k">다른 달에도 확인할 서류가 있어요</p><p style="margin-top:6px">' + d.more.map(function (x) { return '<a href="#/inbox/' + x.ym + '"><b>' + ymFull(x.ym) + '</b> ' + x.files + '건</a>'; }).join(' · ') + '</p></div>';
+  }
+  if (d.locked) h += '<div class="alert"><p class="k">' + mo(ym) + '은 마감이 확정된 달이에요. 서류는 계속 받을 수 있지만 근태는 바꿀 수 없어요.</p></div>';
+
+  // 01 근태 알림
+  h += '<section class="s"><div class="sh"><p class="lab">01 / 배치기관이 알린 근태</p><p style="margin:0;font-size:14px;font-weight:700" class="gray">반영하면 근태 입력에 들어가요 · 처리하지 않은 알림이 있으면 그 달은 확정할 수 없어요</p></div>';
+  if (!pend.length) h += '<p class="empty" style="padding:4px 0 0">처리할 알림이 없어요.</p>';
+  pend.forEach(function (n) {
+    var key = 'nno:' + n.id;
+    var nd = S.nd[n.id] || {};
+    var kind = nd.kind || n.kind;
+    h += '<div class="nt" data-form data-nid="' + esc(n.id) + '"><div class="nh"><span><b style="font-size:19px">' + esc(n.name) + '</b> <span class="gray">· ' + esc(n.siteName) + ' · ' + esc(tlabel(n.type)) + '</span></span>' +
+      '<span class="mono gray" style="font-size:13px">' + esc(sitePerson(n.by)) + ' · ' + esc(shortAt(n.at)) + '</span></div>' +
+      '<p style="margin:8px 0 0;font-size:22px;font-weight:800;letter-spacing:-.02em">' + esc(n.label) + ' ' + esc(n.kind) + (n.minutes ? ' ' + n.minutes + '분' : '') + '</p>' +
+      '<p style="margin:4px 0 0;font-size:16px">' + esc(n.reason) + '</p>' +
+      (n.punch ? '<p class="hint" style="margin-top:6px"><b>그날 배치기관 체크: <span class="mono">' + esc((n.punch.in || '?') + '–' + (n.punch.out || '?')) + '</span></b> — 알린 분과 체크 시각이 맞는지 보고 반영해 주세요.</p>' : '') +
+      (n.files.length ? n.files.map(fileLine).join('') : '<p class="hint" style="margin-top:6px">붙인 서류가 없어요. 근태 신청서는 나중에 받아도 돼요.</p>') +
+      '<div class="fields" style="margin-top:14px"><label>반영할 종류<select name="kind" data-act-change="nkind">' + opt(d.kinds, kind) + '</select></label>' +
+      '<label data-show="min">분<input class="num" name="minutes" inputmode="numeric" data-act-change="nmin" value="' + esc(nd.minutes !== undefined ? nd.minutes : (n.minutes || '')) + '"></label>' +
+      '<button class="b1" data-act="notice-ok" data-id="' + esc(n.id) + '">' + esc(okLabel(kind, n.kind)) + '</button>' +
+      '<button type="button" class="b2" data-act="open" data-key="' + (S.open === key ? '' : key) + '">돌려보내기</button>' +
+      '<a class="b2" href="#/person/' + esc(n.pid) + '/' + esc(n.from.slice(0, 7)) + '">이달 기록 보기</a></div>' +
+      (S.open === key ? memoPanel('notice-no', n.id, '돌려보내는 까닭 (배치기관 화면에 그대로 보여요)', '돌려보내기', '예: 날짜를 다시 확인해 주세요') : '') + '</div>';
+  });
+  if (done.length) {
+    h += '<p class="lab" style="margin:28px 0 10px">' + mo(ym) + '에 처리한 알림</p><div class="scroll"><table class="t" style="min-width:720px"><thead><tr><th style="width:96px">처리</th><th>참여자 · 배치기관</th><th>알린 내용</th><th>처리한 사람 · 메모</th></tr></thead><tbody>' +
+      done.map(function (n) {
+        return '<tr><td>' + (n.state === '반영' ? '<span class="mark ok">반영</span>' : n.state === '반영 취소' ? '<span class="mark warn">반영 취소</span>' : '<span class="mark todo">돌려보냄</span>') + '</td><td><b>' + esc(n.name) + '</b><br><span class="gray">' + esc(n.siteName) + '</span></td>' +
+          '<td>' + esc(n.label) + ' ' + esc(n.kind) + (n.minutes ? ' ' + n.minutes + '분' : '') + '<br><span class="gray" style="font-size:14px">' + esc(n.reason) + '</span></td>' +
+          '<td style="font-size:14px">' + esc(n.doneBy) + ' · <span class="mono">' + esc(shortAt(n.doneAt)) + '</span>' + (n.memo ? '<br>' + esc(n.memo) : '') + (n.entryId ? '<br><a href="#/person/' + esc(n.pid) + '/' + esc(n.from.slice(0, 7)) + '" class="gray">근태 입력 ' + esc(n.entryId) + '</a>' : '') + '</td></tr>';
+      }).join('') + '</tbody></table></div>';
+  }
+  h += '</section>';
+
+  // 02 월 제출
+  h += '<section class="s"><div class="sh"><p class="lab">02 / ' + mo(ym) + ' 출퇴근 체크 제출</p><p style="margin:0;font-size:14px;font-weight:700" class="gray">배치기관이 그 달 체크를 모두 마치면 제출해요 · 제출한 달은 배치기관이 더 고칠 수 없어요</p></div>';
+  if (!d.sites.length) h += '<p class="empty" style="padding:4px 0 0">이 달에 근무한 참여자가 없어요.</p>';
+  else {
+    h += '<div class="scroll"><table class="t" style="min-width:720px"><thead><tr><th>배치기관 · 담당자</th><th class="n">참여자</th><th class="n">체크 빠진 날</th><th>제출</th><th style="width:150px"></th></tr></thead><tbody>';
+    d.sites.forEach(function (s) {
+      var key = 'ret:' + s.id;
+      var state = !s.checking ? '<span class="gray">종이 근무상황일지만</span>'
+        : s.submitted ? '<span class="mark ok">제출함</span> <span class="mono" style="font-size:13px">' + esc(shortAt(s.at)) + '</span><br><span class="gray" style="font-size:13px">' + esc(sitePerson(s.by)) + '</span>'
+          : s.returned ? '<span class="mark todo">되돌림</span><br><span class="gray" style="font-size:13px">' + esc(s.returned.reason) + '</span>' : '<span class="mark todo">아직</span>';
+      var act = s.submitted && !d.locked ? '<button class="b2 sm" data-act="open" data-key="' + (S.open === key ? '' : key) + '">제출 되돌리기</button>'
+        : (s.checking && !s.link ? '<a class="b2 sm" href="#/sites">링크 만들기</a>' : '');
+      h += '<tr><td><b>' + esc(s.name) + '</b><br><span class="gray">' + esc(s.person || '담당자 없음') + (s.checking && !s.link ? ' · <span class="red">링크 없음</span>' : '') + '</span></td><td class="n">' + s.people + '</td>' +
+        '<td class="n">' + (s.missing ? '<b class="red">' + s.missing + '</b>' : '0') + '</td><td>' + state + '</td><td>' + act + '</td></tr>';
+      if (S.open === key) h += '<tr class="sub"><td colspan="5">' + memoPanel('month-return', s.id, '되돌리는 까닭 (배치기관 화면에 그대로 보여요)', '제출 되돌리기', '예: 17일 퇴근 시각을 다시 확인해 주세요') + '</td></tr>';
+    });
+    h += '</tbody></table></div><p class="hint">제출하지 않았어도 월 마감은 할 수 있어요(체크가 빠진 날은 월 마감의 ‘확인 필요’에서 막아요). 배치기관이 고쳐야 할 것이 있으면 제출을 되돌려 주세요.</p>';
+  }
+  h += '</section>';
+
+  // 03 서류
+  h += '<section class="s"><div class="sh"><p class="lab">03 / ' + mo(ym) + ' 서류</p><p style="margin:0;font-size:14px;font-weight:700" class="gray">받을 것 ' + sm.need + ' · 받음 ' + sm.ok + ' · 확인 기다림 ' + sm.wait + ' · 아직 없음 ' + sm.none + '</p></div>';
+  if (!d.docs.people.length) h += '<p class="empty" style="padding:4px 0 0">이 달에 근무한 참여자가 없어요.</p>';
+  d.docs.people.forEach(function (p) {
+    var key = 'up:' + p.pid;
+    h += '<div class="dp"><div class="nh"><span><b style="font-size:19px">' + esc(p.name) + '</b> <span class="gray">· ' + esc(p.siteName) + '</span></span><span class="btns">' +
+      '<a class="b2 sm" target="_blank" rel="noopener" href="' + esc(docUrl('17-1', d.ym, p.pid)) + '">일지 인쇄 ↗</a>' +
+      (d.files ? '<button class="b2 sm" data-act="open" data-key="' + (S.open === key ? '' : key) + '">서류 넣기</button>' : '') + '</span></div>';
+    if (S.open === key) h += upPanel(p, d);
+    h += '<div class="dr"><span><b>근무상황일지 서명본</b>' + (p.worklog.paper ? ' <span class="gray" style="font-size:13px">· 종이로 받음(월 마감에서 표시)</span>' : '') + '</span>' + evMark(p.worklog.state) + '</div>' + p.worklog.files.map(fileLine).join('');
+    p.items.forEach(function (it) {
+      h += '<div class="dr"><span><b>' + esc(it.label) + '</b>' + (it.pending ? '<span class="tag">알림 처리 전</span>' : it.auto ? '<span class="tag">기록으로 잡힌 것</span>' : '') + '</span>' +
+        '<span class="needs">' + it.need.map(function (n) { return '<span>' + esc(n.label) + ' ' + evMark(n.state) + '</span>'; }).join('') + '</span></div>' +
+        (it.pending ? (it.files.length ? '<p class="hint" style="margin:4px 0 0">붙인 서류 ' + it.files.length + '건은 위 “배치기관이 알린 근태”에서 열어 봐요.</p>' : '') : it.files.map(fileLine).join(''));
+    });
+    if (p.others.length) h += '<div class="dr"><span><b>그 밖의 서류</b></span></div>' + p.others.map(fileLine).join('');
+    h += '</div>';
+  });
+  h += '<p class="hint">연가·지각·조퇴·외출·결근은 근태 신청서, 공가·특별휴가는 근태 신청서와 증빙서류, 병가는 근태 신청서(연속해서 근무일 5일을 넘으면 진단서·소견서 등)를 받아요. 근태 신청서는 나중에 받아도 돼요. 파일은 드라이브의 증빙 폴더에만 두고, 시트에는 어디에 있는지만 적어요. 서류를 열면 변경 기록에 남아요.</p></section>';
+  return h;
+};
+/** 반영할 종류·분을 고른 값은 화면을 다시 그려도 남게 기억한다(서류를 열었다 닫아도 바뀌지 않게) */
+CHANGES.nkind = function (el) {
+  var box = el.closest('[data-form]');
+  var id = box.dataset.nid;
+  (S.nd[id] = S.nd[id] || {}).kind = el.value;
+  kindFields(box);
+  var btn = box.querySelector('[data-act=notice-ok]');
+  var n = ((S.data.inbox && S.data.inbox.notices) || []).filter(function (x) { return x.id === id; })[0];
+  if (btn) btn.textContent = okLabel(el.value, n ? n.kind : el.value);
+};
+/** '결근으로 반영', '연가로 바꿔서 반영' — 받침에 맞춰 (으)로 */
+function euro(w) { var c = String(w).charCodeAt(String(w).length - 1) - 0xAC00; var j = c >= 0 && c < 11172 ? c % 28 : 0; return w + (j === 0 || j === 8 ? '로' : '으로'); }
+function okLabel(kind, orig) { return euro(kind) + (kind !== orig ? ' 바꿔서' : '') + ' 반영'; }
+CHANGES.nmin = function (el) { var id = el.closest('[data-form]').dataset.nid; (S.nd[id] = S.nd[id] || {}).minutes = el.value; };
+CHANGES['up-link'] = function (el) {
+  var box = el.closest('[data-form]');
+  var pid = box.querySelector('[name=pid]').value;
+  var p = (S.data.inbox.docs.people || []).filter(function (x) { return x.pid === pid; })[0];
+  var it = p ? p.items.filter(function (x) { return x.link === el.value; })[0] : null;
+  var lack = it ? it.need.filter(function (n) { return n.state !== '받음'; })[0] : null;
+  box.querySelector('[name=kind]').value = !el.value ? '근무상황일지' : lack ? lack.kind : '근태신청서';
+};
+ACTS['notice-ok'] = function (b) {
+  var f = formData(b);
+  var isMin = ['지각', '조퇴', '외출'].indexOf(f.kind) >= 0;
+  busy(b, function () { return api('notice.approve', { id: b.dataset.id, kind: f.kind, minutes: isMin ? f.minutes : 0 }).then(function () { S.open = ''; delete S.nd[b.dataset.id]; return reload(euro(f.kind) + ' 반영했어요.'); }); });
+};
+ACTS['notice-no'] = function (b) {
+  var f = formData(b);
+  busy(b, function () { return api('notice.reject', { id: b.dataset.id, memo: f.memo }).then(function () { S.open = ''; return reload('배치기관에 돌려보냈어요.'); }); });
+};
+ACTS['month-return'] = function (b) {
+  var f = formData(b);
+  busy(b, function () { return api('month.return', { ym: S.data.inbox.ym, siteId: b.dataset.id, reason: f.memo }).then(function () { S.open = ''; return reload('제출을 되돌렸어요. 배치기관이 다시 고칠 수 있어요.'); }); });
+};
+ACTS['file-ok'] = function (b) { busy(b, function () { return api('file.check', { id: b.dataset.id, ok: true }).then(function () { viewerClose(); return reload('서류를 받았어요.'); }); }); };
+ACTS['file-no'] = function (b) {
+  var f = formData(b);
+  busy(b, function () { return api('file.check', { id: b.dataset.id, ok: false, memo: f.memo }).then(function () { S.open = ''; return reload('서류를 돌려보냈어요.'); }); });
+};
+ACTS['file-del'] = function (b) {
+  var f = formData(b);
+  busy(b, function () { return api('file.cancel', { id: b.dataset.id, memo: f.memo }).then(function () { S.open = ''; return reload('서류를 뺐어요.'); }); });
+};
+/** 사진은 긴 쪽 2000px JPEG 로 줄이고, PDF 는 그대로 읽는다 → { name, mime, data(base64) } */
+function readFile(file) {
+  return new Promise(function (resolve, reject) {
+    var limit = 5 * 1024 * 1024;
+    var pdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
+    if (!pdf && file.type.indexOf('image/') !== 0) return reject(new Error('사진이나 PDF 파일만 올릴 수 있어요.'));
+    var fr = new FileReader();
+    fr.onerror = function () { reject(new Error('파일을 읽지 못했어요. 다시 골라 주세요.')); };
+    if (pdf) {
+      if (file.size > limit) return reject(new Error('파일이 너무 커요(5MB까지). PDF는 나눠서 올려 주세요.'));
+      fr.onload = function () { resolve({ name: file.name, mime: 'application/pdf', data: String(fr.result).split(',')[1] || '' }); };
+      fr.readAsDataURL(file);
+      return;
+    }
+    fr.onload = function () {
+      var img = new Image();
+      img.onerror = function () { reject(new Error('이 사진은 읽을 수 없어요. JPG나 PNG로 다시 올려 주세요.')); };
+      img.onload = function () {
+        var s = Math.min(1, 2000 / Math.max(img.naturalWidth, img.naturalHeight));
+        var c = document.createElement('canvas');
+        c.width = Math.max(1, Math.round(img.naturalWidth * s)); c.height = Math.max(1, Math.round(img.naturalHeight * s));
+        var g = c.getContext('2d');
+        g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height);
+        g.drawImage(img, 0, 0, c.width, c.height);
+        var data = c.toDataURL('image/jpeg', 0.82).split(',')[1] || '';
+        if (data.length * 3 / 4 > limit) return reject(new Error('사진이 너무 커요. 다시 찍어 주세요.'));
+        resolve({ name: file.name.replace(/\.[^.]+$/, '') + '.jpg', mime: 'image/jpeg', data: data });
+      };
+      img.src = fr.result;
+    };
+    fr.readAsDataURL(file);
+  });
+}
+ACTS['file-add'] = function (b) {
+  var f = formData(b);
+  var input = b.closest('[data-form]').querySelector('[name=file]');
+  if (!input.files || !input.files[0]) return say('파일을 골라 주세요. 종이로만 받았으면 “종이로 받았어요”를 눌러 주세요.', true);
+  busy(b, function () {
+    return readFile(input.files[0]).then(function (file) { return api('file.add', { ym: S.data.inbox.ym, pid: f.pid, kind: f.kind, link: f.link, file: file }); })
+      .then(function () { S.open = ''; return reload('서류를 받았어요.'); });
+  });
+};
+ACTS['file-paper'] = function (b) {
+  var f = formData(b);
+  busy(b, function () { return api('file.add', { ym: S.data.inbox.ym, pid: f.pid, kind: f.kind, link: f.link, paper: true }).then(function () { S.open = ''; return reload('종이로 받았다고 적었어요.'); }); });
+};
+/** 서류 보기: 내용은 이 화면의 기억에만 두고, 닫으면 버린다 */
+function viewerClose() {
+  var v = document.getElementById('viewer');
+  if (v.hidden) return;
+  if (S.viewUrl) { try { URL.revokeObjectURL(S.viewUrl); } catch (e) {} }
+  S.viewUrl = '';
+  v.hidden = true; v.innerHTML = '';
+}
+ACTS['viewer-close'] = function () { viewerClose(); };
+ACTS['file-open'] = function (b) {
+  var id = b.dataset.id;
+  var waiting = b.dataset.state === '제출';
+  busy(b, function () {
+    return api('file.get', { id: id }).then(function (f) {
+      var bin = atob(f.data), arr = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+      viewerClose();
+      var url = URL.createObjectURL(new Blob([arr], { type: f.mime }));
+      S.viewUrl = url;
+      var img = f.mime.indexOf('image/') === 0;
+      var v = document.getElementById('viewer');
+      v.innerHTML = '<div class="vbar"><b>' + esc(f.name) + '</b><span class="btns">' +
+        (waiting ? '<button class="b1 sm" style="background:var(--teal);color:var(--ink)" data-act="file-ok" data-id="' + esc(id) + '">확인 · 받음으로</button>' : '') +
+        '<a class="b2 sm" href="' + url + '" download="' + esc(f.name) + '">내려받기</a>' + (img ? '' : '<a class="b2 sm" href="' + url + '" target="_blank" rel="noopener">새 창에서 열기 ↗</a>') +
+        '<button class="b2 sm" data-act="viewer-close">닫기</button></span></div>' +
+        '<div class="vbody">' + (img ? '<img alt="' + esc(f.name) + '" src="' + url + '">' : '<iframe title="' + esc(f.name) + '" src="' + url + '"></iframe>') + '</div>' +
+        '<p class="vnote">이 서류를 연 것이 변경 기록에 남았어요. 건강 정보 등이 들어 있을 수 있으니 필요한 만큼만 확인해 주세요.</p>';
+      v.hidden = false;
+      render();
+      v.querySelector('[data-act=viewer-close]').focus();
+    });
+  });
+};
+
+// ════════ 휴일 ════════
+PAGES.holidays = function () {
+  var d = S.data.holidays;
+  var y = S.route.a || S.boot.today.slice(0, 4);
+  var nav = '<a class="b2" href="#/holidays/' + (+y - 1) + '">‹ ' + (+y - 1) + '</a><a class="b2" href="#/holidays/' + (+y + 1) + '">' + (+y + 1) + ' ›</a>';
+  if (!d || d.year !== String(y)) return hero('가끔 / 휴일', y + '년 휴일', '', nav) + loading();
+  var h = hero('가끔 / 휴일 · 유급휴일', y + '년 휴일 <span style="color:var(--gray)">' + d.list.length + '</span>', '근무일이 휴일과 겹치면 근로 의무를 면제하고 유급휴일로 봐요. 노동절(5.1)은 당일 휴무가 원칙이에요. 임시공휴일·선거일·지자체장이 정한 휴일은 직접 더하세요.', nav);
+  if (d.missingPreset.length) {
+    h += '<section class="s"><div class="alert" style="margin:0"><p class="k">아직 넣지 않은 ' + y + '년 공휴일 ' + d.missingPreset.length + '일</p><p style="margin-top:6px;font-size:14px">' + d.missingPreset.map(function (x) { return esc(x.label + ' ' + x.name) + (x.locked ? ' <span class="gray">(확정된 달 — 건너뜀)</span>' : ''); }).join(' · ') + '</p><p class="hint">정부 발표와 대조한 뒤 넣으세요. 이미 확정된 달의 날짜는 넣지 않아요.</p><div class="btns" style="margin-top:10px"><button class="b1" data-act="hol-preset">목록 모두 넣기</button></div></div></section>';
+  }
+  h += '<section class="s"><div class="panel" data-form style="margin:0 0 18px"><div class="fields"><label>날짜<input type="date" name="date"></label><label style="flex:1 1 200px">이름<input name="name" placeholder="예: 임시공휴일"></label><label>종류<select name="kind">' + opt(['공휴일', '대체공휴일', '임시공휴일', '노동절', '지자체지정']) + '</select></label><button class="b1" data-act="hol-add">휴일 더하기</button></div></div>' +
+    '<div class="rows">' + d.list.map(function (x) { return '<div class="row"><span><b class="mono">' + esc(x.label) + '</b> ' + esc(x.name) + ' <span class="gray">· ' + esc(x.kind) + '</span></span>' + (x.locked ? '<span class="gray" style="font-size:14px">확정된 달</span>' : '<button class="b2 sm" data-act="hol-remove" data-date="' + esc(x.date) + '">빼기</button>') + '</div>'; }).join('') + '</div></section>';
+  return h;
+};
+ACTS['hol-preset'] = function (b) {
+  var d = S.data.holidays;
+  busy(b, function () { return api('holiday.add', { items: d.missingPreset.map(function (x) { return { date: x.date, name: x.name, kind: /대체/.test(x.name) ? '대체공휴일' : (/노동절/.test(x.name) ? '노동절' : '공휴일') }; }) }).then(function (r) { return reload(r.added + '일을 넣었어요.' + (r.skipped && r.skipped.length ? ' 확정된 달의 ' + r.skipped.length + '일은 건너뛰었어요.' : '')); }); });
+};
+ACTS['hol-add'] = function (b) { var f = formData(b); busy(b, function () { return api('holiday.add', { date: f.date, name: f.name, kind: f.kind }).then(function (r) { return reload(r.added ? '넣었어요.' : '이미 있는 날짜예요.'); }); }); };
+ACTS['hol-remove'] = function (b) {
+  if (!window.confirm(dlabel(b.dataset.date) + ' 휴일을 뺄까요?')) return;
+  busy(b, function () { return api('holiday.remove', { date: b.dataset.date }).then(function () { return reload('뺐어요.'); }); });
+};
+
+// ════════ 설정 ════════
+PAGES.settings = function () {
+  var d = S.data.settings;
+  if (!d) return hero('가끔 / 설정', '설정', '') + loading();
+  var ro = d.canEdit ? '' : ' readonly';
+  var h = hero('가끔 / 설정', '설정', d.canEdit ? '값을 바꾸면 변경 기록에 남아요.' : '설정은 관리자만 바꿀 수 있어요.', '');
+  h += '<section class="s"><div class="sh"><p class="lab">01 / 기관 · 계산</p></div><div class="rows">' + d.items.map(function (i) {
+    return '<div class="row" data-form><span style="flex:1 1 260px"><b>' + esc(i.key) + '</b><br><span class="gray" style="font-size:14px">' + esc(i.note) + '</span></span><span class="btns"><input type="hidden" name="key" value="' + esc(i.key) + '"><input name="value" value="' + esc(i.value) + '" style="width:240px"' + ro + '>' + (d.canEdit ? '<button class="b2 sm" style="height:40px" data-act="set-save">저장</button>' : '') + '</span></div>';
+  }).join('') + '</div></section>';
+  h += '<section class="s"><div class="sh"><p class="lab">02 / 보수 단가</p><p style="margin:0;font-size:14px;font-weight:700" class="gray">확정 지침이 다르면 위 설정에 2027.시급 · 2027.시간제.월임금 처럼 넣어요. 확정된 달은 바뀌지 않아요</p></div><div class="scroll"><table class="t" style="min-width:640px"><thead><tr><th>연도</th><th>유형</th><th class="n">시급</th><th class="n">월 임금</th><th class="n">12월 임금</th><th>근거</th></tr></thead><tbody>' +
+    d.rates.map(function (r) { return '<tr><td>' + esc(r.year) + '</td><td>' + esc(r.type) + '</td><td class="n">' + won(r.hourly) + '</td><td class="n">' + (r.hourlyOnly ? '시간 × 시급 · 월 ' + esc(r.capHours) + '시간까지' : won(r.monthly) + '<br><span class="gray" style="font-size:13px">주 ' + esc(r.weekly) + '시간</span>') + '</td><td class="n">' + (r.hourlyOnly ? '' : won(r.december) + '<br><span class="gray" style="font-size:13px">주 ' + esc(r.weeklyDecember) + '시간</span>') + '</td><td class="gray" style="font-size:14px">' + esc(r.source) + '</td></tr>'; }).join('') + '</tbody></table></div></section>';
+  h += '<section class="s"><div class="sh"><p class="lab">03 / 관리 화면을 쓸 수 있는 사람</p><p style="margin:0;font-size:14px;font-weight:700" class="gray">기관 구글 계정으로만 들어올 수 있어요</p></div><div class="rows">' + d.admins.map(function (a) {
+    return '<div class="row"><span><b>' + esc(a['이름']) + '</b> <span class="gray">· ' + esc(a['이메일']) + '</span></span><b>' + esc(a['권한']) + ' · ' + esc(a['상태']) + '</b></div>';
+  }).join('') + (d.owner ? '<div class="row"><span><b>배포 계정</b> <span class="gray">· ' + esc(d.owner) + '</span></span><b>늘 관리자</b></div>' : '') + '</div>';
+  if (d.canEdit) {
+    h += '<div class="panel" data-form style="margin-top:16px"><div class="fields"><label>메일<input type="email" name="email"></label><label>이름<input name="name"></label><label>권한<select name="role">' + opt(['담당자', '관리자']) + '</select></label><label>상태<select name="state">' + opt(['사용', '중지']) + '</select></label><button class="b1" data-act="admin-save">추가 · 변경</button></div><p class="hint">로그인 아이디와 비밀번호를 따로 만들지 않아요. 담당자마다 자기 기관 구글 계정(메일 주소)으로 들어오고, 여기에 등록된 사람만 쓸 수 있어요. 한 계정을 여럿이 함께 쓰지 않아요 — 누가 등록하고 고쳤는지 변경 기록에 남아야 해요. 담당자가 바뀌면 ‘중지’로 바꿔요.<br>담당자: 참여자 등록·근태 입력·정산·마감 확정 · 관리자: 여기에 더해 잠금 해제·설정 변경.</p></div>' +
+      '<div class="btns" style="margin-top:20px"><button class="b2" data-act="setup">시트 준비 (없는 시트·열 더하기)</button></div>';
+  }
+  return h + '</section>';
+};
+ACTS['set-save'] = function (b) { var f = formData(b); busy(b, function () { return api('setting.save', { key: f.key, value: f.value }).then(function () { return reload('저장했어요.'); }); }); };
+ACTS['admin-save'] = function (b) { var f = formData(b); busy(b, function () { return api('admin.save', f).then(function () { return reload('저장했어요.'); }); }); };
+ACTS.setup = function (b) { busy(b, function () { return api('setup').then(function (r) { return reload(r.log.length ? r.log.join(' · ') : '모든 시트와 열이 이미 있어요.'); }); }); };
+
+// ════════ 변경 기록 ════════
+PAGES.log = function () {
+  var d = S.data.log;
+  var h = hero('가끔 / 변경 기록', '변경 기록', '누가 언제 무엇을 넣고, 고치고, 확정했는지 모두 남아요. 점검 때 근거로 보여 줄 수 있어요.', '');
+  h += '<section class="s"><div class="fields" data-form style="margin-bottom:16px"><label style="flex:1 1 300px">찾기<input name="q" value="' + esc(S.route.a || '') + '" placeholder="이름, 연월, 행동…"></label><button class="b2" data-act="log-search">찾기</button></div>';
+  if (!d) return h + loading();
+  if (!d.length) return h + '<p class="empty gray">기록이 없어요.</p></section>';
+  return h + '<div class="scroll"><table class="t" style="min-width:820px"><thead><tr><th style="width:170px">시각</th><th>사용자</th><th>행동</th><th>대상</th><th>내용</th></tr></thead><tbody>' +
+    d.map(function (r) { return '<tr><td class="mono" style="font-size:13px">' + esc(r['시각']) + '</td><td style="font-size:14px">' + esc(r['사용자']) + '</td><td class="k">' + esc(r['행동']) + '</td><td>' + esc(r['대상']) + '</td><td style="font-size:14px">' + esc(r['내용']) + '</td></tr>'; }).join('') + '</tbody></table></div></section>';
+};
+ACTS['log-search'] = function (b) { var f = formData(b); location.hash = '#/log/' + encodeURIComponent(f.q || ''); };
+
+// ── 이벤트 ─────────────────────────────
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('[data-act]');
+  if (!b || !ACTS[b.dataset.act]) return;
+  e.preventDefault();
+  ACTS[b.dataset.act](b, e);
+});
+document.addEventListener('change', function (e) {
+  if (e.target.matches('select[data-filter]')) {
+    var scope = e.target.closest('[data-filters]').dataset.filters;
+    S[scope === 'people' ? 'peopleFilters' : 'closeFilters'][e.target.dataset.filter] = e.target.value;
+    applyListFilters();
+  }
+  var el = e.target.closest('[data-act-change]');
+  if (el && CHANGES[el.dataset.actChange]) CHANGES[el.dataset.actChange](el);
+});
+document.addEventListener('focusin', function (e) {
+  // 출근 시각을 고치기 시작할 때의 출근·퇴근 시각을 기억해 둔다(퇴근 시각을 같은 만큼 옮기려고)
+  var i = e.target;
+  if (i.name === 's_start') { i.dataset.baseS = i.value; i.dataset.baseE = i.closest('[data-sched]').querySelector('[name=s_end]').value; }
+});
+document.addEventListener('input', function (e) {
+  var i = e.target;
+  if (i.hasAttribute('data-person-import-text')) {
+    S.personImport = { text: i.value };
+    var review = document.querySelector('[data-person-import-review]');
+    if (review) review.remove();
+  }
+  if (i.matches('input[data-filter="query"]')) {
+    S.peopleFilters.query = i.value;
+    applyPeopleFilters();
+  }
+  if (i.dataset && i.dataset.actChange === 'sched-change' && i.type === 'time') CHANGES['sched-change'](i);
+  if (i.dataset && i.dataset.param) {
+    var pid = i.closest('[data-profile]').dataset.profile;
+    S.draft[pid] = S.draft[pid] || {};
+    S.draft[pid][i.dataset.param] = i.value;
+  }
+  if (i.dataset && i.dataset.ded) {
+    i.style.background = i.value === '' ? '' : '#fff1ce';
+    i.placeholder = i.dataset.auto;
+    var tr = i.closest('tr[data-pid]');
+    S.draft[tr.dataset.pid] = S.draft[tr.dataset.pid] || {};
+    S.draft[tr.dataset.pid][i.dataset.ded] = i.value;
+    recalcNet(tr);
+  }
+});
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Escape' && !document.getElementById('viewer').hidden) { viewerClose(); return; }
+  if (e.key === 'Enter' && e.target.matches('.panel input:not([type=hidden])')) {
+    var btn = e.target.closest('[data-form]').querySelector('.b1[data-act], .b3[data-act]');
+    if (btn) { e.preventDefault(); btn.click(); }
+  }
+});
+function afterRender() {
+  applyListFilters();
+  document.querySelectorAll('[data-form]').forEach(kindFields);
+  document.querySelectorAll('[data-sched]').forEach(function (box) {
+    var form = box.closest('[data-form]');
+    // 넣어 둔 근무일정이 없으면 유형의 기본 시간으로 시작한다
+    if (!box.querySelector('[name=s_start]').value && !box.querySelector('[name=s_each]').checked) presetApply(form);
+    schedSync(form);
+  });
+  document.querySelectorAll('[data-form=ded] tr[data-pid]').forEach(recalcNet);
+}
+
+window.addEventListener('hashchange', route);
+api('boot').then(function (b) {
+  S.boot = b;
+  document.getElementById('who').textContent = b.today.replace(/-/g, '.') + ' ' + DOW[new Date(b.today + 'T00:00:00Z').getUTCDay()] + ' · ' + (b.user.name || b.user.email) + ' · ' + b.user.role;
+  document.getElementById('org').textContent = b.org + ' · 장애인일자리사업';
+  if (APP.logo) document.getElementById('logo').src = APP.logo; else document.getElementById('logo').hidden = true;
+  badge();
+  try {
+    if (window.google && google.script && google.script.url && !location.hash) {
+      google.script.url.getLocation(function (loc) { if (loc && loc.hash) location.hash = '#' + String(loc.hash).replace(/^#/, ''); else route(); });
+      return;
+    }
+  } catch (e) {}
+  route();
+}, function (e) {
+  document.getElementById('main').innerHTML = '<section class="hero"><div class="l"><p class="lab">접속</p><h1>들어올 수 없어요</h1></div><p class="r">' + esc(e.message || e) + '</p></section>';
+});
+</script>
+</body>
+</html>

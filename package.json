@@ -1,0 +1,13 @@
+{
+  "name": "woorinarae-disability-jobs-support-system",
+  "version": "1.0.0",
+  "private": true,
+  "description": "우리나래 장애인일자리사업 지원시스템 — 출퇴근 체크부터 월 인건비 마감, 서식 출력까지 (구글 시트 + Apps Script)",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "dev": "node tools/dev-server.js",
+    "build": "node tools/build.js",
+    "install:google": "node tools/install.js",
+    "update:google": "node tools/install.js --update"
+  }
+}

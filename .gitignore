@@ -1,0 +1,14 @@
+# 만들어지는 파일
+build/
+node_modules/
+.dev-archive/
+
+# 구글 계정·프로젝트 정보 — 올리지 않는다
+.clasp.json
+.clasprc.json
+.*-install/
+.env*
+
+# 컴퓨터가 만드는 파일
+.DS_Store
+*.zip
