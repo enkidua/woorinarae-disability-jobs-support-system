@@ -99,7 +99,7 @@ test('확정 → 잠금 → 바꾸기 거절 → 관리자 해제 → 다시 확
   assert.strictEqual(res2.version, 2);
   assert.strictEqual(repo.all('월보수').filter((r) => r['연월'] === '2027-02').length, 12); // v1 6줄 + v2 6줄 (지우지 않음)
   const after = call('month', { ym: '2027-02' });
-  assert.strictEqual(after.pay.find((x) => x.name === '김하늘').net, 1037900 - (50550 + 40390 + 5230 + 10110) - 1200);
+  assert.strictEqual(after.pay.find((x) => x.name === '김하늘').net, 1037900 - (56150 + 40380 + 5610 + 11230) - 1200);
 });
 
 test('끝나지 않은 달은 확정할 수 없다', () => {

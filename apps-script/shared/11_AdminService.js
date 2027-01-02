@@ -26,12 +26,28 @@ var AdminService = (function () {
     ['기관명', '서식에 찍히는 수행기관 이름'],
     ['임금지급일', '다음 달 며칠에 지급하는지(기본 10). 토·일·휴일이면 앞당김'],
     ['정원', '사업 정원(참여율 계산용)'],
-    ['연간인건비예산', '참여자 인건비 예산(집행률 계산용, 원)'],
-    ['2027.시급', '확정 지침이 개정사항(안)과 다를 때만 입력'],
-    ['2027.시간제.월임금', '확정 지침이 다를 때만'], ['2027.시간제.12월임금', '확정 지침이 다를 때만'],
-    ['2027.전일제.월임금', '확정 지침이 다를 때만'], ['2027.전일제.12월임금', '확정 지침이 다를 때만'],
-    ['2027.특화형.월임금', '확정 지침이 다를 때만'], ['2027.특화형.12월임금', '확정 지침이 다를 때만']
+    ['연간인건비예산', '참여자 인건비 예산(집행률 계산용, 원)']
   ];
+  /**
+   * 설정 화면에 늘 보이는 단가·요율 칸. 들어 있는 해는 '다를 때만' 넣고,
+   * 프로그램에 없는 해는 석 달 전(10월)부터 칸이 열려 새해 지침 값을 코드 없이 넣을 수 있다.
+   */
+  function rateYears(ctx) {
+    var last = +Dates.ymAdd(today(ctx).slice(0, 7), 3).slice(0, 4);
+    var out = [];
+    for (var y = 2027; y <= Math.max(2027, last); y++) out.push(y);
+    return out;
+  }
+  function payKeys(year) {
+    var known = !!Rates.DEFAULTS[year];
+    var keys = [[year + '.시급', known ? '확정 지침이 개정사항(안)과 다를 때만 입력' : '새해 지침의 시급(원)']];
+    ['시간제', '전일제', '특화형'].forEach(function (t) {
+      (known ? ['월임금', '12월임금'] : ['월임금', '12월임금', '주시간', '12월주시간']).forEach(function (k) {
+        keys.push([year + '.' + t + '.' + k, known ? '확정 지침이 다를 때만' : '새해 지침 값' + (/주시간$/.test(k) ? '(그 임금이 전제하는 주 근로시간)' : '(원)')]);
+      });
+    });
+    return keys;
+  }
 
   function fail(msg) { var e = new Error(msg); e.userFacing = true; throw e; }
   function str(v) { return v === undefined || v === null ? '' : String(v).trim(); }
@@ -95,13 +111,14 @@ var AdminService = (function () {
    * range {from, to}: 영향을 받을 수 있는 연월 범위(없으면 확정된 달 모두).
    * pid: 한 사람에 관한 변경이면 그 사람만 다시 계산한다.
    */
-  function guardLocked(ctx, data, next, range, hint, pid) {
+  function guardLocked(ctx, data, next, range, hint, pid, mark) {
+    mark = mark || MonthClose.fingerprint;
     var months = MonthClose.lockedMonths(data.closes).filter(function (ym) {
       return !range || ((!range.from || ym >= range.from) && (!range.to || ym <= range.to));
     });
     var opts = { today: today(ctx), light: true, only: pid || '', calcOnly: true };
     var bad = months.filter(function (ym) {
-      return MonthClose.fingerprint(MonthClose.build(ym, data, opts)) !== MonthClose.fingerprint(MonthClose.build(ym, next, opts));
+      return mark(MonthClose.build(ym, data, opts)) !== mark(MonthClose.build(ym, next, opts));
     });
     if (bad.length) {
       fail('이 변경은 이미 확정된 ' + bad.map(monthName).join(', ') + '의 계산을 바꿔요. 그 달의 잠금을 먼저 풀어야 해요(관리자, 사유 필요).' + (hint ? ' ' + hint : ''));
@@ -150,8 +167,16 @@ var AdminService = (function () {
       today: t, org: s['기관명'], typeLabels: Rates.LABELS,
       defaultYm: isLocked(data, prev) ? cur : prev,
       months: months, inbox: inboxCount(data),
-      active: data.participants.filter(function (p) { return str(p['상태']) !== '삭제' && str(p['상태']) !== '종료'; }).length
+      active: data.participants.filter(function (p) { return str(p['상태']) !== '삭제' && str(p['상태']) !== '종료'; }).length,
+      same: sameNames(data.participants)
     };
+  }
+
+  /** 이름이 같은 참여자가 둘 이상인 이름. 화면에서 이런 이름에만 참여자 번호를 붙여 구분한다. */
+  function sameNames(people) {
+    var n = {};
+    people.forEach(function (p) { var k = str(p['이름']); if (k && str(p['상태']) !== '삭제') n['=' + k] = (n['=' + k] || 0) + 1; });
+    return Object.keys(n).filter(function (k) { return n[k] > 1; }).map(function (k) { return k.slice(1); });
   }
 
   /** 확정할 수 있는지. 확정을 막는 이유를 모두 모은다. */
@@ -690,7 +715,7 @@ var AdminService = (function () {
         o['체크방식'] = Attendance.methodName(p['체크방식']);
         return o;
       }),
-      sites: data.sites.map(siteOut),
+      sites: data.sites.map(siteOut), same: sameNames(data.participants),
       types: TYPES, methods: METHODS, rules: typeRules(data, t)
     };
   }
@@ -1419,25 +1444,40 @@ var AdminService = (function () {
   function settings(ctx) {
     var data = load(ctx);
     var m = settingsMap(data);
-    var known = SETTING_KEYS.map(function (k) { return { key: k[0], value: m[k[0]] === Schema.NO_ORG ? '' : m[k[0]] || '', note: k[1] }; });
-    var extra = Object.keys(m).filter(function (k) { return !SETTING_KEYS.some(function (x) { return x[0] === k; }); })
+    var years = rateYears(ctx);
+    var keys = years.reduce(function (a, y) { return a.concat(payKeys(y)); }, SETTING_KEYS);
+    var known = keys.map(function (k) { return { key: k[0], value: m[k[0]] === Schema.NO_ORG ? '' : m[k[0]] || '', note: k[1] }; });
+    var extra = Object.keys(m).filter(function (k) { return !Deductions.RATE_KEY.test(k) && !keys.some(function (x) { return x[0] === k; }); })
       .map(function (k) { return { key: k, value: m[k], note: '' }; });
     var rates = [];
-    Object.keys(Rates.DEFAULTS).forEach(function (y) {
-      var d = Rates.DEFAULTS[y];
+    var all = Object.keys(Rates.DEFAULTS).concat(years.map(String).filter(function (y) { return !Rates.DEFAULTS[y]; }));
+    // 4대보험 요율: 들어 있는 값과 설정에서 바꾼 값을 함께 보여 준다
+    var insurance = all.map(function (y) {
+      var base = Deductions.DEFAULTS[y] || {}, now = Deductions.ratesOf(y, m);
+      return { year: y, items: Deductions.RATES.map(function (r) {
+        var key = y + '.' + r.name + '요율';
+        return { key: key, name: r.name, what: r.what, value: m[key] || '', base: base[r.name] === undefined ? null : base[r.name] / 10000, now: now[r.name] === null ? null : now[r.name] / 10000 };
+      }) };
+    });
+    all.forEach(function (y) {
+      var d = Rates.DEFAULTS[y] || Rates.DEFAULTS[2027];
       Object.keys(d.types).forEach(function (t) {
-        var r = Rates.resolve(+y, t, 1, data.settings);
-        var dec = Rates.resolve(+y, t, 12, data.settings);
+        var r, dec;
+        try {
+          r = Rates.resolve(+y, t, 1, data.settings);
+          dec = Rates.resolve(+y, t, 12, data.settings);
+        } catch (e) { return; } // 아직 새해 단가를 넣지 않은 유형
         rates.push({ year: y, type: t, hourly: r.hourly, monthly: r.monthly, december: dec.monthly, hourlyOnly: r.hourlyOnly, capHours: r.capHours,
           weekly: r.weekly, weeklyDecember: dec.weekly, source: r.source === dec.source ? r.source : r.source + ' / 12월 ' + dec.source });
       });
     });
     return {
-      items: known.concat(extra), rates: rates,
+      items: known.concat(extra), rates: rates, insurance: insurance,
       admins: ctx.repo.all('관리자').map(strip), owner: ctx.owner || '',
       canEdit: ctx.user.role === '관리자'
     };
   }
+  function dedMark(month) { return JSON.stringify(month.rows.map(function (r) { return [r.id, r.deductions]; })); }
   function settingSave(ctx, p) {
     needAdmin(ctx);
     var data = load(ctx);
@@ -1445,8 +1485,14 @@ var AdminService = (function () {
     if (!key || key.length > 60) fail('항목 이름을 확인해 주세요.');
     var value = str(p.value).slice(0, 200);
     var rate = RATE_KEY.test(key);
-    if (/^\d{4}\./.test(key) && !rate) fail('알 수 없는 단가 항목이에요. 예: 2027.시급, 2027.시간제.월임금, 2027.시간제.12월임금');
+    var insured = Deductions.RATE_KEY.test(key);
+    if (/^\d{4}\./.test(key) && !rate && !insured) fail('알 수 없는 단가 항목이에요. 예: 2027.시급, 2027.시간제.월임금, 2027.시간제.12월임금, 2027.고용보험요율');
     if (value !== '') {
+      if (insured) {
+        var wrong = Deductions.rateError(key, value);
+        if (wrong) fail(wrong);
+        value = String(Deductions.rateNum(value) / 10000);
+      }
       if (rate || key === '정원' || key === '연간인건비예산') {
         var n = Rates.num(value);
         if (n === null || n <= 0) fail(key + '은(는) 숫자로 넣어 주세요.');
@@ -1466,9 +1512,12 @@ var AdminService = (function () {
     }
     var cur = data.settings.filter(function (s) { return str(s['키']) === key; })[0];
     if (cur && str(cur['값']) === value) return { ok: true, changed: 0 };
-    if (rate) {
+    if (rate || insured) {
       var next = cur ? replaced(data.settings, cur, { '값': value }) : data.settings.concat([{ '키': key, '값': value }]);
-      guardLocked(ctx, data, withRows(data, 'settings', next), null, '단가는 확정되지 않은 달부터 적용돼요.');
+      var year = key.slice(0, 4);
+      // 요율은 임금이 아니라 공제액을 바꾸므로, 확정된 달의 공제액이 달라지는지를 본다
+      if (insured) guardLocked(ctx, data, withRows(data, 'settings', next), { from: year + '-01', to: year + '-12' }, '그 달만 금액이 다르면 요율 대신 인건비 검토 칸에 직접 넣어 주세요.', '', dedMark);
+      else guardLocked(ctx, data, withRows(data, 'settings', next), null, '단가는 확정되지 않은 달부터 적용돼요.');
     }
     if (cur) ctx.repo.update('설정', cur._row, { '값': value });
     else ctx.repo.append('설정', [{ '키': key, '값': value, '설명': '' }]);

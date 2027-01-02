@@ -165,6 +165,14 @@ var SiteService = (function () {
     var m = C().build(c, ym, data, true);
     var pmap = {};
     sitePeople(c, data, m.first, m.last).forEach(function (p) { pmap[str(p['참여자ID'])] = p; });
+    // 같은 기관에 이름이 같은 참여자가 있으면 번호와 하는 일을 붙인다(생년월일은 배치기관에 보내지 않는다)
+    var twins = {};
+    Object.keys(pmap).forEach(function (id) { var k = '=' + str(pmap[id]['이름']); twins[k] = (twins[k] || 0) + 1; });
+    function called(id, name) {
+      var p = pmap[id];
+      if (!p || twins['=' + str(p['이름'])] < 2) return name;
+      return name + ' (' + [id, str(p['주요업무'])].filter(Boolean).join(' · ') + ')';
+    }
     var wait = waiting(c, data);
     var st = monthState(c, data, ym);
     var todo = 0, left = 0, done = 0, checking = 0;
@@ -182,7 +190,7 @@ var SiteService = (function () {
       if (!paper) checking++;
       var noLeave = !Rates.DAY_HOURS[r.type];
       return {
-        id: r.id, name: r.name, job: r.job, type: Rates.label(r.type), schedule: r.scheduleText || '', paper: paper, noSchedule: !r.scheduleText, todo: mine,
+        id: r.id, name: called(r.id, r.name), job: r.job, type: Rates.label(r.type), schedule: r.scheduleText || '', paper: paper, noSchedule: !r.scheduleText, todo: mine,
         kinds: KINDS.filter(function (k) { return noLeave ? k !== '연가' : k !== '휴무'; }).map(function (k) { return [k, KIND_TEXT[k]]; }),
         days: days
       };
@@ -194,7 +202,7 @@ var SiteService = (function () {
       var b = Dates.normalize(n['종료일']) || a;
       var id = str(n['제출ID']);
       return {
-        id: id, pid: str(n['참여자ID']), name: str(pmap[str(n['참여자ID'])]['이름']), kind: str(n['종류']), from: a, to: b,
+        id: id, pid: str(n['참여자ID']), name: called(str(n['참여자ID']), str(pmap[str(n['참여자ID'])]['이름'])), kind: str(n['종류']), from: a, to: b,
         label: Dates.label(a) + (b !== a ? ' – ' + Dates.label(b) : ''), minutes: num(n['분']), reason: str(n['사유']), at: str(n['제출시각']),
         state: str(n['상태']), memo: str(n['처리메모']), doneAt: str(n['처리시각']), open: openReturn(data, c, n),
         files: (data.evidence || []).filter(function (e) { return str(e['연결']) === id && str(e['상태']) !== '취소'; }).map(Evidence.fileOut).map(siteFile)
@@ -214,6 +222,7 @@ var SiteService = (function () {
     }
     var docs = Evidence.checklist(m, data, c.site.id);
     docs.people.forEach(function (x) {
+      x.name = called(x.pid, x.name);
       x.worklog.files = x.worklog.files.map(siteFile);
       x.others = x.others.map(siteFile);
       x.items.forEach(function (it) { it.files = it.files.map(siteFile); });

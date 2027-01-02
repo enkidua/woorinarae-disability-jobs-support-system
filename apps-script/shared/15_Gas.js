@@ -19,7 +19,13 @@ var Gas = (function () {
   /**
    * 증빙 파일 두는 곳: 스크립트 속성 EVIDENCE_FOLDER_ID 폴더 아래 '연월/배치기관'.
    * 이 폴더는 수행기관 계정만 볼 수 있게 둔다(공유하지 않는다). 화면은 서류ID로만 파일을 찾는다.
+   * 새 파일은 폴더의 공유 설정을 물려받으므로, 폴더가 '링크가 있는 모든 사용자'에게 열려 있으면 올리지 않고 알린다.
    */
+  function isPublic(folder) {
+    var open;
+    try { open = folder.getSharingAccess(); } catch (e) { return false; } // 공유 드라이브처럼 값을 주지 않는 곳은 막지 않는다
+    return open === DriveApp.Access.ANYONE || open === DriveApp.Access.ANYONE_WITH_LINK;
+  }
   function files() {
     function root() {
       var id = PropertiesService.getScriptProperties().getProperty('EVIDENCE_FOLDER_ID');
@@ -29,6 +35,7 @@ var Gas = (function () {
     return {
       save: function (f) {
         var folder = child(child(root(), f.ym), f.site);
+        if (isPublic(folder)) throw denied('증빙 폴더가 “링크가 있는 모든 사용자”에게 열려 있어 서류를 올리지 않았어요. 수행기관이 구글 드라이브에서 폴더 공유를 “제한됨”으로 바꾼 뒤 다시 올려 주세요.');
         var file = folder.createFile(Utilities.newBlob(Utilities.base64Decode(f.data), f.mime, f.name));
         return { id: file.getId() };
       },

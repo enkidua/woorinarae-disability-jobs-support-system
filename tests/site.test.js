@@ -46,6 +46,34 @@ test('배치기관은 수행기관이 만든 링크와 확인번호로만 들어
   assert.ok(!/생년월일|1985-04-12|휴대폰|국민연금|wage|net/.test(text), text.slice(0, 200));
 });
 
+test('확인번호를 넣기 전에는 참여자 명단도 기관 이름도 내려가지 않는다', () => {
+  const w = world();
+  const names = ['김하늘', '박서준', '행복동'];
+  for (const cred of [{ pin: '' }, { pin: w.links.S001.pin === '000000' ? '111111' : '000000' }, { k: 'f'.repeat(40) }]) {
+    for (const action of ['enter', 'home', 'check.save', 'doc.link', 'month.submit']) {
+      assert.throws(() => w.site('S001', action, { ym: '2027-02', pid: 'P001' }, cred), (e) => names.every((n) => !e.message.includes(n)), action);
+    }
+  }
+});
+
+test('같은 기관에 이름이 같은 참여자가 있을 때만 번호와 하는 일을 붙인다 — 생년월일은 보내지 않는다', () => {
+  const w = world();
+  assert.deepStrictEqual(w.admin('boot').same, []);
+  const day = '09:00-13:30 휴게30';
+  const { id } = w.admin('person.save', { fields: { '이름': '김하늘', '생년월일': '1979-03-15', '사업유형': '시간제', '참여시작일': '2027-02-01', '배치기관ID': 'S001', '주요업무': '우편물 분류', '체크방식': '배치기관' }, schedule: { days: { '월': day, '화': day, '수': day, '목': day, '금': day } } });
+  const v = w.site('S001', 'home', { view: '2027-02' });
+  const names = Object.fromEntries(v.people.map((p) => [p.id, p.name]));
+  assert.strictEqual(names[id], '김하늘 (' + id + ' · 우편물 분류)');
+  assert.match(names.P001, /^김하늘 \(P001/);
+  assert.strictEqual(Object.values(names).filter((n) => n === '박서준').length, 1); // 겹치지 않는 이름은 그대로
+  assert.deepStrictEqual(v.docs.people.map((p) => p.name).sort(), Object.values(names).sort());
+  assert.ok(!/1979-03-15|1985-04-12/.test(JSON.stringify(v)));
+  // 다른 기관 화면에는 번호가 붙지 않고, 수행기관 화면은 겹치는 이름을 안다
+  assert.ok(w.site('S002', 'home', {}).people.every((p) => !/\(P/.test(p.name)));
+  assert.deepStrictEqual(w.admin('boot').same, ['김하늘']);
+  assert.deepStrictEqual(w.admin('people').same, ['김하늘']);
+});
+
 test('확인번호를 5번 틀리면 잠기고, 맞는 번호로도 들어올 수 없다 — 링크를 다시 만들면 풀리고 옛 링크는 못 쓴다', () => {
   const w = world();
   const wrong = w.links.S001.pin === '000000' ? '111111' : '000000';

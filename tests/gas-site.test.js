@@ -28,6 +28,7 @@ function world() {
       const f = { id, blob: b, folder: this, trashed: false, getId: () => id, getName: () => b.name, getBlob: () => b, getParents: () => iter([this]), setTrashed(v) { this.trashed = v; } };
       drive.files[id] = f; this.files.push(f); return f;
     },
+    getSharingAccess: () => drive.access || 'PRIVATE',
     getUrl() { return 'https://drive.example/' + encodeURIComponent(name); }
   });
   const root = folder('증빙');
@@ -55,7 +56,7 @@ function world() {
         createHtmlOutput: out,
         createHtmlOutputFromFile: (n) => out(fs.readFileSync(path.join(ROOT, 'apps-script', kind, n + '.html'), 'utf8'))
       },
-      DriveApp: { getFolderById: () => root, getFileById: (id) => { if (!drive.files[id]) throw new Error('no file'); return drive.files[id]; } }
+      DriveApp: { Access: { ANYONE: 'ANYONE', ANYONE_WITH_LINK: 'ANYONE_WITH_LINK', PRIVATE: 'PRIVATE' }, getFolderById: () => root, getFileById: (id) => { if (!drive.files[id]) throw new Error('no file'); return drive.files[id]; } }
     });
     vm.runInContext('Date.now = function () { return ' + NOW + '; };', ctx);
     const dir = path.join(ROOT, 'apps-script', 'shared');
@@ -180,4 +181,22 @@ test('배치기관이 확인 전에 뺀 서류는 드라이브 휴지통으로 �
   const r = w.admin.api('file.get', { id });
   assert.strictEqual(r.ok, false);
   assert.match(r.error, /증빙 폴더에 있는 파일이 아니라서/);
+});
+
+test('증빙 폴더가 링크 공개로 바뀌어 있으면 서류를 올리지 않고 알린다 — 새 파일은 폴더의 공유를 물려받기 때문', () => {
+  const { w, pid, k, pin } = prepared();
+  const add = () => w.site.api('file.add', { k, pin, view: '2027-02', ym: '2027-02', pid, kind: '근무상황일지', link: '', file: { name: '2월 일지.pdf', mime: 'application/pdf', data: PDF } });
+  const count = () => Object.keys(w.drive.files).length;
+  const before = count();
+  for (const open of ['ANYONE_WITH_LINK', 'ANYONE']) {
+    w.drive.access = open;
+    const r = add();
+    assert.strictEqual(r.ok, false);
+    assert.match(r.error, /증빙 폴더가 .*열려 있어/);
+  }
+  assert.strictEqual(count(), before);
+  assert.strictEqual(cells(w, '증빙서류').length, 1, '기록도 남지 않는다');
+  w.drive.access = 'PRIVATE';
+  ok(add());
+  assert.strictEqual(count(), before + 1);
 });

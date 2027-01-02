@@ -248,9 +248,9 @@ test('2027년 유형별 근로자 부담금·세금·실지급액이 확정 사�
   const b = book('2027-03-02T10:00:00+09:00');
   const ym = '2027-02';
   const examples = [
-    ['전일제', days('09:00-18:00 휴게60'), [111800, 80390, 11170, 20120, 29600], 1983220],
-    ['시간제', days('09:00-13:30 휴게30'), [56150, 40380, 5610, 10110, 2060], 1009190],
-    ['복지', days('09:00-12:30', WEEK.slice(0, 4)), [0, 0, 0, 5390, 0], 593810]
+    ['전일제', days('09:00-18:00 휴게60'), [111800, 80390, 11170, 22360, 29600], 1980980],
+    ['시간제', days('09:00-13:30 휴게30'), [56150, 40380, 5610, 11230, 2060], 1008070],
+    ['복지', days('09:00-12:30', WEEK.slice(0, 4)), [0, 0, 0, 5990, 0], 593210]
   ];
   for (const [type, schedule] of examples) {
     const fields = person(type, { '참여시작일': '2027-01-01', '생년월일': '1991-10-08' });
@@ -275,13 +275,13 @@ test('개인별 월 기준 변경, 직접 입력 0원, 빈칸 자동 복귀, 건
   const save = values => b.call('settle.save', { ym, items: [{ pid: id, values }] });
   const pay = () => b.call('month', { ym }).pay[0];
   save({ '건강보험': 71900, '국민연금': 0, '공제가족수': 2, '공제자녀수': 1 });
-  assert.deepStrictEqual(Object.values(pay().deductions), [0, 71900, 9990, 20120, 0]);
+  assert.deepStrictEqual(Object.values(pay().deductions), [0, 71900, 9990, 22360, 0]);
   save({ '공제자녀수': 0, '원천징수율': 80 });
   assert.strictEqual(pay().deductions['소득세'], 17510);
   assert.throws(() => save({ '공제자녀수': 2 }), /자녀 수/);
   assert.throws(() => save({ '원천징수율': 130 }), /원천징수율/);
   save({ '건강보험': '', '국민연금': '', '비과세액': 100000, '기준소득월액': 2000000, '보수월액': 2000000 });
-  assert.deepStrictEqual(Object.values(pay().deductions).slice(0, 4), [100000, 71900, 9990, 19220]);
+  assert.deepStrictEqual(Object.values(pay().deductions).slice(0, 4), [100000, 71900, 9990, 21360]);
 });
 
 test('2026년 보험료율과 월 중 입사, 고령 신규 취득 예외를 적용한다', () => {
@@ -293,6 +293,83 @@ test('2026년 보험료율과 월 중 입사, 고령 신규 취득 예외를 적
   r.birth = '1958-05-10';
   r.start = '2026-02-03';
   assert.deepStrictEqual(amounts().slice(0, 4), [0, 0, 0, 0]);
+});
+
+test('고용보험은 2026년 0.9%, 2027년 1월부터 1.0%이고 해가 바뀌어도 앞 해의 달은 그대로다', () => {
+  const r = { type: '복지', pay: { monthly: 577920, wage: 577920 }, start: '2026-01-01', birth: '1990-06-10' };
+  const amount = (ym, payDay) => G.Deductions.calculate(ym, r, {}, payDay).values['고용보험'];
+  assert.strictEqual(amount('2026-12', '2027-01-08'), 5200); // 12월 근무분은 1월에 지급해도 0.9%
+  assert.strictEqual(amount('2027-01', '2027-02-10'), 5770); // 복지일자리는 80만원 미만이어도 3개월 이상 계속 근로라 계속 든다
+});
+
+test('4대보험 요율을 설정에서 바꾸면 그 해 계산에 쓰이고, 빈칸으로 두면 들어 있는 값으로 돌아간다', () => {
+  const admin = { email: 'boss@example.org', name: '관리자', role: '관리자' };
+  const b = book('2027-04-02T10:00:00+09:00', admin);
+  const ym = '2027-03';
+  b.call('person.save', { fields: person('전일제', { '생년월일': '1991-10-08' }), schedule: { days: days('09:00-18:00 휴게60') } });
+  const ded = () => Object.values(b.call('month', { ym }).pay[0].deductions).slice(0, 4);
+  const base = ded();
+  assert.deepStrictEqual(base, [111800, 80390, 11170, 22360]);
+  b.call('setting.save', { key: '2027.고용보험요율', value: '0.9%' });
+  assert.strictEqual(ded()[3], 20120);
+  b.call('setting.save', { key: '2027.건강보험요율', value: '3.7' });
+  assert.strictEqual(ded()[1], 82740); // 2,236,300 × 3.7% = 82,743.1
+  const year = b.call('settings').insurance.find((x) => x.year === '2027');
+  assert.deepStrictEqual(year.items.map((i) => [i.name, i.base, i.now]), [['국민연금', 5, 5], ['건강보험', 3.595, 3.7], ['장기요양', 0.9994, 0.9994], ['고용보험', 1, 0.9]]);
+  b.call('setting.save', { key: '2027.고용보험요율', value: '' });
+  b.call('setting.save', { key: '2027.건강보험요율', value: '' });
+  assert.deepStrictEqual(ded(), base);
+  // 노사 합계를 넣거나 장기요양을 건강보험료 대비 비율로 넣는 실수를 막는다
+  for (const [key, value] of [['건강보험', '7.19'], ['국민연금', '10'], ['고용보험', '2.0'], ['장기요양', '13.9'], ['고용보험', '일'], ['고용보험', '1.00001']]) {
+    assert.throws(() => b.call('setting.save', { key: '2027.' + key + '요율', value }), /퍼센트/, key + value);
+  }
+  // 담당자는 바꿀 수 없다
+  b.ctx.user = { email: 'staff@example.org', name: '이지원', role: '담당자' };
+  assert.throws(() => b.call('setting.save', { key: '2027.고용보험요율', value: '1' }), /관리자/);
+});
+
+test('확정된 달의 공제액을 바꾸는 요율은 막고, 금액이 그대로면 저장된다', () => {
+  const b = book('2027-04-02T10:00:00+09:00', { email: 'boss@example.org', name: '관리자', role: '관리자' });
+  b.call('person.save', { fields: person('시간제', { '생년월일': '1991-10-08' }), schedule: { days: days('09:00-13:30 휴게30') } });
+  b.call('close', { ym: '2027-03', confirm: true });
+  const before = b.call('month', { ym: '2027-03' }).pay[0].net;
+  assert.throws(() => b.call('setting.save', { key: '2027.고용보험요율', value: '0.9' }), /확정된 2027년 3월/);
+  assert.strictEqual(b.repo.all('설정').filter((s) => s['키'] === '2027.고용보험요율').length, 0);
+  b.call('setting.save', { key: '2027.고용보험요율', value: '1' });
+  b.call('setting.save', { key: '2028.고용보험요율', value: '1.1' }); // 다른 해는 상관없다
+  const m = b.call('month', { ym: '2027-03' });
+  assert.deepStrictEqual([m.pay[0].net, m.changedSinceLock], [before, []]);
+});
+
+test('프로그램에 요율이 없는 해는 0원으로 지나가지 않고, 설정에 넣으면 계산된다 — 소득세는 지어내지 않는다', () => {
+  const b = book('2028-04-03T10:00:00+09:00', { email: 'boss@example.org', name: '관리자', role: '관리자' });
+  for (const [k, v] of [['시급', '11000'], ['전일제.월임금', '2300000'], ['전일제.주시간', '40']]) b.call('setting.save', { key: '2028.' + k, value: v });
+  b.call('person.save', { fields: person('전일제', { '참여시작일': '2028-02-01', '생년월일': '1991-10-08' }), schedule: { days: days('09:00-18:00 휴게60') } });
+  const month = () => b.call('month', { ym: '2028-03' });
+  const missing = (m) => flagsOf(m, 'DEDUCTION').map((f) => f.text.split(' ')[0]);
+  assert.deepStrictEqual(missing(month()), ['국민연금', '건강보험', '장기요양보험', '고용보험', '소득세']);
+  for (const [k, v] of [['국민연금', '5.25'], ['건강보험', '3.6'], ['장기요양', '1.0'], ['고용보험', '1']]) b.call('setting.save', { key: '2028.' + k + '요율', value: v });
+  const m = month();
+  assert.deepStrictEqual(missing(m), ['소득세']);
+  assert.deepStrictEqual(Object.values(m.pay[0].deductions).slice(0, 4), [120750, 82800, 11500, 23000]);
+});
+
+test('새해 단가·요율 칸은 10월부터 설정 화면에 열린다', () => {
+  const keys = (now) => { const s = book(now).call('settings'); return [s.items.some((i) => i.key === '2028.시급'), s.insurance.map((x) => x.year)]; };
+  assert.deepStrictEqual(keys('2027-09-30T10:00:00+09:00'), [false, ['2026', '2027']]);
+  assert.deepStrictEqual(keys('2027-10-01T10:00:00+09:00'), [true, ['2026', '2027', '2028']]);
+});
+
+test('시트에 직접 적은 요율·단가를 읽지 못하면 확인 필요로 알린다', () => {
+  const b = book('2027-04-02T10:00:00+09:00');
+  b.call('person.save', { fields: person('시간제'), schedule: { days: days('09:00-13:30 휴게30') } });
+  b.repo.append('설정', [{ '키': '2027.건강보험요율', '값': '7.19' }, { '키': '2027.시급', '값': '만원' }, { '키': '2028.시급', '값': '모름' }]);
+  const m = b.call('month', { ym: '2027-03' });
+  const text = flagsOf(m, 'DATA').map((f) => f.text).join('|');
+  assert.match(text, /건강보험요율은 근로자 몫/);
+  assert.match(text, /2027\.시급 값 “만원”/);
+  assert.ok(!/2028/.test(text));
+  assert.strictEqual(m.pay[0].deductions['건강보험'], 40380);
 });
 
 test('간이세액표의 급여 구간 경계와 자녀 세액공제를 적용한다', () => {

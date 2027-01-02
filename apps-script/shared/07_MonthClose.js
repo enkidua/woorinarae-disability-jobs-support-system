@@ -231,7 +231,7 @@ var MonthClose = (function () {
         });
         r.forms.sort(function (x, y) { return x.from < y.from ? -1 : x.from > y.from ? 1 : 0; });
       }
-      var estimate = automatic ? Deductions.calculate(ym, r, s, payment) : null;
+      var estimate = automatic ? Deductions.calculate(ym, r, s, payment, settings) : null;
       r.estimate = estimate;
       if (estimate && estimate.taxable === undefined && estimate.notes.length) flag('DEDUCTION', estimate.notes[0]);
       DED.forEach(function (k) {
@@ -255,7 +255,7 @@ var MonthClose = (function () {
       r.flags.forEach(function (f) { flags.push({ pid: r.id, name: r.name, siteName: r.siteName, code: f.code, date: f.date, label: f.label, text: f.text, only: f.only || '', minutes: f.minutes || null }); });
       r.notes.forEach(function (t) { notes.push({ pid: r.id, name: r.name, text: t }); });
     });
-    if (!opts.only) dataProblems(data, sched).forEach(function (f) { flags.push(f); });
+    if (!opts.only) dataProblems(data, sched, String(year), settings).forEach(function (f) { flags.push(f); });
 
     var useSnapshot = locked && !opts.calcOnly;
     var snapshot = useSnapshot ? snapshotOf(ym, data) : [];
@@ -442,7 +442,7 @@ var MonthClose = (function () {
   }
 
   /** 시트에 손으로 적은 값 가운데 읽을 수 없어 계산에서 빠지는 것. 조용히 빠지지 않게 확인 필요로 올린다. */
-  function dataProblems(data, sched) {
+  function dataProblems(data, sched, year, settings) {
     var out = [];
     function add(pid, name, text) { out.push({ pid: pid, name: name, siteName: '', code: 'DATA', date: '', label: '', text: text, only: '' }); }
     var names = {};
@@ -457,6 +457,12 @@ var MonthClose = (function () {
       if (!Dates.isYmd(s)) add(pid, str(p['이름']), '참여자 시트의 참여시작일 “' + str(s) + '”을 날짜로 읽을 수 없어 계산에서 빠져 있어요. 2027-03-02 처럼 고쳐 주세요');
       if (str(p['상태']) === '종료' && !str(e)) add(pid, str(p['이름']), '상태는 종료인데 참여종료일이 없어 임금이 계속 계산되고 있어요. 참여자 화면에서 참여종료일을 넣어 주세요');
       else if (Dates.isYmd(s) && str(e) && !Dates.isYmd(e)) add(pid, str(p['이름']), '참여자 시트의 참여종료일 “' + str(e) + '”을 날짜로 읽을 수 없어 종료일이 없는 것으로 계산돼요. 2027-06-30 처럼 고쳐 주세요');
+    });
+    // 시트에 직접 적은 단가·요율을 읽지 못하면 들어 있는 값으로 계산되므로, 바꾼 줄로 아는 일이 없게 알린다
+    Object.keys(settings || {}).forEach(function (k) {
+      if (k.slice(0, 5) !== year + '.' || settings[k] === '') return;
+      var why = Deductions.RATE_KEY.test(k) ? Deductions.rateError(k, settings[k]) : Rates.num(settings[k]) === null ? k + ' 값 “' + settings[k] + '”을 숫자로 읽을 수 없어요' : '';
+      if (why) add('', '설정', why + ' · 이 값은 쓰지 않고 계산했어요');
     });
     (data.holidays || []).forEach(function (h) {
       var d = Dates.normalize(h['날짜']);
